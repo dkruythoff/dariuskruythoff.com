@@ -1,0 +1,7 @@
+services:
+  build:
+    image: node:26-alpine
+    working_dir: /app
+    volumes:
+      - ./services/build:/app
+    command: npm run build
