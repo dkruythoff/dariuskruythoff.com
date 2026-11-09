@@ -1,0 +1,124 @@
+@layer global, composition, utilities, blocks, exceptions;
+
+/* Latin subsets from Fontsource 5.3.0 (covers Spanish too). SIL OFL 1.1,
+   licences next to the files. */
+@font-face {
+	font-family: "Public Sans";
+	font-weight: 300;
+	font-display: swap;
+	src: url("/fonts/public-sans-latin-300-normal.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Public Sans";
+	font-weight: 500;
+	font-display: swap;
+	src: url("/fonts/public-sans-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-weight: 400;
+	font-display: swap;
+	src: url("/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-weight: 500;
+	font-display: swap;
+	src: url("/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-weight: 600;
+	font-display: swap;
+	src: url("/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-weight: 400;
+	font-display: swap;
+	src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-weight: 500;
+	font-display: swap;
+	src: url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+
+@layer global {
+	/* Each colour is light-dark(light, dark). Which one applies follows
+	   color-scheme: the system setting, unless the theme toggle has set
+	   data-theme on <html>. */
+	:root {
+		color-scheme: light dark;
+
+		--color-bg: light-dark(#F3F4F6, #3A4150);
+		--color-surface: light-dark(#E4E6EB, #505668);
+		--color-line: light-dark(#D5D8DF, #505668);
+		--color-ink: light-dark(#1E222B, #F2F4F7);
+		--color-muted: light-dark(#4A5060, #C3C8D2);
+		--color-faint: light-dark(#5B6172, #AEB4C0);
+		--color-motif: light-dark(#1F7A4D, #B3EACA);
+		--color-accent-text: light-dark(#17663F, #B3EACA);
+		--color-accent-fill: #B3EACA;
+		--color-on-accent: #1E222B;
+		--color-tag-bg: light-dark(#CDEBD9, rgb(179 234 202 / 0.12));
+		--color-tag-ink: light-dark(#1F6B43, #B3EACA);
+		--color-shadow: light-dark(rgb(58 65 80 / 0.25), rgb(20 24 32 / 0.45));
+
+		--font-display: "Public Sans", system-ui, sans-serif;
+		--font-body: "IBM Plex Sans", system-ui, sans-serif;
+		--font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+		--space-xs: 0.5rem;
+		--space-s: 0.75rem;
+		--space-m: 1rem;
+		--space-l: 1.5rem;
+		--space-xl: 2rem;
+		--space-2xl: 3rem;
+		--space-section: clamp(3.5rem, 14vw, 7rem);
+	}
+
+	:root[data-theme="light"] {
+		color-scheme: light;
+	}
+
+	:root[data-theme="dark"] {
+		color-scheme: dark;
+	}
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	body {
+		margin: 0;
+		background: var(--color-bg);
+		color: var(--color-ink);
+		font-family: var(--font-body);
+		line-height: 1.6;
+	}
+
+	a {
+		color: inherit;
+		text-decoration-thickness: 1px;
+	}
+
+	a:hover {
+		text-decoration-thickness: 2px;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-motif);
+		outline-offset: 3px;
+		border-radius: 2px;
+	}
+}
