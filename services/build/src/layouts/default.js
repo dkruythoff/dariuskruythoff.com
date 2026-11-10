@@ -1,15 +1,14 @@
+import { header } from "../components/header.js";
 import { html } from "../lib/html.js";
 
 /**
- * The page frame around every page.
+ * The HTML document around every page: head, page frame and header.
  *
- * @param {object} context
- * @param {string} context.lang
- * @param {typeof import("../content/en/site.json")} context.site
+ * @param {import("../lib/types.js").PageContext} context
  * @param {import("../lib/html.js").Html} content
  * @returns {import("../lib/html.js").Html}
  */
-export const layout = ({ lang, site }, content) => html`<!doctype html>
+export const layout = ({ lang, site, current }, content) => html`<!doctype html>
 <html lang="${lang}">
 <head>
 	<meta charset="utf-8">
@@ -20,6 +19,9 @@ export const layout = ({ lang, site }, content) => html`<!doctype html>
 	<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-	${content}
+	<div class="page wrapper">
+		${header({ lang, site, current })}
+		${content}
+	</div>
 </body>
 </html>`;

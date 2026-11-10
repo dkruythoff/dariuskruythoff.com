@@ -29,12 +29,13 @@ await cp(join(source, "assets"), output, { recursive: true });
 for await (const file of glob("**/*.js", { cwd: join(source, "pages") })) {
 	if (file.endsWith(".test.js")) continue;
 
-	const { render } = await import(`./${source}/pages/${file}`);
+	const { render, current } = await import(`./${source}/pages/${file}`);
 
 	for (const lang of languages) {
 		const content = join(source, "content", lang);
 		const context = {
 			lang,
+			current,
 			site: await readJson(join(content, "site.json")),
 			page: await readJson(join(content, "pages", file.replace(/\.js$/, ".json"))),
 		};

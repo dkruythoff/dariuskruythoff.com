@@ -1,5 +1,8 @@
 import { html } from "../lib/html.js";
 
+/** The nav item shown as current on this page. */
+export const current = "work";
+
 /**
  * @param {object} context
  * @param {typeof import("../content/en/site.json")} context.site
