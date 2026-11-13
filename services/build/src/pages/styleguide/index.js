@@ -1,0 +1,161 @@
+import { readFile } from "node:fs/promises";
+import { header } from "../../components/header.js";
+import { htmlDocument } from "../../layouts/document.js";
+import { html } from "../../lib/html.js";
+
+/**
+ * Written once, at /styleguide/, with example content instead of site
+ * content.
+ */
+export const localised = false;
+
+// Tokens and font faces come from the stylesheet itself, so the styleguide
+// shows every token there is, and nothing else.
+const css = await readFile(
+	new URL("../../assets/styles.css", import.meta.url),
+	"utf8",
+);
+
+/** @param {string} group e.g. "color" for every --color-* token */
+const tokens = (group) => {
+	const declaration = new RegExp(
+		`^\\s*(--${group}-[\\w-]+):\\s*([^;]+);`,
+		"gm",
+	);
+	return [...css.matchAll(declaration)]
+		.map(([, name, value]) => ({ name, value }));
+};
+
+/**
+ * Splits light-dark(light, dark) at its top-level comma. Any other value is
+ * the same in both themes.
+ *
+ * @param {string} value
+ */
+const schemes = (value) => {
+	const inner = value.match(/^light-dark\((.*)\)$/)?.[1];
+	if (inner === undefined) return { light: value, dark: value };
+
+	let depth = 0;
+	for (const [index, character] of [...inner].entries()) {
+		if (character === "(") depth += 1;
+		if (character === ")") depth -= 1;
+		if (character === "," && depth === 0) {
+			return {
+				light: inner.slice(0, index).trim(),
+				dark: inner.slice(index + 1).trim(),
+			};
+		}
+	}
+	return { light: value, dark: value };
+};
+
+const colours = tokens("color")
+	.map(({ name, value }) => ({ name, ...schemes(value) }));
+
+const faces = [
+	...css.matchAll(/font-family: "([^"]+)";\s*font-weight: (\d+);/g),
+].map(([, family, weight]) => ({ family, weight }));
+
+const fonts = tokens("font").map(({ name, value }) => ({
+	name,
+	value,
+	weights: faces
+		.filter(({ family }) => value.startsWith(`"${family}"`))
+		.map(({ weight }) => weight),
+}));
+
+/** @type {import("../../lib/types.js").PageContext["site"]} */
+const example = {
+	name: "Example name",
+	header: {
+		homeLabel: "Example name, home",
+		navLabel: "Example",
+		nav: [
+			{ id: "one", label: "Item one" },
+			{ id: "two", label: "Item two" },
+			{ id: "three", label: "Item three" },
+		],
+	},
+};
+
+/** @returns {import("../../lib/html.js").Html} */
+export const render = () => htmlDocument({
+	lang: "en",
+	title: "Styleguide",
+	styles: ["/styleguide.css"],
+}, html`<main class="styleguide wrapper">
+	<h1>Styleguide</h1>
+	<p>
+		The site's building blocks, with example content. Tokens are read from
+		the stylesheet, so this page can't drift from it.
+	</p>
+
+	<section>
+		<h2>Colour</h2>
+		<table class="colours">
+			<thead>
+				<tr>
+					<th scope="col">Token</th>
+					<th scope="col">Light</th>
+					<th scope="col">Dark</th>
+				</tr>
+			</thead>
+			<tbody>
+				${colours.map(({ name, light, dark }) => html`<tr
+					style="--swatch: var(${name})">
+					<th scope="row"><code>${name}</code></th>
+					<td data-scheme="light">
+						<span class="colours__swatch"></span><code>${light}</code>
+					</td>
+					<td data-scheme="dark">
+						<span class="colours__swatch"></span><code>${dark}</code>
+					</td>
+				</tr>`)}
+			</tbody>
+		</table>
+	</section>
+
+	<section>
+		<h2>Type</h2>
+		${fonts.map(({ name, value, weights }) => html`<div class="font">
+			<p><code>${name}: ${value}</code></p>
+			${weights.map((weight) => html`<p
+				class="font__sample"
+				style="font-family: var(${name}); font-weight: ${weight}">
+				<code>${weight}</code> Sphinx of black quartz, judge my vow
+			</p>`)}
+		</div>`)}
+		<p>Sizes per role follow with the blocks that use them.</p>
+	</section>
+
+	<section>
+		<h2>Spacing</h2>
+		<ul class="spaces">
+			${tokens("space").map(({ name, value }) => html`<li
+				class="space"
+				style="--space: var(${name})">
+				<code>${name}</code>
+				<code>${value}</code>
+				<span class="space__bar"></span>
+			</li>`)}
+		</ul>
+	</section>
+
+	<section>
+		<h2>Motif bar</h2>
+		<p>
+			The site's one decorative element. Used in section headings, the
+			current navigation item and illustration labels; nowhere else. See
+			the header below.
+		</p>
+	</section>
+
+	<section>
+		<h2>Header</h2>
+		<h3>With a current item</h3>
+		${header({ lang: "en", site: example, current: "two" })}
+		<h3>Without a current item, as on the 404</h3>
+		${header({ lang: "en", site: example })}
+	</section>
+</main>`);

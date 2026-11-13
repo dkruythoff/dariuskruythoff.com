@@ -8,13 +8,21 @@ import {
 	writeFile,
 } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { layout } from "./src/layouts/default.js";
 
 const source = "src";
 const output = "dist";
 
 /** @param {string} path */
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
+
+/**
+ * @param {string} target
+ * @param {import("./src/lib/html.js").Html} document
+ */
+const write = async (target, document) => {
+	await mkdir(dirname(target), { recursive: true });
+	await writeFile(target, String(document));
+};
 
 const entries = await readdir(join(source, "content"), { withFileTypes: true });
 const languages = entries
@@ -24,12 +32,24 @@ const languages = entries
 await rm(output, { recursive: true, force: true });
 await cp(join(source, "assets"), output, { recursive: true });
 
-// src/pages/about/index.js takes its text from src/content/<lang>/pages/about/index.json
-// and is written to dist/<lang>/about/index.html.
+// src/pages/about/index.js takes its text from
+// src/content/<lang>/pages/about/index.json and is written to
+// dist/<lang>/about/index.html. Each page wraps itself in its layout. A page
+// that exports `localised = false` gets no content and is written once,
+// without a language prefix: src/pages/styleguide/index.js becomes
+// dist/styleguide/index.html.
 for await (const file of glob("**/*.js", { cwd: join(source, "pages") })) {
 	if (file.endsWith(".test.js")) continue;
 
-	const { render, current } = await import(`./${source}/pages/${file}`);
+	const pageModule = await import(`./${source}/pages/${file}`);
+	const { render, current, localised = true } = pageModule;
+	const route = file.replace(/\.js$/, ".html");
+	const contentFile = file.replace(/\.js$/, ".json");
+
+	if (!localised) {
+		await write(join(output, route), render());
+		continue;
+	}
 
 	for (const lang of languages) {
 		const content = join(source, "content", lang);
@@ -37,11 +57,9 @@ for await (const file of glob("**/*.js", { cwd: join(source, "pages") })) {
 			lang,
 			current,
 			site: await readJson(join(content, "site.json")),
-			page: await readJson(join(content, "pages", file.replace(/\.js$/, ".json"))),
+			page: await readJson(join(content, "pages", contentFile)),
 		};
-		const target = join(output, lang, file.replace(/\.js$/, ".html"));
 
-		await mkdir(dirname(target), { recursive: true });
-		await writeFile(target, String(layout(context, render(context))));
+		await write(join(output, lang, route), render(context));
 	}
 }
