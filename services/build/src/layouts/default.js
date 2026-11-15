@@ -9,8 +9,8 @@ import { htmlDocument } from "./document.js";
  * @param {import("../lib/html.js").Html} content
  * @returns {import("../lib/html.js").Html}
  */
-export const layout = ({ lang, site, current }, content) =>
+export const layout = ({ lang, site, current, translations }, content) =>
 	htmlDocument({ lang, title: site.name }, html`<div class="page wrapper">
-	${header({ lang, site, current })}
+	${header({ lang, site, current, translations })}
 	${content}
 </div>`);

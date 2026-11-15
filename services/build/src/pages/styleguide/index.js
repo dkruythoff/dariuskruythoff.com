@@ -68,6 +68,7 @@ const fonts = tokens("font").map(({ name, value }) => ({
 /** @type {import("../../lib/types.js").PageContext["site"]} */
 const example = {
 	name: "Example name",
+	languageName: "Example language",
 	header: {
 		homeLabel: "Example name, home",
 		navLabel: "Example",
@@ -78,6 +79,18 @@ const example = {
 		],
 	},
 };
+
+/**
+ * Example language links. They stay on this page: the styleguide has no
+ * other language.
+ *
+ * @param {...string} labels
+ * @returns {import("../../lib/types.js").Translation[]}
+ */
+const exampleTranslations = (...labels) =>
+	labels.map((label) => ({ lang: "en", label, path: "/styleguide/" }));
+
+const oneLanguage = exampleTranslations("Language");
 
 /** @returns {import("../../lib/html.js").Html} */
 export const render = () => htmlDocument({
@@ -153,9 +166,26 @@ export const render = () => htmlDocument({
 
 	<section>
 		<h2>Header</h2>
+		<p>
+			The mark, the navigation, and on the right one link per other
+			language, each to the same page in that language.
+		</p>
 		<h3>With a current item</h3>
-		${header({ lang: "en", site: example, current: "two" })}
+		${header({
+			lang: "en",
+			site: example,
+			current: "two",
+			translations: oneLanguage,
+		})}
 		<h3>Without a current item, as on the 404</h3>
-		${header({ lang: "en", site: example })}
+		${header({ lang: "en", site: example, translations: oneLanguage })}
+		<h3>With several other languages</h3>
+		${header({
+			lang: "en",
+			site: example,
+			translations: exampleTranslations("Language one", "Language two"),
+		})}
+		<h3>With no other language</h3>
+		${header({ lang: "en", site: example, translations: [] })}
 	</section>
 </main>`);

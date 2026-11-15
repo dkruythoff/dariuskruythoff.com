@@ -191,4 +191,17 @@
 		height: 1em;
 		background: var(--color-motif);
 	}
+
+	/* What changes the page as a whole (its language), pushed to the right. */
+	.header__tools {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: var(--space-l);
+		margin-inline-start: auto;
+		color: var(--color-faint);
+	}
+
+	.header__tools a {
+		gap: var(--space-xs);
+	}
 }

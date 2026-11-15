@@ -1,15 +1,23 @@
 import { html } from "../lib/html.js";
+import { icon } from "./icon.js";
 
 /**
- * Site header: the mark, then the main navigation.
+ * Site header: the mark, the main navigation, then the language links on the
+ * right.
  *
  * Links are full paths (/en/#work), because the header also appears on pages
- * other than the home page.
+ * other than the home page. There's one language link per translation of the
+ * page, each to the same page in that language.
  *
  * @param {import("../lib/types.js").PageContext} context
  * @returns {import("../lib/html.js").Html}
  */
-export const header = ({ lang, site, current }) => html`<header class="header">
+export const header = ({
+	lang,
+	site,
+	current,
+	translations,
+}) => html`<header class="header">
 	<a class="header__mark" href="/${lang}/"
 		aria-label="${site.header.homeLabel}">
 		<svg aria-hidden="true" width="40" height="40" viewBox="0 0 32 32">
@@ -22,4 +30,12 @@ export const header = ({ lang, site, current }) => html`<header class="header">
 			return html`<a href="/${lang}/#${id}"${ariaCurrent}>${label}</a>`;
 		})}
 	</nav>
+	<div class="header__tools">
+		${translations.map((translation) => html`<a
+			href="${translation.path}"
+			hreflang="${translation.lang}"
+			lang="${translation.lang}">
+			${icon("languages")}${translation.label}
+		</a>`)}
+	</div>
 </header>`;

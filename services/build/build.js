@@ -29,6 +29,12 @@ const languages = entries
 	.filter((entry) => entry.isDirectory())
 	.map((entry) => entry.name);
 
+/** @type {Record<string, typeof import("./src/content/en/site.json")>} */
+const sites = {};
+for (const lang of languages) {
+	sites[lang] = await readJson(join(source, "content", lang, "site.json"));
+}
+
 await rm(output, { recursive: true, force: true });
 await cp(join(source, "assets"), output, { recursive: true });
 
@@ -45,6 +51,9 @@ for await (const file of glob("**/*.js", { cwd: join(source, "pages") })) {
 	const { render, current, localised = true } = pageModule;
 	const route = file.replace(/\.js$/, ".html");
 	const contentFile = file.replace(/\.js$/, ".json");
+	// The page's address after the language: "" for index.html, "about/" for
+	// about/index.html.
+	const pagePath = route.replace(/index\.html$/, "");
 
 	if (!localised) {
 		await write(join(output, route), render());
@@ -56,7 +65,14 @@ for await (const file of glob("**/*.js", { cwd: join(source, "pages") })) {
 		const context = {
 			lang,
 			current,
-			site: await readJson(join(content, "site.json")),
+			site: sites[lang],
+			translations: languages
+				.filter((language) => language !== lang)
+				.map((language) => ({
+					lang: language,
+					label: sites[language].languageName,
+					path: `/${language}/${pagePath}`,
+				})),
 			page: await readJson(join(content, "pages", contentFile)),
 		};
 
