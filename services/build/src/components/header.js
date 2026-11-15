@@ -10,10 +10,16 @@ import { html } from "../lib/html.js";
  * @returns {import("../lib/html.js").Html}
  */
 export const header = ({ lang, site, current }) => html`<header class="header">
-	<a class="header__mark" href="/${lang}/" aria-label="${site.header.homeLabel}">
-		<svg aria-hidden="true" width="40" height="40" viewBox="0 0 32 32"><path fill="currentColor" d="M4 12.7V3.5Q4 2 5.5 2H14A14 14 0 0 1 17.47 2.437ZM4 19.3L17.47 29.563A14 14 0 0 1 14 30H5.5Q4 30 4 28.5ZM8.331 16L22.714 5.042A14 14 0 0 1 22.714 26.958Z"/></svg>
+	<a class="header__mark" href="/${lang}/"
+		aria-label="${site.header.homeLabel}">
+		<svg aria-hidden="true" width="40" height="40" viewBox="0 0 32 32">
+			<path fill="currentColor" d="M4 12.7V3.5Q4 2 5.5 2H14A14 14 0 0 1 17.47 2.437ZM4 19.3L17.47 29.563A14 14 0 0 1 14 30H5.5Q4 30 4 28.5ZM8.331 16L22.714 5.042A14 14 0 0 1 22.714 26.958Z"/>
+		</svg>
 	</a>
 	<nav class="header__nav" aria-label="${site.header.navLabel}">
-		${site.header.nav.map(({ id, label }) => html`<a href="/${lang}/#${id}"${id === current ? html` aria-current="true"` : ""}>${label}</a>`)}
+		${site.header.nav.map(({ id, label }) => {
+			const ariaCurrent = id === current ? html` aria-current="true"` : "";
+			return html`<a href="/${lang}/#${id}"${ariaCurrent}>${label}</a>`;
+		})}
 	</nav>
 </header>`;

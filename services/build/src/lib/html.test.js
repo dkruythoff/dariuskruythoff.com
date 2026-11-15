@@ -10,12 +10,18 @@ test("escapes interpolated text", () => {
 });
 
 test("keeps nested templates as markup", () => {
-	assert.equal(String(html`<ul>${html`<li>One</li>`}</ul>`), "<ul><li>One</li></ul>");
+	assert.equal(
+		String(html`<ul>${html`<li>One</li>`}</ul>`),
+		"<ul><li>One</li></ul>",
+	);
 });
 
 test("joins arrays, escaping each item", () => {
 	const items = ["a", "<b>"].map((item) => html`<li>${item}</li>`);
-	assert.equal(String(html`<ul>${items}</ul>`), "<ul><li>a</li><li>&lt;b&gt;</li></ul>");
+	assert.equal(
+		String(html`<ul>${items}</ul>`),
+		"<ul><li>a</li><li>&lt;b&gt;</li></ul>",
+	);
 });
 
 test("renders nothing for empty values, but keeps zero", () => {
