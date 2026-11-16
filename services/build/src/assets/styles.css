@@ -96,6 +96,19 @@
 		color-scheme: dark;
 	}
 
+	/* The theme toggle fades the page from one theme to the other. */
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation-duration: 100ms;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		::view-transition-old(root),
+		::view-transition-new(root) {
+			animation: none;
+		}
+	}
+
 	*,
 	*::before,
 	*::after {
@@ -203,5 +216,36 @@
 
 	.header__tools a {
 		gap: var(--space-xs);
+	}
+
+	theme-toggle button {
+		display: inline-grid;
+		align-items: center;
+		min-height: var(--target-min);
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+	}
+
+	/* Both labels share one cell and only one shows. The button is as wide as
+	   the longer label, so nothing moves when the theme changes. */
+	theme-toggle span {
+		grid-area: 1 / 1;
+		display: flex;
+		align-items: center;
+		gap: var(--space-xs);
+		visibility: hidden;
+	}
+
+	theme-toggle[to="light"] [data-to="light"],
+	theme-toggle[to="dark"] [data-to="dark"] {
+		visibility: visible;
+	}
+
+	theme-toggle button:hover span {
+		text-decoration: underline;
 	}
 }

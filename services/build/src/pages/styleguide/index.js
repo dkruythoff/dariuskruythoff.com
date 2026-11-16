@@ -77,6 +77,7 @@ const example = {
 			{ id: "two", label: "Item two" },
 			{ id: "three", label: "Item three" },
 		],
+		theme: { light: "Light", dark: "Dark" },
 	},
 };
 
@@ -168,7 +169,9 @@ export const render = () => htmlDocument({
 		<h2>Header</h2>
 		<p>
 			The mark, the navigation, and on the right one link per other
-			language, each to the same page in that language.
+			language, each to the same page in that language, then the theme
+			toggle. Every toggle here is live and switches this page; they
+			follow each other.
 		</p>
 		<h3>With a current item</h3>
 		${header({

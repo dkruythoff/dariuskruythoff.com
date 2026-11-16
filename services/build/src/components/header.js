@@ -1,9 +1,10 @@
 import { html } from "../lib/html.js";
 import { icon } from "./icon.js";
+import { themeToggle } from "./theme-toggle.js";
 
 /**
- * Site header: the mark, the main navigation, then the language links on the
- * right.
+ * Site header: the mark, the main navigation, then the language links and the
+ * theme toggle on the right.
  *
  * Links are full paths (/en/#work), because the header also appears on pages
  * other than the home page. There's one language link per translation of the
@@ -37,5 +38,6 @@ export const header = ({
 			lang="${translation.lang}">
 			${icon("languages")}${translation.label}
 		</a>`)}
+		${themeToggle({ site })}
 	</div>
 </header>`;

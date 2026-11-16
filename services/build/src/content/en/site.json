@@ -9,6 +9,10 @@
 			{ "id": "services", "label": "Services" },
 			{ "id": "approach", "label": "Approach" },
 			{ "id": "contact", "label": "Contact" }
-		]
+		],
+		"theme": {
+			"light": "Light",
+			"dark": "Dark"
+		}
 	}
 }

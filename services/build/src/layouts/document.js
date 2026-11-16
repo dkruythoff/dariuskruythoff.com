@@ -16,9 +16,18 @@ export const htmlDocument = ({ lang, title, styles = [] }, content) =>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="color-scheme" content="light dark">
 	<title>${title}</title>
+	<script>
+		// Applies the visitor's stored theme before the first paint. The theme
+		// toggle (assets/components/theme-toggle.js) stores it.
+		try {
+			const theme = localStorage.getItem("theme");
+			if (theme) document.documentElement.dataset.theme = theme;
+		} catch {}
+	</script>
 	<link rel="icon" href="/favicon.svg">
 	<link rel="stylesheet" href="/styles.css">
 	${styles.map((href) => html`<link rel="stylesheet" href="${href}">`)}
+	<script type="module" src="/main.js"></script>
 </head>
 <body>
 	${content}
