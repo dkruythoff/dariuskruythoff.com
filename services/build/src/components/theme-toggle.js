@@ -5,7 +5,7 @@ import { html } from "../lib/html.js";
  * on purpose: the web component in assets/components/theme-toggle.js renders
  * the button, so without JavaScript there is nothing to see.
  *
- * @param {Pick<import("../lib/types.js").PageContext, "site">} context
+ * @param {Pick<import("../lib/types.ts").PageContext, "site">} context
  * @returns {import("../lib/html.js").Html}
  */
 export const themeToggle = ({ site }) => html`<theme-toggle

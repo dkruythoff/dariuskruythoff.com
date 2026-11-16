@@ -4,7 +4,7 @@ import { html } from "../lib/html.js";
 /** The nav item shown as current on this page. */
 export const current = "work";
 
-/** @typedef {import("../lib/types.js").PageContext} PageContext */
+/** @typedef {import("../lib/types.ts").PageContext} PageContext */
 /** @typedef {typeof import("../content/en/pages/index.json")} IndexContent */
 
 /**

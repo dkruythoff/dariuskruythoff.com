@@ -10,7 +10,7 @@ import { themeToggle } from "./theme-toggle.js";
  * other than the home page. There's one language link per translation of the
  * page, each to the same page in that language.
  *
- * @param {import("../lib/types.js").PageContext} context
+ * @param {import("../lib/types.ts").PageContext} context
  * @returns {import("../lib/html.js").Html}
  */
 export const header = ({

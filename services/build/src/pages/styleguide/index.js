@@ -65,7 +65,7 @@ const fonts = tokens("font").map(({ name, value }) => ({
 		.map(({ weight }) => weight),
 }));
 
-/** @type {import("../../lib/types.js").PageContext["site"]} */
+/** @type {import("../../lib/types.ts").PageContext["site"]} */
 const example = {
 	name: "Example name",
 	languageName: "Example language",
@@ -86,7 +86,7 @@ const example = {
  * other language.
  *
  * @param {...string} labels
- * @returns {import("../../lib/types.js").Translation[]}
+ * @returns {import("../../lib/types.ts").Translation[]}
  */
 const exampleTranslations = (...labels) =>
 	labels.map((label) => ({ lang: "en", label, path: "/styleguide/" }));

@@ -4,7 +4,7 @@ import { html } from "../lib/html.js";
  * The bare HTML document: head and body, no page frame. Layouts and pages that
  * need a frame of their own build on this.
  *
- * @param {import("../lib/types.js").DocumentOptions} options
+ * @param {import("../lib/types.ts").DocumentOptions} options
  * @param {import("../lib/html.js").Html} content
  * @returns {import("../lib/html.js").Html}
  */

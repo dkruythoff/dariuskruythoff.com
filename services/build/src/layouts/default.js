@@ -5,7 +5,7 @@ import { htmlDocument } from "./document.js";
 /**
  * The site's page frame: the document, the page column and the header.
  *
- * @param {import("../lib/types.js").PageContext} context
+ * @param {import("../lib/types.ts").PageContext} context
  * @param {import("../lib/html.js").Html} content
  * @returns {import("../lib/html.js").Html}
  */
