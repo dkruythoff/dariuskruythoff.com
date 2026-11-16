@@ -32,7 +32,7 @@ pieces that exist; a new pattern gets a line here once it's settled.
   `import("../lib/types.ts").PageContext`. No code imports that file, so
   nothing compiles it.
 - A test sits next to the file it tests, as `<name>.test.js`. Server
-  components and `lib` helpers have tests. Client components have none
+  components and `lib` helpers have tests (`icon.js` not yet). Client components have none
   yet, because the tests don't run in a browser.
 - Markup comes from the `html` tag, which escapes every value it's given.
 
@@ -77,6 +77,10 @@ Two kinds, in two folders with the same name on purpose:
 - A utility class is added when a second place needs it, not before.
 - A component responds to the space it gets: container queries, with a
   media query only where a container query can't do the job.
+- A component is its own container: its root element is the query
+  container, and an inner element holds the layout, because a container
+  query can't restyle the container itself. A component never relies on its
+  parent being a container.
 - Blocks use BEM names (`.header__nav`). A client component is styled by its
   tag name (`theme-toggle`).
 - An attribute a component sets on itself to work is styled in `blocks`. A

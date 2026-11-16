@@ -77,7 +77,10 @@ const example = {
 			{ id: "two", label: "Item two" },
 			{ id: "three", label: "Item three" },
 		],
-		theme: { light: "Light", dark: "Dark" },
+		theme: {
+			light: { label: "Light", name: "Switch to light theme" },
+			dark: { label: "Dark", name: "Switch to dark theme" },
+		},
 	},
 };
 
@@ -190,5 +193,18 @@ export const render = () => htmlDocument({
 		})}
 		<h3>With no other language</h3>
 		${header({ lang: "en", site: example, translations: [] })}
+		<h3>In a narrow space</h3>
+		<p>
+			The header measures its own width, not the window's. Below 42rem the
+			navigation gets its own row.
+		</p>
+		<div class="narrow">
+			${header({
+				lang: "en",
+				site: example,
+				current: "two",
+				translations: oneLanguage,
+			})}
+		</div>
 	</section>
 </main>`);

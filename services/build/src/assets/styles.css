@@ -156,14 +156,33 @@
 }
 
 @layer blocks {
+	/* The header measures itself. A container query can't restyle the
+	   container, so the layout sits on .header__layout. */
 	.header {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-xs) var(--space-l);
+		container: header / inline-size;
 		padding-block: var(--space-l);
 		font-family: var(--font-mono);
 		font-size: 0.85rem;
+	}
+
+	/* Narrow: the mark and the tools on one row, the navigation below. */
+	.header__layout {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		grid-template-areas:
+			"mark tools"
+			"nav nav";
+		align-items: center;
+		gap: var(--space-xs) var(--space-l);
+	}
+
+	/* Wide: one row. 42rem is the design's 720px page, less the page's side
+	   padding. */
+	@container header (min-width: 42rem) {
+		.header__layout {
+			grid-template-columns: auto 1fr auto;
+			grid-template-areas: "mark nav tools";
+		}
 	}
 
 	.header a {
@@ -177,11 +196,16 @@
 		text-decoration: underline;
 	}
 
+	.header__mark {
+		grid-area: mark;
+	}
+
 	.header__mark svg {
 		display: block;
 	}
 
 	.header__nav {
+		grid-area: nav;
 		display: flex;
 		flex-wrap: wrap;
 		column-gap: var(--space-l);
@@ -205,12 +229,14 @@
 		background: var(--color-motif);
 	}
 
-	/* What changes the page as a whole (its language), pushed to the right. */
+	/* What changes the page as a whole (its language, its theme), kept to the
+	   right. */
 	.header__tools {
+		grid-area: tools;
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: flex-end;
 		column-gap: var(--space-l);
-		margin-inline-start: auto;
 		color: var(--color-faint);
 	}
 

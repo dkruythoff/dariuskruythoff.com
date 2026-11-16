@@ -77,6 +77,12 @@
 		grid-template-columns: subgrid;
 	}
 
+	/* A narrow space, to show how a block responds to it. */
+	.narrow {
+		max-inline-size: 22rem;
+		border-inline: 1px dashed var(--color-line);
+	}
+
 	.space__bar {
 		inline-size: var(--space);
 		block-size: var(--space-s);
