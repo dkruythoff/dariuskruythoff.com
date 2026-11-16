@@ -1,0 +1,110 @@
+# Conventions
+
+How the code of this site is shaped. A new piece follows the pattern of the
+pieces that exist; a new pattern gets a line here once it's settled.
+
+## Running
+
+- Everything runs through Docker Compose, which pins the Node version:
+  `docker compose up` builds, `docker compose run --rm build npm test` runs
+  the tests.
+- One service per folder under `services/`. `services/build` is the Node
+  build script and everything it builds from.
+
+## Structure (`services/build/src`)
+
+- `lib/`: helpers without site knowledge, like the `html` template tag.
+- `layouts/`: the document and the page frame. A page calls its own layout.
+- `components/`: server components. Each is a function that takes data and
+  returns markup.
+- `pages/`: one file per page; the file path is the route.
+  `pages/about/index.js` becomes `/<lang>/about/`.
+- `content/<lang>/`: all text, as JSON. `site.json` holds what every page
+  shares, `pages/` mirrors `src/pages`. A language is a folder: adding one
+  needs no code.
+- `assets/`: copied to the site as is. Styles, fonts, and client code.
+
+## JavaScript
+
+- Plain JavaScript, typed with JSDoc. No build step for code.
+- Shared types are the one place with TypeScript: they're written in
+  `lib/types.ts` and imported in JSDoc comments, as
+  `import("../lib/types.ts").PageContext`. No code imports that file, so
+  nothing compiles it.
+- A test sits next to the file it tests, as `<name>.test.js`. Server
+  components and `lib` helpers have tests. Client components have none
+  yet, because the tests don't run in a browser.
+- Markup comes from the `html` tag, which escapes every value it's given.
+
+## Server and client components
+
+Two kinds, in two folders with the same name on purpose:
+
+- **Server components** (`src/components`) run in the build and return
+  markup.
+- **Client components** (`src/assets/components`) are web components that
+  run in the browser.
+- `assets/main.js` is the site's one script. Every client component is
+  imported there: a new component is a new import.
+- A component that only exists with JavaScript renders its own contents in
+  the browser. The server outputs the empty element, with what it needs to
+  know (like its labels) as attributes.
+- A component that adds JavaScript to something that works without it gets
+  its full markup from the server.
+- The inline script in the document head does one thing: apply the stored
+  theme before the first paint.
+
+## CSS
+
+- The CSS follows CUBE CSS (cube.fyi): Composition, Utility, Block,
+  Exception. The site has one stylesheet, `assets/styles.css`, with one
+  layer per part and a `global` layer before them:
+  `global, composition, utilities, blocks, exceptions`. A later layer wins
+  over an earlier one.
+  - `global`: tokens, fonts and defaults for plain elements.
+  - `composition`: layout without looks, like `.page` and `.wrapper`. It
+    places things and knows nothing about what they are.
+  - `utilities`: a class that does one job, usable anywhere.
+  - `blocks`: one component's own styles, like `.header`.
+  - `exceptions`: a block in a different state, set with a data attribute.
+- The styleguide's own styles are in `assets/styleguide.css`, loaded only
+  on that page.
+- Tokens are named by role (`--color-ink`, `--color-muted`), not by value.
+- Each colour token is `light-dark(light, dark)`. `data-theme` on `<html>`
+  only switches `color-scheme`.
+- Spacing uses the `--space-*` scale. A value from a design that falls
+  between two steps rounds to the nearest one.
+- A utility class is added when a second place needs it, not before.
+- A component responds to the space it gets: container queries, with a
+  media query only where a container query can't do the job.
+- Blocks use BEM names (`.header__nav`). A client component is styled by its
+  tag name (`theme-toggle`).
+- An attribute a component sets on itself to work is styled in `blocks`. A
+  variation someone chooses in the markup is styled in `exceptions`.
+
+## Single or multiple
+
+A thing is either single or any number. Where a design shows two or three of
+something, the code handles any number: one link per language, one toggle
+per header.
+
+A fixed number above one is built the same way: the any-number setup, with
+a hard cap on top. The exception is when another approach is so much
+simpler, or so much less work, that it justifies itself. What happens when
+the cap is exceeded is decided per case.
+
+## Styleguide
+
+- `/styleguide/` shows every building block in every state, with example
+  content instead of site content.
+- A step that adds or changes a block updates the styleguide in the same
+  step.
+- Tokens and font faces are read from the stylesheet, so the page can't
+  drift from it.
+
+## Formatting
+
+- Lines wrap at 80 columns, with a tab counting as 2. Long data, like an SVG
+  path, may stay long.
+- Indentation follows `.editorconfig`.
+- No final newline, unless a tool needs one.
