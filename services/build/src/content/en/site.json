@@ -11,8 +11,8 @@
 			{ "id": "contact", "label": "Contact" }
 		],
 		"theme": {
-			"light": "Light",
-			"dark": "Dark"
+			"light": { "label": "Light", "name": "Switch to light theme" },
+			"dark": { "label": "Dark", "name": "Switch to dark theme" }
 		}
 	}
 }

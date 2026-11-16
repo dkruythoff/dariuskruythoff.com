@@ -53,13 +53,22 @@ const choose = (theme) => {
  * Switches between the light and the dark theme.
  *
  * Renders its own button, so without this script the element stays empty.
- * The `light` and `dark` attributes hold the label for each theme. The
- * element's `to` attribute names the theme a click switches to; the
- * stylesheet shows the label that matches it.
+ * The `light` and `dark` attributes hold the label for each theme, and
+ * `light-name` and `dark-name` the fuller name a screen reader announces
+ * ("Switch to light theme"). The element's `to` attribute names the theme a
+ * click switches to; the stylesheet shows the label that matches it.
  */
 class ThemeToggle extends HTMLElement {
 	#update = () => {
-		this.setAttribute("to", currentTheme() === "dark" ? "light" : "dark");
+		const to = currentTheme() === "dark" ? "light" : "dark";
+		const name = this.getAttribute(`${to}-name`);
+		const button = this.querySelector("button");
+
+		this.setAttribute("to", to);
+
+		// Without a name, the visible label is what gets announced.
+		if (name) button?.setAttribute("aria-label", name);
+		else button?.removeAttribute("aria-label");
 	};
 
 	#toggle = () => {
