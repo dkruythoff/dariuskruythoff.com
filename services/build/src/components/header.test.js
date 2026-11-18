@@ -48,9 +48,9 @@ test("renders no language link without translations", () => {
 	assert.doesNotMatch(render(), /hreflang=/);
 });
 
-test("keeps the mark, the nav and the tools in reading order", () => {
+test("keeps the logo, the nav and the tools in reading order", () => {
 	const markup = render({ translations });
-	const positions = ["header__mark", "header__nav", "header__tools"]
+	const positions = ["header__logo", "header__nav", "header__tools"]
 		.map((name) => markup.indexOf(name));
 
 	assert.deepEqual(positions, positions.toSorted((a, b) => a - b));

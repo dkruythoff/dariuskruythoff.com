@@ -22,6 +22,7 @@ pieces that exist; a new pattern gets a line here once it's settled.
 - `content/<lang>/`: all text, as JSON. `site.json` holds what every page
   shares, `pages/` mirrors `src/pages`. A language is a folder: adding one
   needs no code.
+- `icons/`: one SVG file per icon, built into `/sprites.svg`.
 - `assets/`: copied to the site as is. Styles, fonts, and client code.
 
 ## JavaScript
@@ -32,8 +33,8 @@ pieces that exist; a new pattern gets a line here once it's settled.
   `import("../lib/types.ts").PageContext`. No code imports that file, so
   nothing compiles it.
 - A test sits next to the file it tests, as `<name>.test.js`. Server
-  components and `lib` helpers have tests (`icon.js` not yet). Client components have none
-  yet, because the tests don't run in a browser.
+  components and `lib` helpers have tests. Client components have none yet,
+  because the tests don't run in a browser.
 - Markup comes from the `html` tag, which escapes every value it's given.
 
 ## Server and client components
@@ -53,6 +54,22 @@ Two kinds, in two folders with the same name on purpose:
   its full markup from the server.
 - The inline script in the document head does one thing: apply the stored
   theme before the first paint.
+
+## Icons
+
+- One SVG file per icon in `src/icons`, named after the icon. The file says
+  how the icon is drawn (stroke or fill), so it can be opened and edited on
+  its own.
+- Any single-colour drawing in `currentColor` belongs there too, like the
+  site's logo (`dk-logo.svg`). The favicon doesn't: it's a file of its own and
+  picks its colour inside the SVG.
+- The build turns the folder into `/sprites.svg`, one `<symbol>` per file,
+  and stops on a file it can't use.
+- Server and client draw an icon the same way, with
+  `<svg class="icon"><use href="/sprites.svg#name">`. The server checks the
+  name exists; the client can't.
+- Size is set in CSS: an icon is 1rem, and the block around it sets
+  `--icon-size` to change that.
 
 ## CSS
 

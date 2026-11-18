@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { header } from "../../components/header.js";
+import { icon, iconNames } from "../../components/icon.js";
 import { htmlDocument } from "../../layouts/document.js";
 import { html } from "../../lib/html.js";
 
@@ -169,9 +170,23 @@ export const render = () => htmlDocument({
 	</section>
 
 	<section>
+		<h2>Icons</h2>
+		<p>
+			Every file in <code>src/icons</code>, drawn from
+			<code>/sprites.svg</code>. An icon takes the text colour and is 1rem,
+			unless the block around it sets <code>--icon-size</code>.
+		</p>
+		<ul class="icons">
+			${iconNames.map((name) => html`<li class="icons__item">
+				${icon(name)}<code>${name}</code>
+			</li>`)}
+		</ul>
+	</section>
+
+	<section>
 		<h2>Header</h2>
 		<p>
-			The mark, the navigation, and on the right one link per other
+			The logo, the navigation, and on the right one link per other
 			language, each to the same page in that language, then the theme
 			toggle. Every toggle here is live and switches this page; they
 			follow each other.

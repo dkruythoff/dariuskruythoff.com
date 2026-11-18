@@ -77,6 +77,21 @@
 		grid-template-columns: subgrid;
 	}
 
+	.icons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-m) var(--space-xl);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.icons__item {
+		display: flex;
+		align-items: center;
+		gap: var(--space-xs);
+	}
+
 	/* A narrow space, to show how a block responds to it. */
 	.narrow {
 		max-inline-size: 22rem;

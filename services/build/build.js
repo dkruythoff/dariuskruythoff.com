@@ -8,6 +8,7 @@ import {
 	writeFile,
 } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { sprite } from "./src/lib/sprite.js";
 
 const source = "src";
 const output = "dist";
@@ -37,6 +38,20 @@ for (const lang of languages) {
 
 await rm(output, { recursive: true, force: true });
 await cp(join(source, "assets"), output, { recursive: true });
+
+// Every file in src/icons becomes a symbol in /sprites.svg: src/icons/sun.svg
+// is drawn with <use href="/sprites.svg#sun">. Hidden files, like the
+// .DS_Store macOS leaves behind, are skipped; any other odd file stops the
+// build.
+const iconFolder = join(source, "icons");
+const iconFiles = (await readdir(iconFolder))
+	.filter((file) => !file.startsWith("."))
+	.toSorted();
+const icons = [];
+for (const file of iconFiles) {
+	icons.push({ file, svg: await readFile(join(iconFolder, file), "utf8") });
+}
+await writeFile(join(output, "sprites.svg"), sprite(icons));
 
 // src/pages/about/index.js takes its text from
 // src/content/<lang>/pages/about/index.json and is written to
