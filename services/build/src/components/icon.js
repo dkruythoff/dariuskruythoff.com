@@ -2,8 +2,13 @@ import { readdir } from "node:fs/promises";
 import { html } from "../lib/html.js";
 
 // Every icon is a file in src/icons; build.js puts them all in /sprites.svg.
-// The site's logo is one too. The other icons so far are from Lucide
-// (lucide.dev, ISC licence).
+// Where they come from:
+// - dk-logo, pause, play: drawn for this site.
+// - file-down, languages, map-pin, message-square, moon, sun: Lucide
+//   (lucide.dev), ISC, moon also MIT from Feather. Their licence ships as
+//   /sprites-LICENSE.
+// - github, linkedin: Font Awesome Free brands (fontawesome.com), CC BY 4.0.
+//   The comment inside each file is the attribution; keep it.
 
 /** The name of every icon: its file name without .svg. */
 export const iconNames = (await readdir(new URL("../icons/", import.meta.url)))

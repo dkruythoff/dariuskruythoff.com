@@ -39,6 +39,16 @@ test("drops the size and the namespace", () => {
 	assert.doesNotMatch(symbol, /width=|height=|xmlns/);
 });
 
+test("keeps a comment inside the root", () => {
+	// Font Awesome's licence comment is its attribution and has to ship.
+	const svg = `<svg viewBox="0 0 24 24"><!--! Licence --><path/></svg>`;
+
+	assert.match(
+		sprite([{ file: "one.svg", svg }]),
+		/<symbol id="one"[^>]*><!--! Licence --><path/,
+	);
+});
+
 test("stops on a file that isn't .svg", () => {
 	assert.throws(
 		() => sprite([{ file: "notes.txt", svg: circle }]),
