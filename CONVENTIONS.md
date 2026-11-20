@@ -91,6 +91,9 @@ Two kinds, in two folders with the same name on purpose:
   only switches `color-scheme`.
 - Spacing uses the `--space-*` scale. A value from a design that falls
   between two steps rounds to the nearest one.
+- Plain elements, links and the focus ring among them, get their look in
+  `global`. A block changes it only where the design does, and only the
+  part that differs, as the header does with its hover-only underline.
 - A utility class is added when a second place needs it, not before.
 - A component responds to the space it gets: container queries, with a
   media query only where a container query can't do the job.

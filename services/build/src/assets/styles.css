@@ -171,6 +171,7 @@
 		padding-block: var(--space-l);
 		font-family: var(--font-mono);
 		font-size: 0.85rem;
+		text-underline-offset: 3px;
 	}
 
 	/* Narrow: the logo and the tools on one row, the navigation below. */
@@ -197,11 +198,12 @@
 		display: inline-flex;
 		align-items: center;
 		min-height: var(--target-min);
-		text-decoration: none;
+		text-decoration-line: none;
 	}
 
+	/* Only the line: the thickness stays the one every link has on hover. */
 	.header a:hover {
-		text-decoration: underline;
+		text-decoration-line: underline;
 	}
 
 	.header__logo {
@@ -276,7 +278,9 @@
 		visibility: visible;
 	}
 
+	/* A button, so it doesn't get the links' hover; it copies it. */
 	theme-toggle button:hover span {
-		text-decoration: underline;
+		text-decoration-line: underline;
+		text-decoration-thickness: 2px;
 	}
 }

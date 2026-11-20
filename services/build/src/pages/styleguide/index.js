@@ -184,6 +184,16 @@ export const render = () => htmlDocument({
 	</section>
 
 	<section>
+		<h2>Links</h2>
+		<p>
+			Running text with <a href="/styleguide/">an example link</a> in it.
+			A link takes the colour around it; hover thickens its underline. Press
+			Tab to see the focus ring, which every focusable element gets. Header
+			links differ only in being underlined on hover alone.
+		</p>
+	</section>
+
+	<section>
 		<h2>Header</h2>
 		<p>
 			The logo, the navigation, and on the right one link per other
