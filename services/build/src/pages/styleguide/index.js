@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { header } from "../../components/header.js";
 import { icon, iconNames } from "../../components/icon.js";
+import { tags } from "../../components/tags.js";
 import { htmlDocument } from "../../layouts/document.js";
 import { html } from "../../lib/html.js";
 
@@ -96,6 +97,15 @@ const exampleTranslations = (...labels) =>
 	labels.map((label) => ({ lang: "en", label, path: "/styleguide/" }));
 
 const oneLanguage = exampleTranslations("Language");
+
+const exampleTags = [
+	"Tag one",
+	"Tag two",
+	"Tag three",
+	"Tag four",
+	"Tag five",
+	"Tag six",
+];
 
 /** @returns {import("../../lib/html.js").Html} */
 export const render = () => htmlDocument({
@@ -206,6 +216,17 @@ export const render = () => htmlDocument({
 			</a>
 			<a class="button" href="/styleguide/">Secondary action</a>
 		</div>
+	</section>
+
+	<section>
+		<h2>Tags</h2>
+		<p>
+			A list of any number of tags, which wraps when space runs out. Not
+			interactive, so no states.
+		</p>
+		${tags(exampleTags)}
+		<h3>In a narrow space</h3>
+		<div class="narrow">${tags(exampleTags)}</div>
 	</section>
 
 	<section>

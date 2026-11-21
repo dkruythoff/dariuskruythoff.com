@@ -76,6 +76,7 @@
 		--font-body: "IBM Plex Sans", system-ui, sans-serif;
 		--font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
+		--space-2xs: 0.25rem;
 		--space-xs: 0.5rem;
 		--space-s: 0.75rem;
 		--space-m: 1rem;
@@ -302,6 +303,25 @@
 	/* Only the line: the thickness stays the one every link has on hover. */
 	.button:hover {
 		text-decoration-line: underline;
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-xs);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* 999px: any radius larger than the tag scales down to half circles at
+	   the ends. */
+	.tags__item {
+		padding: var(--space-2xs) var(--space-xs);
+		border-radius: 999px;
+		background: var(--color-tag-bg);
+		color: var(--color-tag-ink);
+		font-size: 0.8rem;
 	}
 }
 
