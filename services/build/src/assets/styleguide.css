@@ -4,6 +4,22 @@
 		padding-block: var(--space-2xl);
 	}
 
+	/* The theme toggle where the site header has it, kept in view while the
+	   page scrolls. Its background hides what scrolls under it. */
+	.styleguide-theme {
+		position: sticky;
+		top: var(--space-xs);
+		z-index: 1;
+		inline-size: fit-content;
+		margin-inline-start: auto;
+		padding-inline: var(--space-xs);
+		background: var(--color-bg);
+		color: var(--color-faint);
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		text-underline-offset: 3px;
+	}
+
 	.styleguide > section {
 		margin-block-start: var(--space-section);
 	}

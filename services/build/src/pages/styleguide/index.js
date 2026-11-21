@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { header } from "../../components/header.js";
 import { icon, iconNames } from "../../components/icon.js";
 import { tags } from "../../components/tags.js";
+import { themeToggle } from "../../components/theme-toggle.js";
 import { htmlDocument } from "../../layouts/document.js";
 import { html } from "../../lib/html.js";
 
@@ -113,6 +114,7 @@ export const render = () => htmlDocument({
 	title: "Styleguide",
 	styles: ["/styleguide.css"],
 }, html`<main class="styleguide wrapper">
+	<div class="styleguide-theme">${themeToggle({ site: example })}</div>
 	<h1>Styleguide</h1>
 	<p>
 		The site's building blocks, with example content. Tokens are read from
