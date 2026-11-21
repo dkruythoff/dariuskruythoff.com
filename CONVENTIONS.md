@@ -105,6 +105,8 @@ Two kinds, in two folders with the same name on purpose:
   tag name (`theme-toggle`).
 - An attribute a component sets on itself to work is styled in `blocks`. A
   variation someone chooses in the markup is styled in `exceptions`.
+- A block's variant is a `data-variant` attribute, styled in `exceptions`.
+  The block's own styles are its default look, as with `.button`.
 
 ## Single or multiple
 

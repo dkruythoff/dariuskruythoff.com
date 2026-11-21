@@ -194,6 +194,21 @@ export const render = () => htmlDocument({
 	</section>
 
 	<section>
+		<h2>Buttons</h2>
+		<p>
+			Links that look like buttons, at least 48px tall. Secondary unless
+			<code>data-variant="primary"</code> says otherwise. Hover underlines
+			the label; Tab shows the focus ring.
+		</p>
+		<div class="buttons">
+			<a class="button" data-variant="primary" href="/styleguide/">
+				Primary action
+			</a>
+			<a class="button" href="/styleguide/">Secondary action</a>
+		</div>
+	</section>
+
+	<section>
 		<h2>Header</h2>
 		<p>
 			The logo, the navigation, and on the right one link per other
