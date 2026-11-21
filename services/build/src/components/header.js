@@ -29,8 +29,10 @@ export const header = ({
 		</a>
 		<nav class="header__nav" aria-label="${site.header.navLabel}">
 			${site.header.nav.map(({ id, label }) => {
-				const ariaCurrent = id === current ? html` aria-current="true"` : "";
-				return html`<a href="/${lang}/#${id}"${ariaCurrent}>${label}</a>`;
+				const marked = id === current
+					? html` class="motif" aria-current="true"`
+					: "";
+				return html`<a href="/${lang}/#${id}"${marked}>${label}</a>`;
 			})}
 		</nav>
 		<div class="header__tools">

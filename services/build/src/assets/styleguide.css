@@ -92,6 +92,12 @@
 		gap: var(--space-xs);
 	}
 
+	.motif-sample {
+		display: flex;
+		align-items: center;
+		gap: var(--space-xs);
+	}
+
 	.buttons {
 		display: flex;
 		flex-wrap: wrap;

@@ -25,15 +25,18 @@ test("links every nav item to its section on the home page", () => {
 	}
 });
 
-test("marks only the current nav item", () => {
+test("marks only the current nav item, with the motif bar", () => {
 	const markup = render({ current: "work" });
 
-	assert.ok(markup.includes(`<a href="/en/#work" aria-current="true">`));
+	assert.ok(markup.includes(
+		`<a href="/en/#work" class="motif" aria-current="true">`,
+	));
 	assert.equal(markup.match(/aria-current/g)?.length, 1);
+	assert.equal(markup.match(/class="motif"/g)?.length, 1);
 });
 
 test("marks no nav item when the page names none", () => {
-	assert.doesNotMatch(render(), /aria-current/);
+	assert.doesNotMatch(render(), /aria-current|class="motif"/);
 });
 
 test("renders one language link per translation", () => {

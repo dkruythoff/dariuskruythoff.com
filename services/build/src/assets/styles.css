@@ -156,6 +156,20 @@
 	}
 }
 
+@layer utilities {
+	/* The motif bar, the site's one decorative element: only in section
+	   headings, the current nav item and illustration labels. Only the bar;
+	   the element it's on lays it out and sets the gap. */
+	.motif::before {
+		content: "";
+		display: inline-block;
+		flex: none;
+		inline-size: 0.25em;
+		block-size: 1em;
+		background: var(--color-motif);
+	}
+}
+
 @layer blocks {
 	/* 1rem unless the block around the icon sets --icon-size. Never squeezed
 	   by a flex row. */
@@ -224,17 +238,9 @@
 		color: var(--color-faint);
 	}
 
+	/* The motif bar in front of it comes from .motif. */
 	.header__nav [aria-current] {
 		color: var(--color-ink);
-	}
-
-	/* The motif bar in front of the current item. */
-	.header__nav [aria-current]::before {
-		content: "";
-		flex: none;
-		width: 0.25em;
-		height: 1em;
-		background: var(--color-motif);
 	}
 
 	/* What changes the page as a whole (its language, its theme), kept to the
@@ -303,6 +309,22 @@
 	/* Only the line: the thickness stays the one every link has on hover. */
 	.button:hover {
 		text-decoration-line: underline;
+	}
+
+	/* An h2 with the motif bar (.motif) in front. Written in normal case; the
+	   capitals come from here. The space around it belongs to the section. */
+	.section-heading {
+		display: flex;
+		align-items: center;
+		gap: var(--space-s);
+		margin: 0;
+		color: var(--color-faint);
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		font-weight: 500;
+		line-height: 1.4;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
 	}
 
 	.tags {

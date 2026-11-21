@@ -174,9 +174,19 @@ export const render = () => htmlDocument({
 		<h2>Motif bar</h2>
 		<p>
 			The site's one decorative element. Used in section headings, the
-			current navigation item and illustration labels; nowhere else. See
-			the header below.
+			current navigation item and illustration labels; nowhere else. The
+			<code>.motif</code> class draws it; the element it's on lays it out.
 		</p>
+		<p class="motif motif-sample">Example text</p>
+	</section>
+
+	<section>
+		<h2>Section heading</h2>
+		<p>
+			An <code>h2</code> on the site, with the motif bar in front. Shown
+			here as a paragraph, so this page's own headings stay in order.
+		</p>
+		<p class="section-heading motif">Example heading</p>
 	</section>
 
 	<section>
