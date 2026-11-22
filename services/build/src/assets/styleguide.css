@@ -123,7 +123,7 @@
 	}
 
 	/* The hero illustration's stills, as reduced motion shows them. */
-	.stills :is(.fl-wrap, .hero-illustration__fade) {
+	.stills :is(.fl-wrap, .hero-illustration__fade, .hero-illustration__pause) {
 		display: none;
 	}
 

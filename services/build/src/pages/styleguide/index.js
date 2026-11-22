@@ -136,6 +136,7 @@ const exampleIllustration = {
 	wide: "An example description of the wide image",
 	narrow: "An example description of the narrow image",
 	strip: "An example description of the narrow still",
+	pause: "example label",
 };
 
 /** @returns {import("../../lib/html.js").Html} */
@@ -323,6 +324,12 @@ export const render = () => htmlDocument({
 			The design's own animation, a 16-second loop. It scales with its
 			column: every position is a share of its width. Screen readers get
 			one description instead of the moving parts.
+		</p>
+		<p>
+			The switch at the bottom right pauses it, without JavaScript, and is
+			live on every example here. It's on while the animation plays; its
+			label stays the same, and the icon shows what pressing it does.
+			Hidden with reduced motion, when nothing moves.
 		</p>
 		${heroIllustration(exampleIllustration)}
 		<h3>In a narrow space</h3>

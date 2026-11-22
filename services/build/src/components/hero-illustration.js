@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { Html, html } from "../lib/html.js";
+import { icon } from "./icon.js";
 import { html as heroFlow } from "../vendor/hero-flow.mjs";
 
 /** @param {string} file a file in src/vendor */
@@ -47,10 +48,15 @@ const still = ({ light, dark }, label) =>
  * one's keyframes are in /hero-flow.css; the rest is in
  * /hero-illustration.css. A page that shows it loads both.
  *
+ * One switch pauses whichever animation shows, without JavaScript: the
+ * stylesheet reads the checkbox. It's named after what it switches and is
+ * on while the animation plays, so its name never changes: a screen reader
+ * says on or off, and the icon shows what pressing it does.
+ *
  * @param {import("../lib/types.ts").HeroIllustration} illustration
  * @returns {import("../lib/html.js").Html}
  */
-export const heroIllustration = ({ wide, narrow, strip }) => {
+export const heroIllustration = ({ wide, narrow, strip, pause }) => {
 	// The generator puts the description into its markup as is, so it gets
 	// the escaped text.
 	const label = String(html`${wide}`);
@@ -66,5 +72,16 @@ export const heroIllustration = ({ wide, narrow, strip }) => {
 			</div>
 			${still(stills.narrow, strip)}
 		</div>
+		<label class="hero-illustration__pause">
+			<input
+				class="visually-hidden"
+				type="checkbox"
+				role="switch"
+				checked
+			>
+			<span class="hero-illustration__pause-icon">${icon("pause")}</span>
+			<span class="hero-illustration__play-icon">${icon("play")}</span>
+			${pause}
+		</label>
 	</figure>`;
 };

@@ -6,6 +6,7 @@ const example = {
 	wide: "A wide description",
 	narrow: "A narrow description",
 	strip: "A strip description",
+	pause: "A pause label",
 };
 
 const markup = String(heroIllustration(example));
@@ -39,11 +40,13 @@ test("escapes the descriptions", () => {
 		wide: '"><b>',
 		narrow: "<i>",
 		strip: "<u>",
+		pause: "<s>",
 	}));
 
 	assert.match(escaped, /aria-label="&quot;&gt;&lt;b&gt;"/);
 	assert.match(escaped, /aria-label="&lt;i&gt;"/);
 	assert.match(escaped, /aria-label="&lt;u&gt;"/);
+	assert.match(escaped, /&lt;s&gt;\s*<\/label>/);
 });
 
 test("takes one drawing from the phone fade's demo page", () => {
@@ -61,8 +64,23 @@ test("gives each still both themes, light first", () => {
 	assert.deepEqual(schemes, ["light", "dark", "light", "dark"]);
 });
 
-// Both came with a pause control of their own; the site has one for both
-// animations.
-test("has no pause control from the design's files", () => {
-	assert.doesNotMatch(markup, /<input/);
+// Both of the design's files came with a pause control of their own; the
+// site has one for both animations.
+test("has one pause control, a switch that starts on", () => {
+	const inputs = markup.match(/<input[^>]*>/g) ?? [];
+
+	assert.equal(inputs.length, 1);
+	assert.match(inputs[0], /type="checkbox"\s+role="switch"\s+checked/);
+});
+
+// The label names the switch after what it switches; the name stays, only
+// the icon changes.
+test("labels the switch with its text, after both icons", () => {
+	const label = markup.match(
+		/<label class="hero-illustration__pause">[\s\S]*<\/label>/,
+	)?.[0] ?? "";
+
+	assert.match(label, /^<label[^>]*>\s*<input/);
+	assert.match(label, /#pause[\s\S]*#play/);
+	assert.match(label, /A pause label\s*<\/label>$/);
 });

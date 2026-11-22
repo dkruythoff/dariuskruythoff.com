@@ -18,8 +18,72 @@
 		--fl-page: light-dark(#FFFFFF, #F2F4F7);
 		--fl-design: #E4E6EB;
 		--fl-edge: inset 0 0 0 1px light-dark(#CDD1DA, transparent);
+		position: relative;
 		margin: 0;
 		margin-block-end: var(--space-section);
+	}
+
+	/* One switch for whichever animation shows. Narrow: on its own line
+	   under the fade, at the right. Wide: over the animation's bottom-right
+	   corner, on the page's background, so parts that pass under it don't
+	   show through. */
+	.hero-illustration__pause {
+		display: flex;
+		align-items: center;
+		gap: var(--space-xs);
+		inline-size: fit-content;
+		min-height: var(--target-min);
+		margin-inline-start: auto;
+		margin-block-start: var(--space-xs);
+		padding-inline: var(--space-2xs);
+		color: var(--color-muted);
+		font-size: 0.8rem;
+		cursor: pointer;
+		--icon-size: 0.875rem;
+	}
+
+	@container hero-illustration (width > 34.5rem) {
+		.hero-illustration__pause {
+			position: absolute;
+			inset-inline-end: 0;
+			inset-block-end: 0;
+			background: var(--color-bg);
+		}
+	}
+
+	/* The checkbox is hidden, so the label shows its focus ring, as the
+	   global one. */
+	.hero-illustration__pause:has(:focus-visible) {
+		outline: 2px solid var(--color-motif);
+		outline-offset: 3px;
+		border-radius: 2px;
+	}
+
+	/* The switch is on while the animation plays. The icon shows what
+	   pressing it does: pause while on, play while off. */
+	.hero-illustration__pause-icon {
+		display: flex;
+	}
+
+	.hero-illustration__play-icon {
+		display: none;
+	}
+
+	.hero-illustration__pause:has(input:not(:checked))
+		.hero-illustration__pause-icon {
+		display: none;
+	}
+
+	.hero-illustration__pause:has(input:not(:checked))
+		.hero-illustration__play-icon {
+		display: flex;
+	}
+
+	/* Off: every animation in the figure stops where it is. !important
+	   because the generator's CSS is in no layer, which beats every layer;
+	   for !important the order turns around. */
+	.hero-illustration:has(.hero-illustration__pause input:not(:checked)) * {
+		animation-play-state: paused !important;
 	}
 
 	/* Narrow: the fade. Wide, past the design's 600px window less the page's
@@ -45,7 +109,8 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.hero-illustration__fade {
+		.hero-illustration__fade,
+		.hero-illustration__pause {
 			display: none;
 		}
 

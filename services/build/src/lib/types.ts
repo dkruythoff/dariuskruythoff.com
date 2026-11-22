@@ -44,6 +44,11 @@ export interface HeroIllustration {
 	narrow: string;
 	/** Describes the phone fade's still, a strip, as one image. */
 	strip: string;
+	/**
+	 * The pause switch's name: what it switches, the same whether on or off.
+	 * Lowercase, because the play or pause icon in front reads as its verb.
+	 */
+	pause: string;
 }
 
 /** What the bare HTML document needs. */
