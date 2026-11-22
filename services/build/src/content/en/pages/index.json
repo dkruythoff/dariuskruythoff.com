@@ -1,4 +1,35 @@
 {
-	"eyebrow": "Frontend architect · design systems",
-	"intro": "I build design systems and frontends that stay simple as they grow. Over two decades on the web, close to the platform."
+	"eyebrow": ["Frontend architect", "design systems"],
+	"intro": "I build design systems and frontends that stay simple as they grow. Over two decades on the web, close to the platform.",
+	"availability": {
+		"status": "Available",
+		"text": "for contract (B2B) and permanent roles · remote EU (CET/CEST)",
+		"link": { "label": "Get in touch", "section": "contact" }
+	},
+	"info": [
+		{ "icon": "map-pin", "label": "Ribera Alta, Valencia, Spain" },
+		{ "icon": "message-square", "label": "English, Spanish, Dutch" },
+		{
+			"icon": "linkedin",
+			"label": "LinkedIn",
+			"href": "https://www.linkedin.com/in/dkruythoff"
+		},
+		{
+			"icon": "github",
+			"label": "GitHub",
+			"href": "https://github.com/dkruythoff"
+		},
+		{
+			"icon": "file-down",
+			"label": "CV (EN)",
+			"hiddenText": ", PDF",
+			"href": "/CV-Darius-Kruythoff-EN.pdf"
+		},
+		{
+			"icon": "file-down",
+			"label": "CV (ES)",
+			"hiddenText": ", PDF",
+			"href": "/CV-Darius-Kruythoff-ES.pdf"
+		}
+	]
 }

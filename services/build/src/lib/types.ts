@@ -16,6 +16,26 @@ export interface PageContext {
 	translations: Translation[];
 }
 
+/** Whether the site's owner can be hired, and a link to get in touch. */
+export interface Availability {
+	/** Shown in bold, first: "Available". */
+	status: string;
+	/** The rest of the sentence. */
+	text: string;
+	/** A section of the home page, by its id. */
+	link: { label: string; section: string };
+}
+
+/** One fact in the hero's info row. A link when it has an href. */
+export interface InfoItem {
+	/** A file in src/icons, without .svg. */
+	icon: string;
+	label: string;
+	href?: string;
+	/** Read out after the label, not shown: ", PDF". */
+	hiddenText?: string;
+}
+
 /** What the bare HTML document needs. */
 export interface DocumentOptions {
 	lang: string;

@@ -1,5 +1,14 @@
 import { html } from "../lib/html.js";
 
+// Fonts the top of the home page shows: the header (mono), the body text and
+// the name. Loaded before the stylesheet asks for them, so the text swaps to
+// its own face sooner. A preloaded font a page doesn't use costs a download.
+const fonts = [
+	"ibm-plex-mono-latin-400-normal.woff2",
+	"ibm-plex-sans-latin-400-normal.woff2",
+	"public-sans-latin-500-normal.woff2",
+];
+
 /**
  * The bare HTML document: head and body, no page frame. Layouts and pages that
  * need a frame of their own build on this.
@@ -25,6 +34,8 @@ export const htmlDocument = ({ lang, title, styles = [] }, content) =>
 		} catch {}
 	</script>
 	<link rel="icon" href="/favicon.svg">
+	${fonts.map((file) => html`<link rel="preload" href="/fonts/${file}"
+		as="font" type="font/woff2" crossorigin>`)}
 	<link rel="stylesheet" href="/styles.css">
 	${styles.map((href) => html`<link rel="stylesheet" href="${href}">`)}
 	<script type="module" src="/main.js"></script>

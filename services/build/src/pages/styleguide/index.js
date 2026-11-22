@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
+import { availability } from "../../components/availability.js";
 import { header } from "../../components/header.js";
 import { icon, iconNames } from "../../components/icon.js";
+import { infoRow } from "../../components/info-row.js";
 import { tags } from "../../components/tags.js";
 import { themeToggle } from "../../components/theme-toggle.js";
 import { htmlDocument } from "../../layouts/document.js";
@@ -106,6 +108,26 @@ const exampleTags = [
 	"Tag four",
 	"Tag five",
 	"Tag six",
+];
+
+/** @type {import("../../lib/types.ts").Availability} */
+const exampleAvailability = {
+	status: "Status",
+	text: "and a sentence that says for what, and from where",
+	link: { label: "Example link", section: "one" },
+};
+
+/** @type {import("../../lib/types.ts").InfoItem[]} */
+const exampleInfo = [
+	{ icon: "map-pin", label: "A plain fact" },
+	{ icon: "message-square", label: "Another plain fact" },
+	{ icon: "github", label: "A link", href: "/styleguide/" },
+	{
+		icon: "file-down",
+		label: "A file",
+		hiddenText: ", file type",
+		href: "/styleguide/",
+	},
 ];
 
 /** @returns {import("../../lib/html.js").Html} */
@@ -264,6 +286,27 @@ export const render = () => htmlDocument({
 		${tags(exampleTags)}
 		<h3>In a narrow space</h3>
 		<div class="narrow">${tags(exampleTags)}</div>
+	</section>
+
+	<section>
+		<h2>Availability box</h2>
+		<p>
+			A status in bold, a sentence, and a link to a section of the home page
+			on its own line. In the hero it's exactly as wide as the name.
+		</p>
+		${availability(exampleAvailability, "en")}
+	</section>
+
+	<section>
+		<h2>Info row</h2>
+		<p>
+			Any number of facts, each with an icon. A fact with a link is in the
+			text colour, the others are muted. Hidden text after a label, like
+			", PDF", is read out but not shown.
+		</p>
+		${infoRow(exampleInfo)}
+		<h3>In a narrow space</h3>
+		<div class="narrow">${infoRow(exampleInfo)}</div>
 	</section>
 
 	<section>

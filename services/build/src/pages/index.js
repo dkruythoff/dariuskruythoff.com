@@ -1,3 +1,5 @@
+import { availability } from "../components/availability.js";
+import { infoRow } from "../components/info-row.js";
 import { layout } from "../layouts/default.js";
 import { html } from "../lib/html.js";
 
@@ -8,8 +10,28 @@ import { html } from "../lib/html.js";
  * @param {PageContext & { page: IndexContent }} context
  * @returns {import("../lib/html.js").Html}
  */
-export const render = (context) => layout(context, html`<main>
-	<p>${context.page.eyebrow}</p>
-	<h1>${context.site.name}</h1>
-	<p>${context.page.intro}</p>
-</main>`);
+export const render = (context) => {
+	const { lang, site, page } = context;
+	// Each part stays on one line, with the dot after it, so a narrow screen
+	// breaks the eyebrow after a dot.
+	const last = page.eyebrow.length - 1;
+	const eyebrow = page.eyebrow
+		.map((part, index) => (index < last ? `${part} ·` : part));
+
+	return layout(context, html`<main>
+		<div class="hero">
+			<p class="hero__eyebrow">
+				${eyebrow.map((part) => html`<span
+					class="hero__eyebrow-part">${part}</span> `)}
+			</p>
+			<div class="hero__name-group">
+				<h1 class="hero__name">${site.name}</h1>
+				<div class="hero__fit">
+					<p class="hero__intro">${page.intro}</p>
+					${availability(page.availability, lang)}
+				</div>
+			</div>
+			${infoRow(page.info)}
+		</div>
+	</main>`);
+};
