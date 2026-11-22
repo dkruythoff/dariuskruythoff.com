@@ -36,6 +36,12 @@ export interface InfoItem {
 	hiddenText?: string;
 }
 
+/** Text alternatives for the illustration under the hero. */
+export interface HeroIllustration {
+	/** Describes the wide animation as one image. */
+	wide: string;
+}
+
 /** What the bare HTML document needs. */
 export interface DocumentOptions {
 	lang: string;

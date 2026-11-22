@@ -454,6 +454,24 @@
 		font-size: 1.25rem;
 		line-height: 1.5;
 	}
+
+	/* The animation's own styles come from the design's generator, in
+	   /hero-flow.css. This sets the theme colours it asks for (--fl-*), from
+	   the site's tokens where they match. The parts inside keep the fixed
+	   colours the design gave them. */
+	.hero-illustration {
+		--fl-ink: var(--color-ink);
+		--fl-faint: var(--color-faint);
+		--fl-mint: var(--color-motif);
+		--fl-cut: var(--color-accent-fill);
+		--fl-lib: var(--color-surface);
+		--fl-libline: light-dark(#CDD1DA, #6A7084);
+		--fl-page: light-dark(#FFFFFF, #F2F4F7);
+		--fl-design: #E4E6EB;
+		--fl-edge: inset 0 0 0 1px light-dark(#CDD1DA, transparent);
+		margin: 0;
+		margin-block-end: var(--space-section);
+	}
 }
 
 @layer exceptions {

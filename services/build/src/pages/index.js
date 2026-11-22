@@ -1,4 +1,5 @@
 import { availability } from "../components/availability.js";
+import { heroIllustration } from "../components/hero-illustration.js";
 import { infoRow } from "../components/info-row.js";
 import { layout } from "../layouts/default.js";
 import { html } from "../lib/html.js";
@@ -33,5 +34,6 @@ export const render = (context) => {
 			</div>
 			${infoRow(page.info)}
 		</div>
-	</main>`);
+		${heroIllustration(page.illustration)}
+	</main>`, ["/hero-flow.css"]);
 };

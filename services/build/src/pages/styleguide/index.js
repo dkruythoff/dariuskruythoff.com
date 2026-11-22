@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { availability } from "../../components/availability.js";
 import { header } from "../../components/header.js";
+import { heroIllustration } from "../../components/hero-illustration.js";
 import { icon, iconNames } from "../../components/icon.js";
 import { infoRow } from "../../components/info-row.js";
 import { tags } from "../../components/tags.js";
@@ -130,11 +131,14 @@ const exampleInfo = [
 	},
 ];
 
+/** @type {import("../../lib/types.ts").HeroIllustration} */
+const exampleIllustration = { wide: "An example description of the image" };
+
 /** @returns {import("../../lib/html.js").Html} */
 export const render = () => htmlDocument({
 	lang: "en",
 	title: "Styleguide",
-	styles: ["/styleguide.css"],
+	styles: ["/hero-flow.css", "/styleguide.css"],
 }, html`<main class="styleguide wrapper">
 	<div class="styleguide-theme">${themeToggle({ site: example })}</div>
 	<h1>Styleguide</h1>
@@ -307,6 +311,16 @@ export const render = () => htmlDocument({
 		${infoRow(exampleInfo)}
 		<h3>In a narrow space</h3>
 		<div class="narrow">${infoRow(exampleInfo)}</div>
+	</section>
+
+	<section>
+		<h2>Hero illustration</h2>
+		<p>
+			The design's own animation, a 16-second loop. It scales with its
+			column: every position is a share of its width. Screen readers get
+			one description instead of the moving parts.
+		</p>
+		${heroIllustration(exampleIllustration)}
 	</section>
 
 	<section>

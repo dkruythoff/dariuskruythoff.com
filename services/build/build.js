@@ -9,6 +9,7 @@ import {
 } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { sprite } from "./src/lib/sprite.js";
+import { CSS as heroFlowCss } from "./src/vendor/hero-flow.mjs";
 
 const source = "src";
 const output = "dist";
@@ -52,6 +53,10 @@ for (const file of iconFiles) {
 	icons.push({ file, svg: await readFile(join(iconFolder, file), "utf8") });
 }
 await writeFile(join(output, "sprites.svg"), sprite(icons));
+
+// The wide hero animation's keyframes and layout, as the design delivered
+// them (src/vendor/hero-flow.mjs). Pages that show it load /hero-flow.css.
+await writeFile(join(output, "hero-flow.css"), heroFlowCss);
 
 // src/pages/about/index.js takes its text from
 // src/content/<lang>/pages/about/index.json and is written to

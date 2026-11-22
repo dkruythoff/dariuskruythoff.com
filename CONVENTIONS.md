@@ -24,6 +24,9 @@ pieces that exist; a new pattern gets a line here once it's settled.
   needs no code.
 - `icons/`: one SVG file per icon, built into `/sprites.svg`.
 - `assets/`: copied to the site as is. Styles, fonts, and client code.
+- `vendor/`: code delivered from outside, kept as it came, so these
+  conventions don't apply to it. Any change is listed at the top of the
+  file.
 
 ## JavaScript
 
@@ -47,6 +50,10 @@ Two kinds, in two folders with the same name on purpose:
   run in the browser.
 - `assets/main.js` is the site's one script. Every client component is
   imported there: a new component is a new import.
+- If it can work without JavaScript, it works without JavaScript. This goes
+  for anything, the hero animation included. Needing JavaScript for
+  something that could do without is a mistake, or a gap in what we knew
+  when building it.
 - A component that only exists with JavaScript renders its own contents in
   the browser. The server outputs the empty element, with what it needs to
   know (like its labels) as attributes.
