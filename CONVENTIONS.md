@@ -95,8 +95,9 @@ Two kinds, in two folders with the same name on purpose:
   `global`. A block changes it only where the design does, and only the
   part that differs, as the header does with its hover-only underline.
 - A utility class is added when a second place needs it, not before.
-- The motif bar is the `.motif` utility. It draws only the bar; the element
-  it's on lays it out and sets the gap.
+- The motif bar is the `.motif` utility. It draws the bar and puts it in
+  front of the element's text, with one gap everywhere. A block that has its
+  own display (like a header link's `inline-flex`) keeps it.
 - A component responds to the space it gets: container queries, with a
   media query only where a container query can't do the job.
 - A component is its own container: its root element is the query

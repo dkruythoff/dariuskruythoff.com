@@ -77,7 +77,9 @@
 		font-size: 1.5rem;
 	}
 
-	.spaces {
+	/* One row per token: name, value, and a bar where the value is a length
+	   that fits. */
+	.tokens {
 		display: grid;
 		grid-template-columns: auto auto 1fr;
 		align-items: center;
@@ -87,7 +89,7 @@
 		list-style: none;
 	}
 
-	.space {
+	.tokens__item {
 		display: grid;
 		grid-column: 1 / -1;
 		grid-template-columns: subgrid;
@@ -108,12 +110,6 @@
 		gap: var(--space-xs);
 	}
 
-	.motif-sample {
-		display: flex;
-		align-items: center;
-		gap: var(--space-xs);
-	}
-
 	.buttons {
 		display: flex;
 		flex-wrap: wrap;
@@ -126,7 +122,7 @@
 		border-inline: 1px dashed var(--color-line);
 	}
 
-	.space__bar {
+	.tokens__bar {
 		inline-size: var(--space);
 		block-size: var(--space-s);
 		background: var(--color-faint);

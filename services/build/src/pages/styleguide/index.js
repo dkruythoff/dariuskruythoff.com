@@ -161,14 +161,26 @@ export const render = () => htmlDocument({
 
 	<section>
 		<h2>Spacing</h2>
-		<ul class="spaces">
+		<ul class="tokens">
 			${tokens("space").map(({ name, value }) => html`<li
-				class="space"
+				class="tokens__item"
 				style="--space: var(${name})">
 				<code>${name}</code>
 				<code>${value}</code>
-				<span class="space__bar"></span>
+				<span class="tokens__bar"></span>
 			</li>`)}
+		</ul>
+	</section>
+
+	<section>
+		<h2>Layout</h2>
+		<p>The page's width and the smallest height of a target.</p>
+		<ul class="tokens">
+			${[...tokens("page"), ...tokens("target")].map(({ name, value }) =>
+				html`<li class="tokens__item">
+					<code>${name}</code>
+					<code>${value}</code>
+				</li>`)}
 		</ul>
 	</section>
 
@@ -177,9 +189,9 @@ export const render = () => htmlDocument({
 		<p>
 			The site's one decorative element. Used in section headings, the
 			current navigation item and illustration labels; nowhere else. The
-			<code>.motif</code> class draws it; the element it's on lays it out.
+			<code>.motif</code> class draws it in front of the element's text.
 		</p>
-		<p class="motif motif-sample">Example text</p>
+		<p class="motif">Example text</p>
 	</section>
 
 	<section>
@@ -227,6 +239,19 @@ export const render = () => htmlDocument({
 				Primary action
 			</a>
 			<a class="button" href="/styleguide/">Secondary action</a>
+		</div>
+		<h3>In a narrow space</h3>
+		<p>
+			A button is as wide as its label until the space runs out; then the
+			label wraps.
+		</p>
+		<div class="narrow buttons">
+			<a class="button" data-variant="primary" href="/styleguide/">
+				A primary action with a label too long for one line
+			</a>
+			<a class="button" href="/styleguide/">
+				A secondary action with a label too long for one line
+			</a>
 		</div>
 	</section>
 

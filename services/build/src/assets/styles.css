@@ -158,8 +158,14 @@
 
 @layer utilities {
 	/* The motif bar, the site's one decorative element: only in section
-	   headings, the current nav item and illustration labels. Only the bar;
-	   the element it's on lays it out and sets the gap. */
+	   headings, the current nav item and illustration labels. It puts the bar
+	   in front of the element's text; a block's own display wins by layer. */
+	.motif {
+		display: flex;
+		align-items: center;
+		gap: var(--space-xs);
+	}
+
 	.motif::before {
 		content: "";
 		display: inline-block;
@@ -234,7 +240,6 @@
 	}
 
 	.header__nav a {
-		gap: var(--space-xs);
 		color: var(--color-faint);
 	}
 
@@ -314,9 +319,6 @@
 	/* An h2 with the motif bar (.motif) in front. Written in normal case; the
 	   capitals come from here. The space around it belongs to the section. */
 	.section-heading {
-		display: flex;
-		align-items: center;
-		gap: var(--space-s);
 		margin: 0;
 		color: var(--color-faint);
 		font-family: var(--font-mono);
