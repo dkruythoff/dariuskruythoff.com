@@ -38,10 +38,50 @@
 		}
 	}
 
-	/* The generator's CSS hides the wide animation the same way. */
+	/* Reduced motion: a still in place of each animation. The generator's CSS
+	   hides the wide animation the same way. */
+	.hero-illustration__still {
+		display: none;
+	}
+
 	@media (prefers-reduced-motion: reduce) {
-		.hero-illustration__narrow {
+		.hero-illustration__fade {
 			display: none;
+		}
+
+		.hero-illustration__still {
+			display: block;
+		}
+	}
+
+	/* The stills came as fixed-size files; they scale with the column. */
+	.hero-illustration__still svg {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+	}
+
+	/* Each still is there in both themes, with the theme's colours fixed in
+	   the file. Only the current theme's shows: the toggle's choice, or else
+	   the system's. Light unless something says dark. */
+	.hero-illustration__still [data-scheme="dark"],
+	:root[data-theme="dark"] .hero-illustration__still [data-scheme="light"] {
+		display: none;
+	}
+
+	:root[data-theme="dark"] .hero-illustration__still [data-scheme="dark"] {
+		display: block;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme="light"])
+			.hero-illustration__still [data-scheme="light"] {
+			display: none;
+		}
+
+		:root:not([data-theme="light"])
+			.hero-illustration__still [data-scheme="dark"] {
+			display: block;
 		}
 	}
 
@@ -49,7 +89,7 @@
 	   class names it keeps: designs, then the library, then pages, in a
 	   10-second loop. Every group in the drawing has one of these names and
 	   starts hidden. */
-	.hero-illustration__narrow g {
+	.hero-illustration__fade g {
 		opacity: 0;
 		animation-duration: 10s;
 		animation-timing-function: ease-in-out;
@@ -58,41 +98,41 @@
 	}
 
 	/* Designs: label, page, parts. */
-	.hero-illustration__narrow .f3-dl {
+	.hero-illustration__fade .f3-dl {
 		animation-name: f3dl;
 	}
 
-	.hero-illustration__narrow .f3-dbg {
+	.hero-illustration__fade .f3-dbg {
 		animation-name: f3dbg;
 	}
 
-	.hero-illustration__narrow .f3-dp {
+	.hero-illustration__fade .f3-dp {
 		animation-name: f3dp;
 	}
 
 	/* Library: label, background, parts. */
-	.hero-illustration__narrow .f3-ll {
+	.hero-illustration__fade .f3-ll {
 		animation-name: f3ll;
 	}
 
-	.hero-illustration__narrow .f3-lbg {
+	.hero-illustration__fade .f3-lbg {
 		animation-name: f3lbg;
 	}
 
-	.hero-illustration__narrow .f3-lp {
+	.hero-illustration__fade .f3-lp {
 		animation-name: f3lp;
 	}
 
 	/* Pages: label, backgrounds, parts. */
-	.hero-illustration__narrow .f3-pl {
+	.hero-illustration__fade .f3-pl {
 		animation-name: f3pl;
 	}
 
-	.hero-illustration__narrow .f3-pbg {
+	.hero-illustration__fade .f3-pbg {
 		animation-name: f3pbg;
 	}
 
-	.hero-illustration__narrow .f3-pp {
+	.hero-illustration__fade .f3-pp {
 		animation-name: f3pp;
 	}
 

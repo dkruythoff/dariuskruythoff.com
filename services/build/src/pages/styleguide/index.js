@@ -135,6 +135,7 @@ const exampleInfo = [
 const exampleIllustration = {
 	wide: "An example description of the wide image",
 	narrow: "An example description of the narrow image",
+	strip: "An example description of the narrow still",
 };
 
 /** @returns {import("../../lib/html.js").Html} */
@@ -331,6 +332,14 @@ export const render = () => htmlDocument({
 			10-second loop.
 		</p>
 		<div class="narrow">${heroIllustration(exampleIllustration)}</div>
+		<h3>Stills, for reduced motion</h3>
+		<p>
+			With reduced motion on, a still replaces each animation. They're shown
+			here whatever the setting. Each comes in both themes; the theme
+			toggle switches them.
+		</p>
+		<div class="stills">${heroIllustration(exampleIllustration)}</div>
+		<div class="narrow stills">${heroIllustration(exampleIllustration)}</div>
 	</section>
 
 	<section>

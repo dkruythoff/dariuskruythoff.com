@@ -122,6 +122,15 @@
 		border-inline: 1px dashed var(--color-line);
 	}
 
+	/* The hero illustration's stills, as reduced motion shows them. */
+	.stills :is(.fl-wrap, .hero-illustration__fade) {
+		display: none;
+	}
+
+	.stills .hero-illustration__still {
+		display: block;
+	}
+
 	.tokens__bar {
 		inline-size: var(--space);
 		block-size: var(--space-s);
