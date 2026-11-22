@@ -93,6 +93,9 @@ Two kinds, in two folders with the same name on purpose:
   - `exceptions`: a block in a different state, set with a data attribute.
 - The styleguide's own styles are in `assets/styleguide.css`, loaded only
   on that page.
+- A large block that only some pages show gets a stylesheet of its own,
+  loaded by those pages, like `assets/hero-illustration.css`. Its rules sit
+  in the same layers; `styles.css` declares their order.
 - Tokens are named by role (`--color-ink`, `--color-muted`), not by value.
 - Each colour token is `light-dark(light, dark)`. `data-theme` on `<html>`
   only switches `color-scheme`.

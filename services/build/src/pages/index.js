@@ -35,5 +35,5 @@ export const render = (context) => {
 			${infoRow(page.info)}
 		</div>
 		${heroIllustration(page.illustration)}
-	</main>`, ["/hero-flow.css"]);
+	</main>`, ["/hero-flow.css", "/hero-illustration.css"]);
 };

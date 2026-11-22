@@ -132,13 +132,16 @@ const exampleInfo = [
 ];
 
 /** @type {import("../../lib/types.ts").HeroIllustration} */
-const exampleIllustration = { wide: "An example description of the image" };
+const exampleIllustration = {
+	wide: "An example description of the wide image",
+	narrow: "An example description of the narrow image",
+};
 
 /** @returns {import("../../lib/html.js").Html} */
 export const render = () => htmlDocument({
 	lang: "en",
 	title: "Styleguide",
-	styles: ["/hero-flow.css", "/styleguide.css"],
+	styles: ["/hero-flow.css", "/hero-illustration.css", "/styleguide.css"],
 }, html`<main class="styleguide wrapper">
 	<div class="styleguide-theme">${themeToggle({ site: example })}</div>
 	<h1>Styleguide</h1>
@@ -321,6 +324,13 @@ export const render = () => htmlDocument({
 			one description instead of the moving parts.
 		</p>
 		${heroIllustration(exampleIllustration)}
+		<h3>In a narrow space</h3>
+		<p>
+			At 34.5rem wide or less (a 600px window, less the page's padding) the
+			illustration measures itself and shows a simpler fade instead, a
+			10-second loop.
+		</p>
+		<div class="narrow">${heroIllustration(exampleIllustration)}</div>
 	</section>
 
 	<section>

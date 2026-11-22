@@ -1,0 +1,154 @@
+/* The illustration under the hero, loaded only by the pages that show it,
+   together with /hero-flow.css (the wide animation, from the design's
+   generator). Same layers as styles.css, which declares their order. */
+@layer blocks {
+	/* Holds both animations and measures itself to show one. Both take the
+	   theme colours they ask for (--fl-*) from here, from the site's tokens
+	   where they match. The parts inside keep the fixed colours the design
+	   gave them. */
+	.hero-illustration {
+		container: hero-illustration / inline-size;
+
+		--fl-ink: var(--color-ink);
+		--fl-faint: var(--color-faint);
+		--fl-mint: var(--color-motif);
+		--fl-cut: var(--color-accent-fill);
+		--fl-lib: var(--color-surface);
+		--fl-libline: light-dark(#CDD1DA, #6A7084);
+		--fl-page: light-dark(#FFFFFF, #F2F4F7);
+		--fl-design: #E4E6EB;
+		--fl-edge: inset 0 0 0 1px light-dark(#CDD1DA, transparent);
+		margin: 0;
+		margin-block-end: var(--space-section);
+	}
+
+	/* Narrow: the fade. Wide, past the design's 600px window less the page's
+	   side padding: the animation. */
+	.hero-illustration__wide {
+		display: none;
+	}
+
+	@container hero-illustration (width > 34.5rem) {
+		.hero-illustration__wide {
+			display: block;
+		}
+
+		.hero-illustration__narrow {
+			display: none;
+		}
+	}
+
+	/* The generator's CSS hides the wide animation the same way. */
+	@media (prefers-reduced-motion: reduce) {
+		.hero-illustration__narrow {
+			display: none;
+		}
+	}
+
+	/* The fade, from the design's demo (src/vendor/hero-narrow.html), whose
+	   class names it keeps: designs, then the library, then pages, in a
+	   10-second loop. Every group in the drawing has one of these names and
+	   starts hidden. */
+	.hero-illustration__narrow g {
+		opacity: 0;
+		animation-duration: 10s;
+		animation-timing-function: ease-in-out;
+		animation-iteration-count: infinite;
+		animation-fill-mode: both;
+	}
+
+	/* Designs: label, page, parts. */
+	.hero-illustration__narrow .f3-dl {
+		animation-name: f3dl;
+	}
+
+	.hero-illustration__narrow .f3-dbg {
+		animation-name: f3dbg;
+	}
+
+	.hero-illustration__narrow .f3-dp {
+		animation-name: f3dp;
+	}
+
+	/* Library: label, background, parts. */
+	.hero-illustration__narrow .f3-ll {
+		animation-name: f3ll;
+	}
+
+	.hero-illustration__narrow .f3-lbg {
+		animation-name: f3lbg;
+	}
+
+	.hero-illustration__narrow .f3-lp {
+		animation-name: f3lp;
+	}
+
+	/* Pages: label, backgrounds, parts. */
+	.hero-illustration__narrow .f3-pl {
+		animation-name: f3pl;
+	}
+
+	.hero-illustration__narrow .f3-pbg {
+		animation-name: f3pbg;
+	}
+
+	.hero-illustration__narrow .f3-pp {
+		animation-name: f3pp;
+	}
+
+	@keyframes f3dl {
+		0% { opacity: 0; }
+		5%, 26% { opacity: 1; }
+		31%, 100% { opacity: 0; }
+	}
+
+	@keyframes f3dbg {
+		0% { opacity: 0; }
+		5%, 25% { opacity: 1; }
+		29%, 100% { opacity: 0; }
+	}
+
+	/* Each part drifts away along its own --ox and --oy. */
+	@keyframes f3dp {
+		0% { opacity: 0; transform: none; }
+		5%, 25% { opacity: 1; transform: none; }
+		33%, 100% { opacity: 0; transform: translate(var(--ox), var(--oy)); }
+	}
+
+	@keyframes f3ll {
+		0%, 33% { opacity: 0; }
+		38%, 60% { opacity: 1; }
+		64%, 100% { opacity: 0; }
+	}
+
+	@keyframes f3lbg {
+		0%, 34% { opacity: 0; }
+		38%, 60% { opacity: 1; }
+		64%, 100% { opacity: 0; }
+	}
+
+	/* Each part arrives from its own --ix and --iy. */
+	@keyframes f3lp {
+		0%, 32% { opacity: 0; transform: translate(var(--ix), var(--iy)); }
+		40%, 60% { opacity: 1; transform: none; }
+		64%, 100% { opacity: 0; transform: none; }
+	}
+
+	@keyframes f3pl {
+		0%, 64% { opacity: 0; }
+		68%, 91% { opacity: 1; }
+		96%, 100% { opacity: 0; }
+	}
+
+	@keyframes f3pbg {
+		0%, 64% { opacity: 0; }
+		67%, 91% { opacity: 1; }
+		95%, 100% { opacity: 0; }
+	}
+
+	@keyframes f3pp {
+		0%, 65% { opacity: 0; transform: translateY(14px); }
+		70%, 90% { opacity: 1; transform: none; }
+		94%, 100% { opacity: 0; transform: none; }
+	}
+}

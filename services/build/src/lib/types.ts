@@ -40,6 +40,8 @@ export interface InfoItem {
 export interface HeroIllustration {
 	/** Describes the wide animation as one image. */
 	wide: string;
+	/** Describes the phone fade as one image. */
+	narrow: string;
 }
 
 /** What the bare HTML document needs. */
