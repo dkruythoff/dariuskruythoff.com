@@ -9,6 +9,9 @@ import { html } from "../lib/html.js";
 //   /sprites-LICENSE.
 // - github, linkedin: Font Awesome Free brands (fontawesome.com), CC BY 4.0.
 //   The comment inside each file is the attribution; keep it.
+// - aon, dpg, epo, hema, klm, lvnl, nn, tudelft: client logos, from the
+//   hectius sprites, made single-colour. planetx: traced from the old logo on
+//   Planet X's YouTube page. Trademarks of their owners.
 
 /** The name of every icon: its file name without .svg. */
 export const iconNames = (await readdir(new URL("../icons/", import.meta.url)))
