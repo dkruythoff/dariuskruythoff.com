@@ -454,6 +454,78 @@
 		font-size: 1.25rem;
 		line-height: 1.5;
 	}
+
+	/* The heading, then one item after another, each under a line with the
+	   same space above and below it. */
+	.work > .section-heading {
+		margin-block-end: var(--space-l);
+	}
+
+	.work__item {
+		padding-block: var(--space-l);
+		border-block-start: 1px solid var(--color-line);
+	}
+
+	.featured-work {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-m);
+	}
+
+	/* A 9:4 box with nothing behind the screenshots. Each is 64% wide, in its
+	   own corner, so they overlap in the middle. */
+	.featured-work__shots {
+		position: relative;
+		aspect-ratio: 9 / 4;
+	}
+
+	.featured-work__shot {
+		position: absolute;
+		inline-size: 64%;
+		block-size: auto;
+		border-radius: 2px;
+		box-shadow: 0 1rem 2.5rem var(--color-shadow);
+	}
+
+	.featured-work__shot:first-child {
+		inset-block-start: 0;
+		inset-inline-start: 0;
+	}
+
+	.featured-work__shot:last-child {
+		inset-block-end: 0;
+		inset-inline-end: 0;
+	}
+
+	.featured-work__meta {
+		margin: 0;
+		color: var(--color-faint);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.featured-work__title {
+		margin: 0;
+		font-size: 1.2rem;
+		font-weight: 600;
+	}
+
+	.featured-work__text {
+		margin: 0;
+		color: var(--color-muted);
+	}
+
+	.featured-work__link {
+		--icon-size: 0.875rem;
+		display: inline-flex;
+		align-items: center;
+		align-self: start;
+		gap: var(--space-xs);
+		color: var(--color-accent-text);
+		font-weight: 500;
+	}
 }
 
 @layer exceptions {

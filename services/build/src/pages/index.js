@@ -1,4 +1,5 @@
 import { availability } from "../components/availability.js";
+import { featuredWork } from "../components/featured-work.js";
 import { heroIllustration } from "../components/hero-illustration.js";
 import { infoRow } from "../components/info-row.js";
 import { layout } from "../layouts/default.js";
@@ -35,5 +36,11 @@ export const render = (context) => {
 			${infoRow(page.info)}
 		</div>
 		${heroIllustration(page.illustration)}
+		<section id="work" class="work" aria-labelledby="work-heading">
+			<h2 id="work-heading" class="section-heading motif">
+				${page.work.heading}
+			</h2>
+			${featuredWork(page.work.featured)}
+		</section>
 	</main>`, ["/hero-flow.css", "/hero-illustration.css"]);
 };

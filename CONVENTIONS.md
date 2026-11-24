@@ -78,6 +78,15 @@ Two kinds, in two folders with the same name on purpose:
 - Size is set in CSS: an icon is 1rem, and the block around it sets
   `--icon-size` to change that.
 
+## Images
+
+- Images live in `assets/images/`, so they're served from `/images/`.
+- Every `<img>` has `alt`, and `width` and `height` in pixels, so the page
+  keeps their space before they load; the content JSON holds those numbers.
+  CSS sets the displayed size and keeps the ratio with `block-size: auto`.
+- An image below the first screen gets `loading="lazy"` and
+  `decoding="async"`.
+
 ## CSS
 
 - The CSS follows CUBE CSS (cube.fyi): Composition, Utility, Block,

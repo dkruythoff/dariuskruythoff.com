@@ -37,5 +37,30 @@
 		"narrow": "Designs come apart, gather into a library of reusable parts, and build new pages",
 		"strip": "Designs, cut into a library of reusable parts, assembled into new pages.",
 		"pause": "animation"
+	},
+	"work": {
+		"heading": "Selected work",
+		"featured": {
+			"meta": "Open source · ongoing",
+			"title": "Shipments dashboard",
+			"text": "A monorepo you can read end to end: Vue 3 and React component libraries with visual regression tests, a small Hono API, and the dashboard that uses them.",
+			"tags": ["Vue 3", "React", "Storybook", "Vitest"],
+			"link": {
+				"label": "View the code on GitHub",
+				"href": "https://github.com/dkruythoff/shipments-dashboard"
+			},
+			"storybook": {
+				"src": "/images/work/shipments-dashboard-storybook.png",
+				"alt": "The shipments list page as a story in Storybook",
+				"width": 1280,
+				"height": 560
+			},
+			"app": {
+				"src": "/images/work/shipments-dashboard-app.png",
+				"alt": "The shipments dashboard app showing four shipments",
+				"width": 1280,
+				"height": 450
+			}
+		}
 	}
 }

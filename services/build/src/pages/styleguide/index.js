@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { availability } from "../../components/availability.js";
+import { featuredWork } from "../../components/featured-work.js";
 import { header } from "../../components/header.js";
 import { heroIllustration } from "../../components/hero-illustration.js";
 import { icon, iconNames } from "../../components/icon.js";
@@ -137,6 +138,27 @@ const exampleIllustration = {
 	narrow: "An example description of the narrow image",
 	strip: "An example description of the narrow still",
 	pause: "example label",
+};
+
+/** @type {import("../../lib/types.ts").FeaturedWork} */
+const exampleFeatured = {
+	meta: "Example meta · line",
+	title: "Example project",
+	text: "A sentence or two about the project, in the muted colour.",
+	tags: ["Tag one", "Tag two", "Tag three"],
+	link: { label: "Example link", href: "/styleguide/" },
+	storybook: {
+		src: "/images/work/shipments-dashboard-storybook.png",
+		alt: "The back screenshot",
+		width: 1280,
+		height: 560,
+	},
+	app: {
+		src: "/images/work/shipments-dashboard-app.png",
+		alt: "The front screenshot",
+		width: 1280,
+		height: 450,
+	},
 };
 
 /** @returns {import("../../lib/html.js").Html} */
@@ -347,6 +369,20 @@ export const render = () => htmlDocument({
 		</p>
 		<div class="stills">${heroIllustration(exampleIllustration)}</div>
 		<div class="narrow stills">${heroIllustration(exampleIllustration)}</div>
+	</section>
+
+	<section>
+		<h2>Featured work</h2>
+		<p>
+			The one project shown large in the work section, under a line like
+			every item there. Always two screenshots in a 9:4 box: the first at the
+			top left, the second in front of it at the bottom right, each 64% wide.
+			The screenshots here are the site's own.
+		</p>
+		${featuredWork(exampleFeatured)}
+		<h3>In a narrow space</h3>
+		<p>The box keeps its shape and the overlap scales with it.</p>
+		<div class="narrow">${featuredWork(exampleFeatured)}</div>
 	</section>
 
 	<section>

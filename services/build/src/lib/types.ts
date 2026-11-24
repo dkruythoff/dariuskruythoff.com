@@ -51,6 +51,30 @@ export interface HeroIllustration {
 	pause: string;
 }
 
+/** An image file in src/assets, with its size in pixels. */
+export interface Image {
+	/** The path on the site: "/images/work/app.png". */
+	src: string;
+	alt: string;
+	width: number;
+	height: number;
+}
+
+/** The one project shown large at the top of the work section. */
+export interface FeaturedWork {
+	/** Above the title, in capitals: "Open source · ongoing". */
+	meta: string;
+	title: string;
+	text: string;
+	tags: string[];
+	/** The code on GitHub. */
+	link: { label: string; href: string };
+	/** Shown at the top left, behind the app. */
+	storybook: Image;
+	/** Shown at the bottom right, in front of Storybook. */
+	app: Image;
+}
+
 /** What the bare HTML document needs. */
 export interface DocumentOptions {
 	lang: string;
