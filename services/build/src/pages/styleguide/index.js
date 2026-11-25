@@ -7,6 +7,7 @@ import { icon, iconNames } from "../../components/icon.js";
 import { infoRow } from "../../components/info-row.js";
 import { tags } from "../../components/tags.js";
 import { themeToggle } from "../../components/theme-toggle.js";
+import { workRow } from "../../components/work-row.js";
 import { htmlDocument } from "../../layouts/document.js";
 import { html } from "../../lib/html.js";
 
@@ -160,6 +161,36 @@ const exampleFeatured = {
 		height: 450,
 	},
 };
+
+/** @type {import("../../lib/types.ts").WorkRow[]} */
+const exampleRows = [
+	{
+		years: "2020 – 2022",
+		title: "Example project · with a screenshot",
+		text: "A sentence or two about the project, in the muted colour.",
+		tags: ["Tag one", "Tag two", "Tag three"],
+		image: {
+			src: "/images/work/aon.png",
+			avif: "/images/work/aon.avif",
+			alt: "An example screenshot",
+			width: 800,
+			height: 400,
+		},
+	},
+	{
+		years: "2018 – 2020",
+		title: "Example project · with a logo",
+		text: "A sentence or two about the project, in the muted colour.",
+		tags: ["Tag one", "Tag two", "Tag three"],
+		image: {
+			src: "/images/work/shipcloud.svg",
+			alt: "",
+			width: 1723,
+			height: 352,
+			logo: true,
+		},
+	},
+];
 
 /** @returns {import("../../lib/html.js").Html} */
 export const render = () => htmlDocument({
@@ -383,6 +414,23 @@ export const render = () => htmlDocument({
 		<h3>In a narrow space</h3>
 		<p>The box keeps its shape and the overlap scales with it.</p>
 		<div class="narrow">${featuredWork(exampleFeatured)}</div>
+	</section>
+
+	<section>
+		<h2>Work rows</h2>
+		<p>
+			Any number of projects under the featured one, each under a line; the
+			last gets a line below it too. The thumbnail is a 2:1 crop from the
+			top of a screenshot, or a logo on its brand's tile when
+			<code>logo</code> is set. The screenshots here are the site's own.
+		</p>
+		<div>${exampleRows.map(workRow)}</div>
+		<h3>In a narrow space</h3>
+		<p>
+			The row measures its own width. Below 34.5rem (552px) the thumbnail
+			sits centred above the text, at least 15rem wide.
+		</p>
+		<div class="narrow">${exampleRows.map(workRow)}</div>
 	</section>
 
 	<section>

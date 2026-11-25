@@ -61,6 +61,73 @@
 				"width": 1280,
 				"height": 450
 			}
-		}
+		},
+		"rows": [
+			{
+				"years": "2024 – 2026",
+				"title": "Design system · Shipcloud",
+				"text": "Led the evolution of a Vue 3 design system used across multiple applications, and contributed to the interface of the shipment management system.",
+				"tags": ["Vue 3", "TypeScript", "Pinia", "Vitest", "Deno", "Hono"],
+				"image": {
+					"src": "/images/work/shipcloud.svg",
+					"alt": "",
+					"width": 1723,
+					"height": 352,
+					"logo": true
+				}
+			},
+			{
+				"years": "2022 – 2024",
+				"title": "E-ticket store · HEMA",
+				"text": "E-ticket and e-voucher shop, front to back, built via HappyFlow.",
+				"tags": ["Vue", "Vite", "Node", "PostgreSQL"],
+				"image": {
+					"src": "/images/work/hema.jpg",
+					"avif": "/images/work/hema.avif",
+					"alt": "Screenshot of the HEMA e-ticket store",
+					"width": 1200,
+					"height": 600
+				}
+			},
+			{
+				"years": "2018 – 2020",
+				"title": "Frontend platform · Aon",
+				"text": "Helped establish a Vue/Nuxt SSR platform on a headless CMS, built for development across teams, and mentored junior developers.",
+				"tags": ["Vue", "Nuxt", "TypeScript"],
+				"image": {
+					"src": "/images/work/aon.png",
+					"avif": "/images/work/aon.avif",
+					"alt": "Screenshot of the Aon car insurance page",
+					"width": 800,
+					"height": 400
+				}
+			},
+			{
+				"years": "2017 – 2018",
+				"title": "Espacenet · European Patent Office",
+				"text": "Frontend features for the public patent search platform: a performant React and TypeScript UI on MobX for data-heavy workflows.",
+				"tags": ["React", "TypeScript", "MobX"],
+				"image": {
+					"src": "/images/work/epo-espacenet.png",
+					"avif": "/images/work/epo-espacenet.avif",
+					"alt": "Screenshot of Espacenet search results",
+					"width": 800,
+					"height": 400
+				}
+			},
+			{
+				"years": "2013 – 2016",
+				"title": "Shared component platform · Nationale-Nederlanden",
+				"text": "Led development and governance of a shared frontend component platform used across teams, with standards and a contribution model for adoption.",
+				"tags": ["JavaScript", "SCSS", "Gulp"],
+				"image": {
+					"src": "/images/work/nationale-nederlanden.jpg",
+					"avif": "/images/work/nationale-nederlanden.avif",
+					"alt": "Screenshot of the Nationale-Nederlanden homepage",
+					"width": 800,
+					"height": 400
+				}
+			}
+		]
 	}
 }

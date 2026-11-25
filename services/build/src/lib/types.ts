@@ -60,6 +60,14 @@ export interface Image {
 	height: number;
 }
 
+/** A work row's picture: a screenshot, or a logo on its brand's tile. */
+export interface Thumbnail extends Image {
+	/** The same picture as AVIF, offered before src: "/images/work/aon.avif". */
+	avif?: string;
+	/** A logo, not a screenshot: shown on its brand's tile. */
+	logo?: boolean;
+}
+
 /** The one project shown large at the top of the work section. */
 export interface FeaturedWork {
 	/** Above the title, in capitals: "Open source · ongoing". */
@@ -73,6 +81,17 @@ export interface FeaturedWork {
 	storybook: Image;
 	/** Shown at the bottom right, in front of Storybook. */
 	app: Image;
+}
+
+/** A project in the work section's list, under the featured one. */
+export interface WorkRow {
+	/** "2022 – 2024". */
+	years: string;
+	/** What it was, then for whom: "E-ticket store · HEMA". */
+	title: string;
+	text: string;
+	tags: string[];
+	image: Thumbnail;
 }
 
 /** What the bare HTML document needs. */

@@ -2,6 +2,7 @@ import { availability } from "../components/availability.js";
 import { featuredWork } from "../components/featured-work.js";
 import { heroIllustration } from "../components/hero-illustration.js";
 import { infoRow } from "../components/info-row.js";
+import { workRow } from "../components/work-row.js";
 import { layout } from "../layouts/default.js";
 import { html } from "../lib/html.js";
 
@@ -41,6 +42,7 @@ export const render = (context) => {
 				${page.work.heading}
 			</h2>
 			${featuredWork(page.work.featured)}
+			${page.work.rows.map(workRow)}
 		</section>
 	</main>`, ["/hero-flow.css", "/hero-illustration.css"]);
 };

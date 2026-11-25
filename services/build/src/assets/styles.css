@@ -466,6 +466,10 @@
 		border-block-start: 1px solid var(--color-line);
 	}
 
+	.work__item:last-child {
+		border-block-end: 1px solid var(--color-line);
+	}
+
 	.featured-work {
 		display: flex;
 		flex-direction: column;
@@ -526,9 +530,97 @@
 		color: var(--color-accent-text);
 		font-weight: 500;
 	}
+
+	/* Narrow: the thumbnail centred above the text. From 34.5rem (552px):
+	   thumbnail and text side by side. */
+	.work-row {
+		container: work-row / inline-size;
+	}
+
+	.work-row__layout {
+		display: grid;
+		align-items: start;
+		gap: var(--space-l);
+	}
+
+	.work-row__thumb {
+		justify-self: center;
+		inline-size: max(60%, 15rem);
+		max-inline-size: 100%;
+	}
+
+	@container work-row (width >= 34.5rem) {
+		.work-row__layout {
+			grid-template-columns: minmax(15rem, 35%) minmax(0, 1fr);
+		}
+
+		.work-row__thumb {
+			justify-self: stretch;
+			inline-size: auto;
+		}
+	}
+
+	/* A 2:1 crop from the top of the screenshot, with a 1px edge. */
+	.work-row__thumb img {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: 2 / 1;
+		object-fit: cover;
+		object-position: top;
+		border-radius: 2px;
+		box-shadow: 0 0 0 1px var(--color-line);
+	}
+
+	.work-row__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xs);
+	}
+
+	.work-row__body > .tags {
+		margin-block-start: var(--space-xs);
+	}
+
+	.work-row__years {
+		margin: 0;
+		color: var(--color-faint);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+	}
+
+	.work-row__title {
+		margin: 0;
+		font-size: 1.05rem;
+		font-weight: 600;
+	}
+
+	.work-row__text {
+		margin: 0;
+		color: var(--color-muted);
+	}
 }
 
 @layer exceptions {
+	/* A logo instead of a screenshot: centred at half the width on a 2:1 tile
+	   in the brand's colour, the same in both themes. Only Shipcloud has one,
+	   so the colour is theirs. */
+	.work-row__thumb[data-variant="logo"] {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		aspect-ratio: 2 / 1;
+		border-radius: 2px;
+		background: #1C212D;
+	}
+
+	.work-row__thumb[data-variant="logo"] img {
+		inline-size: 50%;
+		aspect-ratio: auto;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
 	/* The border stays, transparent, so both variants are the same size. */
 	.button[data-variant="primary"] {
 		border-color: transparent;

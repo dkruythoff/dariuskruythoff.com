@@ -86,6 +86,9 @@ Two kinds, in two folders with the same name on purpose:
   CSS sets the displayed size and keeps the ratio with `block-size: auto`.
 - An image below the first screen gets `loading="lazy"` and
   `decoding="async"`.
+- A screenshot can come with an AVIF of the same picture, as `avif` next to
+  `src` in the content. It's offered first in a `<picture>`; the PNG or JPG
+  stays as the fallback. Work rows support it so far.
 
 ## CSS
 
