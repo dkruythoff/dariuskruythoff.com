@@ -71,6 +71,10 @@
 		--color-tag-bg: light-dark(#CDEBD9, rgb(179 234 202 / 0.12));
 		--color-tag-ink: light-dark(#1F6B43, #B3EACA);
 		--color-shadow: light-dark(rgb(58 65 80 / 0.25), rgb(20 24 32 / 0.45));
+		/* Client logos: the design dims the ink to 65% (light) and 75% (dark)
+		   over the background. Mixed solid here, as opacity can't follow the
+		   theme. */
+		--color-logo: light-dark(#696C72, #C4C7CD);
 
 		--font-display: "Public Sans", system-ui, sans-serif;
 		--font-body: "IBM Plex Sans", system-ui, sans-serif;
@@ -456,7 +460,8 @@
 	}
 
 	/* The heading, then one item after another, each under a line with the
-	   same space above and below it. */
+	   same space above and below it. The last item gets a line below too,
+	   whatever follows it. */
 	.work > .section-heading {
 		margin-block-end: var(--space-l);
 	}
@@ -466,7 +471,7 @@
 		border-block-start: 1px solid var(--color-line);
 	}
 
-	.work__item:last-child {
+	.work__item:not(:has(~ .work__item)) {
 		border-block-end: 1px solid var(--color-line);
 	}
 
@@ -598,6 +603,40 @@
 	.work-row__text {
 		margin: 0;
 		color: var(--color-muted);
+	}
+
+	.client-logos {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-l);
+		margin-block-start: var(--space-2xl);
+	}
+
+	.client-logos__label {
+		margin: 0;
+		color: var(--color-faint);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	/* Centred, wrapping when the column runs out of space. */
+	.client-logos__list {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: var(--space-l) var(--space-xl);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		color: var(--color-logo);
+	}
+
+	/* The height comes from the markup, the width from the viewBox. */
+	.client-logos__logo {
+		display: block;
 	}
 }
 

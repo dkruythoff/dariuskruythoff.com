@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { availability } from "../../components/availability.js";
+import { clientLogos } from "../../components/client-logos.js";
 import { featuredWork } from "../../components/featured-work.js";
 import { header } from "../../components/header.js";
 import { heroIllustration } from "../../components/hero-illustration.js";
@@ -191,6 +192,19 @@ const exampleRows = [
 		},
 	},
 ];
+
+/** @type {import("../../lib/types.ts").ClientLogos} */
+const exampleClients = {
+	label: "Example label",
+	logos: [
+		{ icon: "hema", label: "Client one", height: 36 },
+		{ icon: "aon", label: "Client two", height: 26 },
+		{ icon: "epo", label: "Client three", height: 32 },
+		{ icon: "klm", label: "Client four", height: 30 },
+		{ icon: "tudelft", label: "Client five", height: 28 },
+		{ icon: "planetx", label: "Client six", height: 36 },
+	],
+};
 
 /** @returns {import("../../lib/html.js").Html} */
 export const render = () => htmlDocument({
@@ -431,6 +445,20 @@ export const render = () => htmlDocument({
 			sits centred above the text, at least 15rem wide.
 		</p>
 		<div class="narrow">${exampleRows.map(workRow)}</div>
+	</section>
+
+	<section>
+		<h2>Client logos</h2>
+		<p>
+			A label, then any number of logos from the icon sprite, centred and
+			wrapping, in the dimmed <code>--color-logo</code>. Each logo keeps its
+			own shape at a height set per logo, so they look balanced together.
+			Screen readers read each logo's name. The logos here are the site's
+			own.
+		</p>
+		${clientLogos(exampleClients)}
+		<h3>In a narrow space</h3>
+		<div class="narrow">${clientLogos(exampleClients)}</div>
 	</section>
 
 	<section>

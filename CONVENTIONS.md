@@ -77,6 +77,9 @@ Two kinds, in two folders with the same name on purpose:
   name exists; the client can't.
 - Size is set in CSS: an icon is 1rem, and the block around it sets
   `--icon-size` to change that.
+- A drawing that isn't square, like a client logo, is drawn in its own
+  shape instead of the square `.icon` box: the server puts the file's size
+  in the `<svg>`'s viewBox (`iconSize(name)`), so one side sets the other.
 
 ## Images
 

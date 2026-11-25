@@ -128,6 +128,20 @@
 					"height": 400
 				}
 			}
-		]
+		],
+		"clients": {
+			"label": "Clients include",
+			"logos": [
+				{ "icon": "hema", "label": "HEMA", "height": 36 },
+				{ "icon": "aon", "label": "Aon", "height": 26 },
+				{ "icon": "epo", "label": "European Patent Office", "height": 32 },
+				{ "icon": "nn", "label": "Nationale-Nederlanden", "height": 36 },
+				{ "icon": "klm", "label": "KLM", "height": 30 },
+				{ "icon": "lvnl", "label": "LVNL", "height": 34 },
+				{ "icon": "dpg", "label": "DPG Media", "height": 28 },
+				{ "icon": "tudelft", "label": "TU Delft", "height": 28 },
+				{ "icon": "planetx", "label": "Planet X", "height": 36 }
+			]
+		}
 	}
 }

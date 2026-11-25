@@ -1,4 +1,5 @@
 import { availability } from "../components/availability.js";
+import { clientLogos } from "../components/client-logos.js";
 import { featuredWork } from "../components/featured-work.js";
 import { heroIllustration } from "../components/hero-illustration.js";
 import { infoRow } from "../components/info-row.js";
@@ -43,6 +44,7 @@ export const render = (context) => {
 			</h2>
 			${featuredWork(page.work.featured)}
 			${page.work.rows.map(workRow)}
+			${clientLogos(page.work.clients)}
 		</section>
 	</main>`, ["/hero-flow.css", "/hero-illustration.css"]);
 };

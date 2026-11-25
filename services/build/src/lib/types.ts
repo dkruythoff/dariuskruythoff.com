@@ -94,6 +94,23 @@ export interface WorkRow {
 	image: Thumbnail;
 }
 
+/** A client's logo in the row under the work section's list. */
+export interface ClientLogo {
+	/** A file in src/icons, without .svg. */
+	icon: string;
+	/** The client's name, read out instead of the logo. */
+	label: string;
+	/** In pixels; tuned per logo so they look balanced together. */
+	height: number;
+}
+
+/** The row of client logos, under its label. */
+export interface ClientLogos {
+	/** "Clients include". */
+	label: string;
+	logos: ClientLogo[];
+}
+
 /** What the bare HTML document needs. */
 export interface DocumentOptions {
 	lang: string;
