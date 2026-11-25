@@ -3,6 +3,7 @@ import { clientLogos } from "../components/client-logos.js";
 import { featuredWork } from "../components/featured-work.js";
 import { heroIllustration } from "../components/hero-illustration.js";
 import { infoRow } from "../components/info-row.js";
+import { textRows } from "../components/text-rows.js";
 import { workRow } from "../components/work-row.js";
 import { layout } from "../layouts/default.js";
 import { html } from "../lib/html.js";
@@ -45,6 +46,19 @@ export const render = (context) => {
 			${featuredWork(page.work.featured)}
 			${page.work.rows.map(workRow)}
 			${clientLogos(page.work.clients)}
+		</section>
+		<section id="services" class="services" aria-labelledby="services-heading">
+			<h2 id="services-heading" class="section-heading motif">
+				${page.services.heading}
+			</h2>
+			${textRows(page.services.rows)}
+		</section>
+		<section id="approach" class="approach" aria-labelledby="approach-heading">
+			<h2 id="approach-heading" class="section-heading motif">
+				${page.approach.heading}
+			</h2>
+			<p class="statement">${page.approach.statement}</p>
+			${textRows(page.approach.rows)}
 		</section>
 	</main>`, ["/hero-flow.css", "/hero-illustration.css"]);
 };

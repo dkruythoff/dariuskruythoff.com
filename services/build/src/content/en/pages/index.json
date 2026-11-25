@@ -143,5 +143,48 @@
 				{ "icon": "planetx", "label": "Planet X", "height": 36 }
 			]
 		}
+	},
+	"services": {
+		"heading": "Services",
+		"rows": [
+			{
+				"title": "Design systems",
+				"text": "Component libraries, tokens and documentation, tested so they don't drift."
+			},
+			{
+				"title": "Architecture",
+				"text": "Component boundaries, CSS architecture and API contracts that hold up as a codebase and its teams grow, in new builds and existing ones."
+			},
+			{
+				"title": "Choosing the tools",
+				"text": "Not every problem is a nail. I help you find the simplest stack that fits: Vue, React, or just HTML, CSS and a static or server-side build."
+			},
+			{
+				"title": "Across the stack",
+				"text": "Node.js or Deno APIs that serve the frontend well: shared types, validation and Docker setups. Frontend first, not frontend only."
+			},
+			{
+				"title": "In your team",
+				"text": "A senior pair of hands in Vue or React, with the reviews and guidance that come with it."
+			}
+		]
+	},
+	"approach": {
+		"heading": "Approach",
+		"statement": "The platform first, and the fewest moving parts. Every dependency has to earn its place.",
+		"rows": [
+			{
+				"title": "Frameworks are tools",
+				"text": "Vue is my specialism and React works too. The architecture matters more than the label."
+			},
+			{
+				"title": "Built to hand over",
+				"text": "Documented, tested and readable by whoever comes next, including future me."
+			},
+			{
+				"title": "Calm over clever",
+				"text": "Plain solutions that a team can maintain beat impressive ones nobody dares to touch."
+			}
+		]
 	}
 }

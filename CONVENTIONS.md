@@ -116,6 +116,9 @@ Two kinds, in two folders with the same name on purpose:
   only switches `color-scheme`.
 - Spacing uses the `--space-*` scale. A value from a design that falls
   between two steps rounds to the nearest one.
+- The section gap (`--space-section`) goes below a section, set once in
+  `composition` for every section of a page. The last section's gap keeps
+  the footer at its distance; the footer adds none of its own.
 - Plain elements, links and the focus ring among them, get their look in
   `global`. A block changes it only where the design does, and only the
   part that differs, as the header does with its hover-only underline.

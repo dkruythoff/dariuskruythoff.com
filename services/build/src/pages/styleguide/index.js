@@ -7,6 +7,7 @@ import { heroIllustration } from "../../components/hero-illustration.js";
 import { icon, iconNames } from "../../components/icon.js";
 import { infoRow } from "../../components/info-row.js";
 import { tags } from "../../components/tags.js";
+import { textRows } from "../../components/text-rows.js";
 import { themeToggle } from "../../components/theme-toggle.js";
 import { workRow } from "../../components/work-row.js";
 import { htmlDocument } from "../../layouts/document.js";
@@ -205,6 +206,20 @@ const exampleClients = {
 		{ icon: "planetx", label: "Client six", height: 36 },
 	],
 };
+
+/** @type {import("../../lib/types.ts").TextRow[]} */
+const exampleTextRows = [
+	{
+		title: "Short title",
+		text: "A sentence beside the title, in the muted colour.",
+	},
+	{
+		title: "A somewhat longer title",
+		text: "A longer text, which wraps within its own column, so every title"
+			+ " keeps its place in the column beside it.",
+	},
+	{ title: "Title", text: "A short text." },
+];
 
 /** @returns {import("../../lib/html.js").Html} */
 export const render = () => htmlDocument({
@@ -459,6 +474,31 @@ export const render = () => htmlDocument({
 		${clientLogos(exampleClients)}
 		<h3>In a narrow space</h3>
 		<div class="narrow">${clientLogos(exampleClients)}</div>
+	</section>
+
+	<section>
+		<h2>Text rows</h2>
+		<p>
+			Any number of rows, each a title beside its text, under a line; the
+			last gets a line below it too. The titles share one column as wide as
+			the longest, so they all line up. The gap between the columns grows
+			with the rows' width, from 0.75rem to 1.5rem.
+		</p>
+		${textRows(exampleTextRows)}
+		<h3>In a narrow space</h3>
+		<p>The columns stay side by side; long titles wrap.</p>
+		<div class="narrow">${textRows(exampleTextRows)}</div>
+	</section>
+
+	<section>
+		<h2>Statement</h2>
+		<p>
+			A big, light sentence that sums up a section, at most
+			<code>30ch</code> wide.
+		</p>
+		<p class="statement">
+			An example statement, long enough to show how it wraps.
+		</p>
 	</section>
 
 	<section>

@@ -111,6 +111,12 @@ export interface ClientLogos {
 	logos: ClientLogo[];
 }
 
+/** A title beside its text, as in the services and approach sections. */
+export interface TextRow {
+	title: string;
+	text: string;
+}
+
 /** What the bare HTML document needs. */
 export interface DocumentOptions {
 	lang: string;
