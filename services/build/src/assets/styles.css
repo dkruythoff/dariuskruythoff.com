@@ -669,26 +669,36 @@
 		line-height: 1.25;
 	}
 
-	/* The rows measure themselves, for the column gap. A container query
+	/* The rows measure themselves, for the narrow layout. A container query
 	   can't restyle the container, so the grid sits on .text-rows__layout. */
 	.text-rows {
 		container: text-rows / inline-size;
 	}
 
-	/* Two columns as wide as their content needs. Each row takes both and
-	   passes them on to its title and text, so all titles line up. */
+	/* Narrow: the title above its text. From 34.5rem (552px), as the work
+	   rows: two columns as wide as their content needs. Each row takes both
+	   and passes them on to its title and text, so all titles line up. */
 	.text-rows__layout {
 		display: grid;
-		grid-template-columns: auto auto;
-		column-gap: clamp(var(--space-s), 4cqi, var(--space-l));
 	}
 
 	.text-rows__row {
 		display: grid;
-		grid-column: 1 / -1;
-		grid-template-columns: subgrid;
+		row-gap: var(--space-xs);
 		padding-block: var(--space-l);
 		border-block-start: 1px solid var(--color-line);
+	}
+
+	@container text-rows (width >= 34.5rem) {
+		.text-rows__layout {
+			grid-template-columns: auto auto;
+			column-gap: var(--space-l);
+		}
+
+		.text-rows__row {
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+		}
 	}
 
 	.text-rows__row:last-child {
