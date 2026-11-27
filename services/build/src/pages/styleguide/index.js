@@ -492,7 +492,8 @@ export const render = () => htmlDocument({
 		<p>
 			Any number of rows, each a title beside its text, under a line; the
 			last gets a line below it too. The titles share one column as wide as
-			the longest, so they all line up.
+			the longest, so they all line up. The services and approach sections
+			use them.
 		</p>
 		${textRows(exampleTextRows)}
 		<h3>In a narrow space</h3>
