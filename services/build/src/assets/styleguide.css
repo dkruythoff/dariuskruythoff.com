@@ -110,12 +110,6 @@
 		gap: var(--space-xs);
 	}
 
-	.buttons {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-s);
-	}
-
 	/* A narrow space, to show how a block responds to it. */
 	.narrow {
 		max-inline-size: 22rem;

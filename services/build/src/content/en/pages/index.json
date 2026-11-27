@@ -186,5 +186,29 @@
 				"text": "Plain solutions that a team can maintain beat impressive ones nobody dares to touch."
 			}
 		]
+	},
+	"contact": {
+		"heading": "Contact",
+		"statement": "Let's build something that lasts.",
+		"links": [
+			{
+				"label": "darius@dariuskruythoff.com",
+				"href": "mailto:darius@dariuskruythoff.com",
+				"primary": true
+			},
+			{
+				"label": "CV in English",
+				"hiddenText": ", PDF",
+				"href": "/CV-Darius-Kruythoff-EN.pdf",
+				"icon": "file-down"
+			},
+			{
+				"label": "CV en español",
+				"hiddenText": ", PDF",
+				"href": "/CV-Darius-Kruythoff-ES.pdf",
+				"icon": "file-down",
+				"lang": "es"
+			}
+		]
 	}
 }

@@ -1,4 +1,5 @@
 import { availability } from "../components/availability.js";
+import { buttons } from "../components/buttons.js";
 import { clientLogos } from "../components/client-logos.js";
 import { featuredWork } from "../components/featured-work.js";
 import { heroIllustration } from "../components/hero-illustration.js";
@@ -59,6 +60,13 @@ export const render = (context) => {
 			</h2>
 			<p class="statement">${page.approach.statement}</p>
 			${textRows(page.approach.rows)}
+		</section>
+		<section id="contact" class="contact" aria-labelledby="contact-heading">
+			<h2 id="contact-heading" class="section-heading motif">
+				${page.contact.heading}
+			</h2>
+			<p class="statement" data-variant="large">${page.contact.statement}</p>
+			${buttons(page.contact.links)}
 		</section>
 	</main>`, ["/hero-flow.css", "/hero-illustration.css"]);
 };

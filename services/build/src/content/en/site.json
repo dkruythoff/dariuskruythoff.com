@@ -14,5 +14,9 @@
 			"light": { "label": "Light", "name": "Switch to light theme" },
 			"dark": { "label": "Dark", "name": "Switch to dark theme" }
 		}
+	},
+	"footer": {
+		"credit": "Designed and built with Claude, and self-hosted.",
+		"styleguide": "Styleguide"
 	}
 }

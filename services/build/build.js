@@ -13,6 +13,8 @@ import { CSS as heroFlowCss } from "./src/vendor/hero-flow.mjs";
 
 const source = "src";
 const output = "dist";
+// For the footer's copyright line: the year the site was built.
+const year = new Date().getFullYear();
 
 /** @param {string} path */
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
@@ -85,6 +87,7 @@ for await (const file of glob("**/*.js", { cwd: join(source, "pages") })) {
 		const context = {
 			lang,
 			current,
+			year,
 			site: sites[lang],
 			translations: languages
 				.filter((language) => language !== lang)

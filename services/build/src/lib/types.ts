@@ -14,6 +14,8 @@ export interface PageContext {
 	current?: string;
 	/** This page in every other language. */
 	translations: Translation[];
+	/** The year of the build, for the footer's copyright line. */
+	year: number;
 }
 
 /** Whether the site's owner can be hired, and a link to get in touch. */
@@ -109,6 +111,20 @@ export interface ClientLogos {
 	/** "Clients include". */
 	label: string;
 	logos: ClientLogo[];
+}
+
+/** A link that looks like a button, in a row of them. */
+export interface ButtonLink {
+	label: string;
+	href: string;
+	/** Read out after the label, not shown: ", PDF". */
+	hiddenText?: string;
+	/** The label's language, when it isn't the page's: "es". */
+	lang?: string;
+	/** A file in src/icons, without .svg, shown after the label. */
+	icon?: string;
+	/** The primary look; a row has at most one. */
+	primary?: boolean;
 }
 
 /** A title beside its text, as in the services and approach sections. */

@@ -1,7 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { availability } from "../../components/availability.js";
+import { buttons } from "../../components/buttons.js";
 import { clientLogos } from "../../components/client-logos.js";
 import { featuredWork } from "../../components/featured-work.js";
+import { footer } from "../../components/footer.js";
 import { header } from "../../components/header.js";
 import { heroIllustration } from "../../components/hero-illustration.js";
 import { icon, iconNames } from "../../components/icon.js";
@@ -91,6 +93,10 @@ const example = {
 			light: { label: "Light", name: "Switch to light theme" },
 			dark: { label: "Dark", name: "Switch to dark theme" },
 		},
+	},
+	footer: {
+		credit: "An example credit, saying who made the site and how.",
+		styleguide: "Styleguide",
 	},
 };
 
@@ -343,28 +349,33 @@ export const render = () => htmlDocument({
 	<section>
 		<h2>Buttons</h2>
 		<p>
-			Links that look like buttons, at least 48px tall. Secondary unless
-			<code>data-variant="primary"</code> says otherwise. Hover underlines
-			the label; Tab shows the focus ring.
+			Links that look like buttons, at least 48px tall, in a list that
+			wraps. Secondary unless <code>data-variant="primary"</code> says
+			otherwise; an icon goes after the label. Hover underlines the label;
+			Tab shows the focus ring.
 		</p>
-		<div class="buttons">
-			<a class="button" data-variant="primary" href="/styleguide/">
-				Primary action
-			</a>
-			<a class="button" href="/styleguide/">Secondary action</a>
-		</div>
+		${buttons([
+			{ label: "Primary action", href: "/styleguide/", primary: true },
+			{ label: "Secondary action", href: "/styleguide/" },
+			{ label: "With an icon", href: "/styleguide/", icon: "file-down" },
+		])}
 		<h3>In a narrow space</h3>
 		<p>
 			A button is as wide as its label until the space runs out; then the
 			label wraps.
 		</p>
-		<div class="narrow buttons">
-			<a class="button" data-variant="primary" href="/styleguide/">
-				A primary action with a label too long for one line
-			</a>
-			<a class="button" href="/styleguide/">
-				A secondary action with a label too long for one line
-			</a>
+		<div class="narrow">
+			${buttons([
+				{
+					label: "A primary action with a label too long for one line",
+					href: "/styleguide/",
+					primary: true,
+				},
+				{
+					label: "A secondary action with a label too long for one line",
+					href: "/styleguide/",
+				},
+			])}
 		</div>
 	</section>
 
@@ -498,6 +509,26 @@ export const render = () => htmlDocument({
 		<p class="statement">
 			An example statement, long enough to show how it wraps.
 		</p>
+		<h3>Large</h3>
+		<p>
+			<code>data-variant="large"</code>: bigger, tighter, and as wide as the
+			column allows. Closes the contact section.
+		</p>
+		<p class="statement" data-variant="large">
+			An example statement, long enough to show how it wraps.
+		</p>
+	</section>
+
+	<section>
+		<h2>Footer</h2>
+		<p>
+			The credit with a link to this page, and the copyright line with the
+			year of the build. A line above; no space of its own above that line.
+		</p>
+		${footer({ site: example, year: 2026 })}
+		<h3>In a narrow space</h3>
+		<p>The copyright line wraps below the credit.</p>
+		<div class="narrow">${footer({ site: example, year: 2026 })}</div>
 	</section>
 
 	<section>

@@ -164,6 +164,16 @@
 	.page > main > section {
 		margin-block-end: var(--space-section);
 	}
+
+	/* A list of buttons side by side, wrapping when space runs out. */
+	.buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-s);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
 }
 
 @layer utilities {
@@ -323,6 +333,7 @@
 	.button {
 		display: inline-flex;
 		align-items: center;
+		gap: var(--space-xs);
 		min-height: 48px;
 		padding: var(--space-xs) var(--space-l);
 		border: 1px solid var(--color-line);
@@ -646,12 +657,14 @@
 	}
 
 	.services,
-	.approach {
+	.approach,
+	.contact {
 		display: flex;
 		flex-direction: column;
 	}
 
-	.services {
+	.services,
+	.contact {
 		gap: var(--space-l);
 	}
 
@@ -715,6 +728,26 @@
 		margin: 0;
 		color: var(--color-muted);
 	}
+
+	/* Credit on the left, copyright on the right; the copyright wraps below
+	   when they don't fit. No space above: the last section's gap is it. */
+	.footer {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--space-2xs) var(--space-l);
+		padding-block: var(--space-xl) var(--space-2xl);
+		border-block-start: 1px solid var(--color-line);
+		color: var(--color-faint);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1.8;
+	}
+
+	.footer__credit,
+	.footer__copyright {
+		margin: 0;
+	}
 }
 
 @layer exceptions {
@@ -735,6 +768,14 @@
 		aspect-ratio: auto;
 		border-radius: 0;
 		box-shadow: none;
+	}
+
+	/* The contact section's closing line: bigger, tighter, and as wide as the
+	   column allows. */
+	.statement[data-variant="large"] {
+		max-inline-size: none;
+		font-size: clamp(2rem, 4vw, 3rem);
+		line-height: 1.1;
 	}
 
 	/* The border stays, transparent, so both variants are the same size. */
