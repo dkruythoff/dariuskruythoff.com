@@ -9,6 +9,7 @@ import { hero } from "../../components/hero.js";
 import { heroIllustration } from "../../components/hero-illustration.js";
 import { icon, iconNames } from "../../components/icon.js";
 import { infoRow } from "../../components/info-row.js";
+import { notFound } from "../../components/not-found.js";
 import { tags } from "../../components/tags.js";
 import { textRows } from "../../components/text-rows.js";
 import { themeToggle } from "../../components/theme-toggle.js";
@@ -238,11 +239,31 @@ const exampleTextRows = [
 	{ title: "Title", text: "A short text." },
 ];
 
+/** @type {import("../../lib/types.ts").NotFound} */
+const exampleNotFound = {
+	eyebrow: "Example · eyebrow",
+	heading: "An example heading.",
+	lines: [
+		"A first sentence, on its own line.",
+		"A second sentence, on the next:",
+	],
+	links: [
+		{ label: "Primary action", href: "/styleguide/", primary: true },
+		{ label: "Secondary", href: "/styleguide/" },
+		{ label: "Another", href: "/styleguide/" },
+	],
+};
+
 /** @returns {import("../../lib/html.js").Html} */
 export const render = () => htmlDocument({
 	lang: "en",
 	title: "Styleguide",
-	styles: ["/hero-flow.css", "/hero-illustration.css", "/styleguide.css"],
+	styles: [
+		"/hero-flow.css",
+		"/hero-illustration.css",
+		"/not-found.css",
+		"/styleguide.css",
+	],
 }, html`<main class="styleguide wrapper">
 	<div class="styleguide-theme">${themeToggle({ site: example })}</div>
 	<h1>Styleguide</h1>
@@ -558,6 +579,22 @@ export const render = () => htmlDocument({
 		<h3>In a narrow space</h3>
 		<p>The copyright line wraps below the credit.</p>
 		<div class="narrow">${footer({ site: example, year: 2026 })}</div>
+	</section>
+
+	<section>
+		<h2>Not found</h2>
+		<p>
+			What the 404 shows between header and footer, centred there. The
+			drawing's labels stay English in every language. Shown with its
+			<code>h1</code> as the page shows it.
+		</p>
+		${notFound(exampleNotFound)}
+		<h3>In a narrow space</h3>
+		<p>
+			The drawing shrinks with the space, the buttons wrap. The heading's
+			size follows the window, not the space around it.
+		</p>
+		<div class="narrow">${notFound(exampleNotFound)}</div>
 	</section>
 
 	<section>

@@ -138,6 +138,17 @@ export interface ButtonLink {
 	primary?: boolean;
 }
 
+/** What a missing page shows between the header and the footer. */
+export interface NotFound {
+	/** In capitals, above the heading: "404 · Page not found". */
+	eyebrow: string;
+	heading: string;
+	/** Sentences, each on its own line. */
+	lines: string[];
+	/** Onwards, into the page's own language. */
+	links: ButtonLink[];
+}
+
 /** A title beside its text, as in the services and approach sections. */
 export interface TextRow {
 	title: string;

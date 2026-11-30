@@ -1,0 +1,78 @@
+/* What a missing page shows, loaded only by the 404 and the styleguide. Same
+   layers as styles.css, which declares their order. */
+@layer blocks {
+	/* Everything centred, one gap between the parts. Space above as the hero
+	   has; the section gap below, before the footer. */
+	.not-found {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-xl);
+		padding-block-start: var(--space-2xl);
+		margin-block-end: var(--space-section);
+		text-align: center;
+	}
+
+	.not-found__eyebrow {
+		margin: 0;
+		color: var(--color-accent-text);
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.not-found__heading {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(2.5rem, 6vw, 4rem);
+		font-weight: 300;
+		line-height: 1.05;
+	}
+
+	/* Never wider than the drawing itself. */
+	.not-found__illustration {
+		display: block;
+		inline-size: 100%;
+		max-inline-size: 372px;
+		block-size: auto;
+	}
+
+	/* Sizes in the drawing's own units, as the design set them. */
+	.not-found__label,
+	.not-found__code {
+		fill: var(--color-faint);
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.9px;
+	}
+
+	.not-found__code {
+		font-size: 16px;
+		letter-spacing: 1.3px;
+	}
+
+	/* The colours the hero's pages have in each theme. */
+	.not-found__page {
+		fill: light-dark(#FFFFFF, #F2F4F7);
+		stroke: light-dark(#CDD1DA, transparent);
+	}
+
+	.not-found__frame {
+		fill: none;
+		stroke: var(--color-faint);
+		stroke-width: 1.5;
+	}
+
+	.not-found__text {
+		max-inline-size: 60ch;
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 1.25rem;
+		line-height: 1.5;
+	}
+
+	.not-found .buttons {
+		justify-content: center;
+	}
+}

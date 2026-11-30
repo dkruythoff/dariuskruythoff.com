@@ -165,6 +165,15 @@
 		margin-block-end: var(--space-section);
 	}
 
+	/* Opt-in, for short pages like the 404: takes the frame's free height and
+	   centres its content in it, so the footer stays at the bottom. */
+	.grow {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+
 	/* A list of buttons side by side, wrapping when space runs out. */
 	.buttons {
 		display: flex;
