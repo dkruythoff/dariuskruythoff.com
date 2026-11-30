@@ -20,7 +20,8 @@
 	route / {
 		header Vary Accept-Language
 		redir @spanish /es/ 302
-		redir /en/ 302
+		# The * is needed: a first argument starting with / is a path matcher.
+		redir * /en/ 302
 	}
 
 	file_server
