@@ -7,11 +7,12 @@ import { html } from "../lib/html.js";
 
 /**
  * The page the server shows for a missing address, one per language. Its
- * content takes the frame's free height and sits centred in it.
+ * content takes the frame's free height and sits centred in it. No
+ * description: a missing page has nothing to preview.
  *
- * @param {PageContext & { page: NotFound }} context
+ * @param {PageContext & { page: NotFound & { title: string } }} context
  * @returns {import("../lib/html.js").Html}
  */
 export const render = (context) => layout(context, html`<main class="grow">
 	${notFound(context.page)}
-</main>`, ["/not-found.css"]);
+</main>`, { title: context.page.title, styles: ["/not-found.css"] });

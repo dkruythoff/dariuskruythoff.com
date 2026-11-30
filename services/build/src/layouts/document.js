@@ -10,6 +10,26 @@ const fonts = [
 ];
 
 /**
+ * The description, and what link previews (Slack, LinkedIn, WhatsApp and the
+ * like) show: the title, the description and the one social image, rendered
+ * from the design's social-preview.html. Its address must be absolute.
+ *
+ * @param {string} title
+ * @param {NonNullable<import("../lib/types.ts").DocumentOptions["social"]>}
+ *   social
+ */
+const socialTags = (title, { description, url }) => html`<meta
+		name="description" content="${description}">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="${title}">
+	<meta property="og:description" content="${description}">
+	<meta property="og:url" content="${url}">
+	<meta property="og:image" content="${new URL("/og-image.png", url)}">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">`;
+
+/**
  * The bare HTML document: head and body, no page frame. Layouts and pages that
  * need a frame of their own build on this.
  *
@@ -17,7 +37,7 @@ const fonts = [
  * @param {import("../lib/html.js").Html} content
  * @returns {import("../lib/html.js").Html}
  */
-export const htmlDocument = ({ lang, title, styles = [] }, content) =>
+export const htmlDocument = ({ lang, title, styles = [], social }, content) =>
 	html`<!doctype html>
 <html lang="${lang}">
 <head>
@@ -25,6 +45,7 @@ export const htmlDocument = ({ lang, title, styles = [] }, content) =>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="color-scheme" content="light dark">
 	<title>${title}</title>
+	${social ? socialTags(title, social) : ""}
 	<script>
 		// Applies the visitor's stored theme before the first paint. The theme
 		// toggle (assets/components/theme-toggle.js) stores it.

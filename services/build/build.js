@@ -15,6 +15,9 @@ const source = "src";
 const output = "dist";
 // For the footer's copyright line: the year the site was built.
 const year = new Date().getFullYear();
+// Where the site lives, for addresses that must be absolute, like a link
+// preview's.
+const origin = "https://dariuskruythoff.com";
 
 /** @param {string} path */
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
@@ -88,6 +91,7 @@ for await (const file of glob("**/*.js", { cwd: join(source, "pages") })) {
 			lang,
 			current,
 			year,
+			url: `${origin}/${lang}/${pagePath}`,
 			site: sites[lang],
 			translations: languages
 				.filter((language) => language !== lang)

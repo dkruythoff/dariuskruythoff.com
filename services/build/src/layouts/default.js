@@ -9,15 +9,20 @@ import { htmlDocument } from "./document.js";
  *
  * @param {import("../lib/types.ts").PageContext} context
  * @param {import("../lib/html.js").Html} content
- * @param {string[]} [styles] stylesheets this page needs on top of the site's
+ * @param {import("../lib/types.ts").PageOptions} [options]
  * @returns {import("../lib/html.js").Html}
  */
 export const layout = (
-	{ lang, site, current, translations, year },
+	{ lang, site, current, translations, year, url },
 	content,
-	styles = [],
+	{ title = site.name, description, styles = [] } = {},
 ) =>
-	htmlDocument({ lang, title: site.name, styles }, html`<div
+	htmlDocument({
+		lang,
+		title,
+		styles,
+		social: description ? { description, url } : undefined,
+	}, html`<div
 		class="page wrapper">
 	${header({ lang, site, current, translations })}
 	${content}

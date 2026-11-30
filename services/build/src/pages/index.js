@@ -50,5 +50,9 @@ export const render = (context) => {
 			<p class="statement" data-variant="large">${page.contact.statement}</p>
 			${buttons(page.contact.links)}
 		</section>
-	</main>`, ["/hero-flow.css", "/hero-illustration.css"]);
+	</main>`, {
+		title: page.title,
+		description: page.description,
+		styles: ["/hero-flow.css", "/hero-illustration.css"],
+	});
 };

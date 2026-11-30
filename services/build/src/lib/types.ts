@@ -16,6 +16,18 @@ export interface PageContext {
 	translations: Translation[];
 	/** The year of the build, for the footer's copyright line. */
 	year: number;
+	/** This page's full address: "https://dariuskruythoff.com/en/". */
+	url: string;
+}
+
+/** What a page tells its layout, besides its content. */
+export interface PageOptions {
+	/** The document's title; the site's name when left out. */
+	title?: string;
+	/** For search results and link previews; none, no preview tags. */
+	description?: string;
+	/** Stylesheets this page needs on top of the site's. */
+	styles?: string[];
 }
 
 /** Whether the site's owner can be hired, and a link to get in touch. */
@@ -161,4 +173,6 @@ export interface DocumentOptions {
 	title: string;
 	/** Stylesheets loaded after the site's own. */
 	styles?: string[];
+	/** With a page's address, the description and link preview tags. */
+	social?: { description: string; url: string };
 }
