@@ -38,6 +38,17 @@ export interface InfoItem {
 	hiddenText?: string;
 }
 
+/** The top of the home page. */
+export interface Hero {
+	/** Above the name, in capitals; a dot between parts. */
+	eyebrow: string[];
+	name: string;
+	/** Under the name, as wide as the name. */
+	intro: string;
+	availability: Availability;
+	info: InfoItem[];
+}
+
 /** Text alternatives for the illustration under the hero. */
 export interface HeroIllustration {
 	/** Describes the wide animation, and its still, as one image. */

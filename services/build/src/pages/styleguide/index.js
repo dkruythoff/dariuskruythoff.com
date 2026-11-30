@@ -5,6 +5,7 @@ import { clientLogos } from "../../components/client-logos.js";
 import { featuredWork } from "../../components/featured-work.js";
 import { footer } from "../../components/footer.js";
 import { header } from "../../components/header.js";
+import { hero } from "../../components/hero.js";
 import { heroIllustration } from "../../components/hero-illustration.js";
 import { icon, iconNames } from "../../components/icon.js";
 import { infoRow } from "../../components/info-row.js";
@@ -140,6 +141,16 @@ const exampleInfo = [
 		href: "/styleguide/",
 	},
 ];
+
+/** @type {import("../../lib/types.ts").Hero} */
+const exampleHero = {
+	eyebrow: ["Eyebrow one", "eyebrow two"],
+	name: "Example name",
+	intro: "An intro of a sentence or two, wrapped at the name's width, in"
+		+ " the muted colour.",
+	availability: exampleAvailability,
+	info: exampleInfo,
+};
 
 /** @type {import("../../lib/types.ts").HeroIllustration} */
 const exampleIllustration = {
@@ -409,6 +420,23 @@ export const render = () => htmlDocument({
 		${infoRow(exampleInfo)}
 		<h3>In a narrow space</h3>
 		<div class="narrow">${infoRow(exampleInfo)}</div>
+	</section>
+
+	<section>
+		<h2>Hero</h2>
+		<p>
+			The top of the home page: an eyebrow with a dot between its parts,
+			the name as the page's <code>h1</code>, then the intro and the
+			availability box, exactly as wide as the name, and the info row.
+			Shown with its <code>h1</code> as the page shows it.
+		</p>
+		${hero(exampleHero, "en")}
+		<h3>In a narrow space</h3>
+		<p>
+			The eyebrow breaks after a dot. The name's size follows the window,
+			not the space around it.
+		</p>
+		<div class="narrow">${hero(exampleHero, "en")}</div>
 	</section>
 
 	<section>
