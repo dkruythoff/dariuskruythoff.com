@@ -1,0 +1,41 @@
+# The site's own server, behind the VPS's front Caddy, which handles TLS and
+# only proxies here. Serves the build's output from /srv.
+:80 {
+	root * /srv
+	encode zstd gzip
+
+	# Until launch: deployed, but kept out of search engines.
+	header X-Robots-Tag "noindex"
+
+	# Revalidate everything (file_server sends an ETag), so a new deploy shows
+	# at once. Only the fonts never change under their name.
+	@fonts path /fonts/*
+	@notFonts not path /fonts/*
+	header @fonts Cache-Control "public, max-age=31536000, immutable"
+	header @notFonts Cache-Control "no-cache"
+
+	# Only the root picks a language, by the visitor's first preference:
+	# Spanish to /es/, anything else to /en/. No other address redirects.
+	@spanish header_regexp Accept-Language ^\s*es\b
+	route / {
+		header Vary Accept-Language
+		redir @spanish /es/ 302
+		redir /en/ 302
+	}
+
+	file_server
+
+	# A missing page gets the 404 of the language it was asked in. Served
+	# here, file_server keeps the 404 status.
+	handle_errors 404 {
+		@spanish_page path /es/*
+		handle @spanish_page {
+			rewrite * /es/404.html
+			file_server
+		}
+		handle {
+			rewrite * /en/404.html
+			file_server
+		}
+	}
+}

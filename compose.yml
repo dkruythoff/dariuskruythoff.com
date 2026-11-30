@@ -1,0 +1,16 @@
+services:
+  build:
+    image: node:26-alpine
+    working_dir: /app
+    volumes:
+      - ./services/build:/app
+    command: npm run build
+  # Serves the build's output as production will: docker compose up caddy,
+  # then http://localhost:8080.
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./services/build/dist:/srv:ro
+      - ./services/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
