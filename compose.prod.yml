@@ -1,0 +1,10 @@
+# Production, as a Portainer stack from this file alone. The VPS's front
+# Caddy, outside the stack, handles TLS and proxies to the port below.
+services:
+  site:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9001:80"
