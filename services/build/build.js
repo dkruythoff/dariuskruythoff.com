@@ -42,7 +42,12 @@ for (const lang of languages) {
 	sites[lang] = await readJson(join(source, "content", lang, "site.json"));
 }
 
-await rm(output, { recursive: true, force: true });
+// Empty the output folder instead of removing it: the local Caddy mounts it,
+// and a removed folder leaves that mount on the deleted one.
+await mkdir(output, { recursive: true });
+for (const name of await readdir(output)) {
+	await rm(join(output, name), { recursive: true, force: true });
+}
 await cp(join(source, "assets"), output, { recursive: true });
 
 // Every file in src/icons becomes a symbol in /sprites.svg: src/icons/sun.svg
