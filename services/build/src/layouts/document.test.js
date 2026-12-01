@@ -35,14 +35,14 @@ test("describes the page and its link preview with social", () => {
 	assert.match(markup, /name="twitter:card" content="summary_large_image"/);
 });
 
-test("gives the preview image an absolute address on the page's site", () => {
+test("gives the preview image of the page's language a full address", () => {
 	const markup = String(
-		htmlDocument({ lang: "en", title: "A", social }, html``),
+		htmlDocument({ lang: "es", title: "A", social }, html``),
 	);
 
 	assert.match(
 		markup,
-		/property="og:image" content="https:\/\/example\.com\/og-image\.png"/,
+		/property="og:image"\s+content="https:\/\/example\.com\/es\/og-image\.png"/,
 	);
 });
 

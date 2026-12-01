@@ -11,20 +11,23 @@ const fonts = [
 
 /**
  * The description, and what link previews (Slack, LinkedIn, WhatsApp and the
- * like) show: the title, the description and the one social image, rendered
- * from the design's social-preview.html. Its address must be absolute.
+ * like) show: the title, the description and the language's social image,
+ * rendered from the design's social-preview.html (one file per language).
+ * Its address must be absolute.
  *
+ * @param {string} lang
  * @param {string} title
  * @param {NonNullable<import("../lib/types.ts").DocumentOptions["social"]>}
  *   social
  */
-const socialTags = (title, { description, url }) => html`<meta
+const socialTags = (lang, title, { description, url }) => html`<meta
 		name="description" content="${description}">
 	<meta property="og:type" content="website">
 	<meta property="og:title" content="${title}">
 	<meta property="og:description" content="${description}">
 	<meta property="og:url" content="${url}">
-	<meta property="og:image" content="${new URL("/og-image.png", url)}">
+	<meta property="og:image"
+		content="${new URL(`/${lang}/og-image.png`, url)}">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
 	<meta name="twitter:card" content="summary_large_image">`;
@@ -48,7 +51,7 @@ export const htmlDocument = (
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="color-scheme" content="light dark">
 	<title>${title}</title>
-	${social ? socialTags(title, social) : ""}
+	${social ? socialTags(lang, title, social) : ""}
 	${alternates.map(({ hreflang, href }) => html`<link rel="alternate"
 		hreflang="${hreflang}" href="${href}">`)}
 	<script>
