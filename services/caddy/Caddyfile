@@ -4,9 +4,6 @@
 	root * /srv
 	encode zstd gzip
 
-	# Until launch: deployed, but kept out of search engines.
-	header X-Robots-Tag "noindex"
-
 	# Revalidate everything (file_server sends an ETag), so a new deploy shows
 	# at once. Only the fonts never change under their name.
 	@fonts path /fonts/*
