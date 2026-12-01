@@ -1,0 +1,22 @@
+{
+	"name": "Darius Kruythoff",
+	"languageName": "Español",
+	"header": {
+		"homeLabel": "Darius Kruythoff, inicio",
+		"navLabel": "Principal",
+		"nav": [
+			{ "id": "work", "label": "Proyectos" },
+			{ "id": "services", "label": "Servicios" },
+			{ "id": "approach", "label": "Enfoque" },
+			{ "id": "contact", "label": "Contacto" }
+		],
+		"theme": {
+			"light": { "label": "Claro", "name": "Cambiar al tema claro" },
+			"dark": { "label": "Oscuro", "name": "Cambiar al tema oscuro" }
+		}
+	},
+	"footer": {
+		"credit": "Diseñado y desarrollado con Claude, y autoalojado.",
+		"styleguide": "Guía de estilo"
+	}
+}

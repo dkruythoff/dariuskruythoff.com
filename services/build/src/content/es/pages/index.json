@@ -1,0 +1,216 @@
+{
+	"title": "Darius Kruythoff · Arquitecto frontend, sistemas de diseño",
+	"description": "Arquitecto frontend en Valencia, España. Creo sistemas de diseño y frontends que siguen siendo sencillos a medida que crecen. Disponible como autónomo o en plantilla, en remoto dentro de la UE.",
+	"eyebrow":["Arquitecto frontend", "sistemas de diseño"],
+	"intro": "Creo sistemas de diseño y frontends que siguen siendo sencillos a medida que crecen. Más de dos décadas en la web, siempre cerca de la plataforma.",
+	"availability": {
+		"status": "Disponible",
+		"text": "como autónomo (B2B) o en plantilla · remoto UE (CET/CEST)",
+		"link": { "label": "Contacta conmigo", "section": "contact" }
+	},
+	"info": [
+		{ "icon": "map-pin", "label": "Ribera Alta, Valencia, España" },
+		{ "icon": "message-square", "label": "Inglés, español, neerlandés" },
+		{
+			"icon": "linkedin",
+			"label": "LinkedIn",
+			"href": "https://www.linkedin.com/in/dkruythoff"
+		},
+		{
+			"icon": "github",
+			"label": "GitHub",
+			"href": "https://github.com/dkruythoff"
+		},
+		{
+			"icon": "file-down",
+			"label": "CV (EN)",
+			"hiddenText": ", PDF",
+			"href": "/CV-Darius-Kruythoff-EN.pdf"
+		},
+		{
+			"icon": "file-down",
+			"label": "CV (ES)",
+			"hiddenText": ", PDF",
+			"href": "/CV-Darius-Kruythoff-ES.pdf"
+		}
+	],
+	"illustration": {
+		"wide": "Dos diseños servidos se cortan en piezas, se reúnen en una librería de partes reutilizables y se montan en tres páginas nuevas.",
+		"narrow": "Los diseños se descomponen, se reúnen en una librería de partes reutilizables y forman páginas nuevas",
+		"strip": "Diseños, cortados en una librería de partes reutilizables, montados en páginas nuevas.",
+		"pause": "animación"
+	},
+	"work": {
+		"heading": "Proyectos seleccionados",
+		"featured": {
+			"meta": "Código abierto · en curso",
+			"title": "Shipments dashboard",
+			"text": "Un monorepo que se puede leer de principio a fin: librerías de componentes en Vue 3 y React con tests de regresión visual, una pequeña API en Hono y el dashboard que las usa.",
+			"tags": ["Vue 3", "React", "Storybook", "Vitest"],
+			"link": {
+				"label": "Ver el código en GitHub",
+				"href": "https://github.com/dkruythoff/shipments-dashboard"
+			},
+			"storybook": {
+				"src": "/images/work/shipments-dashboard-storybook.png",
+				"alt": "La página de la lista de envíos como story en Storybook",
+				"width": 1280,
+				"height": 560
+			},
+			"app": {
+				"src": "/images/work/shipments-dashboard-app.png",
+				"alt": "La app del dashboard de envíos con cuatro envíos",
+				"width": 1280,
+				"height": 450
+			}
+		},
+		"rows": [
+			{
+				"years": "2024 – 2026",
+				"title": "Sistema de diseño · Shipcloud",
+				"text": "Lideré la evolución de un sistema de diseño en Vue 3 usado en varias aplicaciones, y contribuí a la interfaz del sistema de gestión de envíos.",
+				"tags": ["Vue 3", "TypeScript", "Pinia", "Vitest", "Deno", "Hono"],
+				"image": {
+					"src": "/images/work/shipcloud.svg",
+					"alt": "",
+					"width": 1723,
+					"height": 352,
+					"logo": true
+				}
+			},
+			{
+				"years": "2022 – 2024",
+				"title": "Tienda de entradas electrónicas · HEMA",
+				"text": "Tienda de entradas y vales electrónicos, frontend y backend, desarrollada a través de HappyFlow.",
+				"tags": ["Vue", "Vite", "Node", "PostgreSQL"],
+				"image": {
+					"src": "/images/work/hema.jpg",
+					"avif": "/images/work/hema.avif",
+					"alt": "Captura de pantalla de la tienda de entradas electrónicas de HEMA",
+					"width": 1200,
+					"height": 600
+				}
+			},
+			{
+				"years": "2018 – 2020",
+				"title": "Plataforma frontend · Aon",
+				"text": "Ayudé a poner en marcha una plataforma Vue/Nuxt con SSR sobre un CMS headless, pensada para el desarrollo entre varios equipos, y fui mentor de una desarrolladora junior.",
+				"tags": ["Vue", "Nuxt", "TypeScript"],
+				"image": {
+					"src": "/images/work/aon.png",
+					"avif": "/images/work/aon.avif",
+					"alt": "Captura de pantalla de la página de seguros de coche de Aon",
+					"width": 800,
+					"height": 400
+				}
+			},
+			{
+				"years": "2017 – 2018",
+				"title": "Espacenet · Oficina Europea de Patentes",
+				"text": "Funcionalidades frontend para la plataforma pública de búsqueda de patentes: una interfaz rápida en React y TypeScript sobre MobX, para flujos de trabajo con muchos datos.",
+				"tags": ["React", "TypeScript", "MobX"],
+				"image": {
+					"src": "/images/work/epo-espacenet.png",
+					"avif": "/images/work/epo-espacenet.avif",
+					"alt": "Captura de pantalla de los resultados de búsqueda de Espacenet",
+					"width": 800,
+					"height": 400
+				}
+			},
+			{
+				"years": "2013 – 2016",
+				"title": "Plataforma de componentes compartida · Nationale-Nederlanden",
+				"text": "Lideré el desarrollo y la gobernanza de una plataforma de componentes frontend compartida entre equipos, con estándares y un modelo de contribución para facilitar su adopción.",
+				"tags": ["JavaScript", "SCSS", "Gulp"],
+				"image": {
+					"src": "/images/work/nationale-nederlanden.jpg",
+					"avif": "/images/work/nationale-nederlanden.avif",
+					"alt": "Captura de pantalla de la página de inicio de Nationale-Nederlanden",
+					"width": 800,
+					"height": 400
+				}
+			}
+		],
+		"clients": {
+			"label": "Entre mis clientes",
+			"logos": [
+				{ "icon": "hema", "label": "HEMA", "height": 36 },
+				{ "icon": "aon", "label": "Aon", "height": 26 },
+				{ "icon": "epo", "label": "Oficina Europea de Patentes", "height": 32 },
+				{ "icon": "nn", "label": "Nationale-Nederlanden", "height": 36 },
+				{ "icon": "klm", "label": "KLM", "height": 30 },
+				{ "icon": "lvnl", "label": "LVNL", "height": 34 },
+				{ "icon": "dpg", "label": "DPG Media", "height": 28 },
+				{ "icon": "tudelft", "label": "TU Delft", "height": 28 },
+				{ "icon": "planetx", "label": "Planet X", "height": 36 }
+			]
+		}
+	},
+	"services": {
+		"heading": "Servicios",
+		"rows": [
+			{
+				"title": "Sistemas de diseño",
+				"text": "Librerías de componentes, tokens y documentación, con tests para que no pierdan la coherencia."
+			},
+			{
+				"title": "Arquitectura",
+				"text": "Límites entre componentes, arquitectura CSS y contratos de API que aguantan a medida que crecen el código y sus equipos, en proyectos nuevos y existentes."
+			},
+			{
+				"title": "Elegir las herramientas",
+				"text": "No todo problema es un clavo. Te ayudo a encontrar el stack más sencillo que encaje: Vue, React, o simplemente HTML, CSS y una compilación estática o en el servidor."
+			},
+			{
+				"title": "En todo el stack",
+				"text": "APIs en Node.js o Deno que sirven bien al frontend: tipos compartidos, validación y entornos Docker. Primero el frontend, pero no solo el frontend."
+			},
+			{
+				"title": "En tu equipo",
+				"text": "Un refuerzo senior en Vue o React, con las revisiones de código y la orientación que eso implica."
+			}
+		]
+	},
+	"approach": {
+		"heading": "Enfoque",
+		"statement": "Primero la plataforma, y las mínimas piezas móviles. Cada dependencia tiene que ganarse su sitio.",
+		"rows": [
+			{
+				"title": "Los frameworks son herramientas",
+				"text": "Vue es mi especialidad y también trabajo con React. La arquitectura importa más que la etiqueta."
+			},
+			{
+				"title": "Pensado para el relevo",
+				"text": "Documentado, con tests y legible para quien venga después, incluido yo mismo en el futuro."
+			},
+			{
+				"title": "Sobrio antes que brillante",
+				"text": "Las soluciones sencillas que un equipo puede mantener valen más que las impresionantes que nadie se atreve a tocar."
+			}
+		]
+	},
+	"contact": {
+		"heading": "Contacto",
+		"statement": "Construyamos algo que perdure.",
+		"links": [
+			{
+				"label": "darius@dariuskruythoff.com",
+				"href": "mailto:darius@dariuskruythoff.com",
+				"primary": true
+			},
+			{
+				"label": "CV in English",
+				"hiddenText": ", PDF",
+				"href": "/CV-Darius-Kruythoff-EN.pdf",
+				"icon": "file-down",
+				"lang": "en"
+			},
+			{
+				"label": "CV en español",
+				"hiddenText": ", PDF",
+				"href": "/CV-Darius-Kruythoff-ES.pdf",
+				"icon": "file-down"
+			}
+		]
+	}
+}

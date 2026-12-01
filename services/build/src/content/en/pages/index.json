@@ -94,7 +94,7 @@
 			{
 				"years": "2018 – 2020",
 				"title": "Frontend platform · Aon",
-				"text": "Helped establish a Vue/Nuxt SSR platform on a headless CMS, built for development across teams, and mentored junior developers.",
+				"text": "Helped establish a Vue/Nuxt SSR platform on a headless CMS, built for development across teams, and mentored a junior developer.",
 				"tags": ["Vue", "Nuxt", "TypeScript"],
 				"image": {
 					"src": "/images/work/aon.png",

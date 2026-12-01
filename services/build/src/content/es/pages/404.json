@@ -1,0 +1,14 @@
+{
+	"title": "Página no encontrada · Darius Kruythoff",
+	"eyebrow":"404 · Página no encontrada",
+	"heading": "Esta página no está en la librería.",
+	"lines": [
+		"Puede que se haya movido o que el enlace tenga una errata.",
+		"Todo lo que sí existe está a un paso:"
+	],
+	"links": [
+		{ "label": "Volver al inicio", "href": "/es/", "primary": true },
+		{ "label": "Proyectos", "href": "/es/#work" },
+		{ "label": "Contacto", "href": "/es/#contact" }
+	]
+}
