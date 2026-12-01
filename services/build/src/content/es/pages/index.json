@@ -209,7 +209,8 @@
 				"label": "CV en español",
 				"hiddenText": ", PDF",
 				"href": "/CV-Darius-Kruythoff-ES.pdf",
-				"icon": "file-down"
+				"icon": "file-down",
+				"lang": "es"
 			}
 		]
 	}
