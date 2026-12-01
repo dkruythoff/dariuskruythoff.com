@@ -29,7 +29,10 @@ test("shows a screenshot as is, with its text, size and lazy loading", () => {
 	const markup = String(workRow(example));
 
 	assert.match(markup, /<div class="work-row__thumb"><img src="\/shot\.png"/);
-	assert.match(markup, /alt="Shot" width="8"\s+height="4" loading="lazy"/);
+	assert.match(
+		markup,
+		/alt="Shot" width="270"\s+height="135" loading="lazy"/,
+	);
 });
 
 test("offers the AVIF first, with the image as the fallback", () => {

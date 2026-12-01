@@ -10,12 +10,12 @@ test("knows the icons by their file names", () => {
 test("draws the named icon from the sprite, hidden from screen readers", () => {
 	const markup = String(icon("languages"));
 
-	assert.match(markup, /^<svg class="icon" aria-hidden="true">/);
+	assert.match(markup, /^<svg class="icon"[^>]* aria-hidden="true">/);
 	assert.match(markup, /<use href="\/sprites\.svg#languages"><\/use>/);
 });
 
-test("leaves the size to the stylesheet", () => {
-	assert.doesNotMatch(String(icon("languages")), /width=|height=/);
+test("is text-sized until the stylesheet sets its size", () => {
+	assert.match(String(icon("languages")), /width="16" height="16"/);
 });
 
 test("stops on a name that has no icon file", () => {

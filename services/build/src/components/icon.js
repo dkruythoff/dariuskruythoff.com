@@ -55,8 +55,10 @@ export const iconSize = (name) => {
 };
 
 /**
- * An icon from /sprites.svg in the text colour. The stylesheet sets its size.
- * Decorative: the text next to it says what it means.
+ * An icon from /sprites.svg in the text colour. The stylesheet sets its size;
+ * the 16px in the attributes only keeps it small without the stylesheet,
+ * where an svg would fill the width. Decorative: the text next to it says
+ * what it means.
  *
  * @param {string} name a file in src/icons, without .svg
  * @returns {import("../lib/html.js").Html}
@@ -64,7 +66,7 @@ export const iconSize = (name) => {
 export const icon = (name) => {
 	check(name);
 
-	return html`<svg class="icon" aria-hidden="true">
+	return html`<svg class="icon" width="16" height="16" aria-hidden="true">
 		<use href="/sprites.svg#${name}"></use>
 	</svg>`;
 };

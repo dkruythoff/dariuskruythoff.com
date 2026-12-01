@@ -84,7 +84,8 @@ purpose:
   `<svg class="icon"><use href="/sprites.svg#name">`. The server checks the
   name exists; the client can't.
 - Size is set in CSS: an icon is 1rem, and the block around it sets
-  `--icon-size` to change that.
+  `--icon-size` to change that. The `<svg>` also carries `width="16"
+  height="16"`, only so it stays small when the stylesheet doesn't load.
 - A drawing that isn't square, like a client logo, is drawn in its own
   shape instead of the square `.icon` box: the server puts the file's size
   in the `<svg>`'s viewBox (`iconSize(name)`), so one side sets the other.
@@ -92,9 +93,11 @@ purpose:
 ## Images
 
 - Images live in `assets/images/`, so they're served from `/images/`.
-- Every `<img>` has `alt`, and `width` and `height` in pixels, so the page
-  keeps their space before they load; the content JSON holds those numbers.
-  CSS sets the displayed size and keeps the ratio with `block-size: auto`.
+- Every `<img>` has `alt`, and `width` and `height`, so the page keeps their
+  space before they load. The content JSON holds the file's size in pixels;
+  the component writes the size it's shown at, in the same ratio
+  (`shownSize()`), so the image is that size without the stylesheet. CSS
+  sets the displayed size and keeps the ratio with `block-size: auto`.
 - An image below the first screen gets `loading="lazy"` and
   `decoding="async"`.
 - A screenshot can come with an AVIF of the same picture, as `avif` next to

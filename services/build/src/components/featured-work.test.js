@@ -26,8 +26,14 @@ test("shows Storybook first, then the app in front of it", () => {
 test("gives each screenshot its text, size and lazy loading", () => {
 	const markup = String(featuredWork(example));
 
-	assert.match(markup, /alt="Back"\s+width="10" height="5" loading="lazy"/);
-	assert.match(markup, /alt="Front"\s+width="10" height="4" loading="lazy"/);
+	assert.match(
+		markup,
+		/alt="Back"\s+width="494" height="247" loading="lazy"/,
+	);
+	assert.match(
+		markup,
+		/alt="Front"\s+width="494" height="198" loading="lazy"/,
+	);
 });
 
 test("is an item of the work section, with a third-level title", () => {

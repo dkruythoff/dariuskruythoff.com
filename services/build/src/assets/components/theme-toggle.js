@@ -11,7 +11,8 @@ const icons = { light: "sun", dark: "moon" };
  *
  * @param {string} name
  */
-const icon = (name) => `<svg class="icon" aria-hidden="true">
+const icon = (name) => `<svg class="icon" width="16" height="16"
+	aria-hidden="true">
 	<use href="/sprites.svg#${name}"></use>
 </svg>`;
 

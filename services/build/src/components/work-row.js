@@ -1,5 +1,9 @@
 import { html } from "../lib/html.js";
+import { shownSize } from "../lib/shown-size.js";
 import { tags } from "./tags.js";
+
+// The thumbnail's width at full page width: 35% of the content column.
+const thumbWidth = 270;
 
 /**
  * A screenshot as is, or a logo on its brand's tile. With an AVIF, browsers
@@ -8,7 +12,8 @@ import { tags } from "./tags.js";
  * @param {import("../lib/types.ts").Thumbnail} thumbnail
  * @returns {import("../lib/html.js").Html}
  */
-const thumb = ({ src, alt, width, height, avif, logo }) => {
+const thumb = ({ src, alt, avif, logo, ...size }) => {
+	const { width, height } = shownSize(size, thumbWidth);
 	const img = html`<img src="${src}" alt="${alt}" width="${width}"
 		height="${height}" loading="lazy" decoding="async">`;
 	const picture = avif
