@@ -6,8 +6,9 @@ pieces that exist; a new pattern gets a line here once it's settled.
 ## Running
 
 - Everything runs through Docker Compose, which pins the Node version:
-  `docker compose up` builds, `docker compose run --rm build npm test` runs
-  the tests.
+  `docker compose run --rm build` builds, `docker compose run --rm build npm
+  test` runs the tests, and `docker compose up caddy` serves the build as
+  production does, on http://localhost:8080.
 - One service per folder under `services/`. `services/build` is the Node
   build script and everything it builds from.
 
@@ -18,10 +19,13 @@ pieces that exist; a new pattern gets a line here once it's settled.
 - `components/`: server components. Each is a function that takes data and
   returns markup.
 - `pages/`: one file per page; the file path is the route.
-  `pages/about/index.js` becomes `/<lang>/about/`.
+  `pages/about/index.js` becomes `/<lang>/about/`. A page that exports
+  `localised = false`, like the styleguide, is built once, without content
+  or a language prefix.
 - `content/<lang>/`: all text, as JSON. `site.json` holds what every page
   shares, `pages/` mirrors `src/pages`. A language is a folder: adding one
-  needs no code.
+  needs no code. Every language has the same files and keys as English; a
+  test fails when they differ.
 - `icons/`: one SVG file per icon, built into `/sprites.svg`.
 - `assets/`: copied to the site as is. Styles, fonts, and client code.
 - `vendor/`: code delivered from outside, kept as it came, so these
@@ -39,10 +43,14 @@ pieces that exist; a new pattern gets a line here once it's settled.
   components and `lib` helpers have tests. Client components have none yet,
   because the tests don't run in a browser.
 - Markup comes from the `html` tag, which escapes every value it's given.
+- A function asks for exactly the fields it uses, as
+  `Pick<PageContext, "lang" | "site">`, not the whole object.
 
 ## Server and client components
 
-Two kinds, in two folders with the same name on purpose:
+Ideally everything is a component: something new that fits an existing
+pattern becomes one. Two kinds, in two folders with the same name on
+purpose:
 
 - **Server components** (`src/components`) run in the build and return
   markup.
@@ -92,6 +100,26 @@ Two kinds, in two folders with the same name on purpose:
 - A screenshot can come with an AVIF of the same picture, as `avif` next to
   `src` in the content. It's offered first in a `<picture>`; the PNG or JPG
   stays as the fallback. Work rows support it so far.
+- The link preview image is one per language, in `assets/<lang>/`, so it's
+  served as `/<lang>/og-image.png`.
+
+## Pages and the head
+
+- A page with a description is meant to be found: it gets the description,
+  the link preview tags, and `hreflang` alternates for every language, with
+  English as `x-default`. A page without one, like the 404, gets none.
+
+## Accessibility
+
+- Text meets WCAG AA contrast in both themes; so do focus rings and the
+  edges of controls.
+- Text shown in capitals is written in sentence case and uppercased with
+  CSS, so screen readers don't spell it out.
+- Information that's visible some other way, like a PDF icon, is added for
+  screen readers as visually hidden text (`.visually-hidden`).
+- A drawing that only decorates is `aria-hidden`; one that informs has a
+  text alternative from the content JSON.
+- A label in another language than the page carries `lang`.
 
 ## CSS
 
@@ -111,7 +139,10 @@ Two kinds, in two folders with the same name on purpose:
 - A large block that only some pages show gets a stylesheet of its own,
   loaded by those pages, like `assets/hero-illustration.css`. Its rules sit
   in the same layers; `styles.css` declares their order.
+- Flat CSS: one selector per rule, no nesting.
 - Tokens are named by role (`--color-ink`, `--color-muted`), not by value.
+- Font sizes are written in the block that uses them; there are no size
+  tokens.
 - Each colour token is `light-dark(light, dark)`. `data-theme` on `<html>`
   only switches `color-scheme`.
 - Spacing uses the `--space-*` scale. A value from a design that falls
