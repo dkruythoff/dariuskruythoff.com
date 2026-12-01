@@ -46,6 +46,29 @@ test("gives the preview image an absolute address on the page's site", () => {
 	);
 });
 
+test("links to each alternate with its language", () => {
+	const markup = String(htmlDocument({
+		lang: "en",
+		title: "A",
+		alternates: [
+			{ hreflang: "en", href: "https://example.com/en/" },
+			{ hreflang: "x-default", href: "https://example.com/en/" },
+		],
+	}, html``));
+
+	assert.match(
+		markup,
+		/rel="alternate"\s+hreflang="en" href="https:\/\/example\.com\/en\/"/,
+	);
+	assert.match(markup, /hreflang="x-default"/);
+});
+
+test("has no alternates when given none", () => {
+	const markup = String(htmlDocument({ lang: "en", title: "A" }, html``));
+
+	assert.doesNotMatch(markup, /hreflang/);
+});
+
 test("escapes the description", () => {
 	const markup = String(htmlDocument({
 		lang: "en",

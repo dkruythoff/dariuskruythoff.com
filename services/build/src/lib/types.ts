@@ -142,7 +142,7 @@ export interface ButtonLink {
 	href: string;
 	/** Read out after the label, not shown: ", PDF". */
 	hiddenText?: string;
-	/** The label's language, when it isn't the page's: "es". */
+	/** The label's language: "es". Needed when it isn't the page's. */
 	lang?: string;
 	/** A file in src/icons, without .svg, shown after the label. */
 	icon?: string;
@@ -167,6 +167,14 @@ export interface TextRow {
 	text: string;
 }
 
+/** The same page in one language, for search engines. */
+export interface Alternate {
+	/** A language, or "x-default" for the page any other language gets. */
+	hreflang: string;
+	/** The full address: "https://dariuskruythoff.com/es/". */
+	href: string;
+}
+
 /** What the bare HTML document needs. */
 export interface DocumentOptions {
 	lang: string;
@@ -175,4 +183,6 @@ export interface DocumentOptions {
 	styles?: string[];
 	/** With a page's address, the description and link preview tags. */
 	social?: { description: string; url: string };
+	/** This page in every language, itself included. */
+	alternates?: Alternate[];
 }

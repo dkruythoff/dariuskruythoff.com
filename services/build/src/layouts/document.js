@@ -37,7 +37,10 @@ const socialTags = (title, { description, url }) => html`<meta
  * @param {import("../lib/html.js").Html} content
  * @returns {import("../lib/html.js").Html}
  */
-export const htmlDocument = ({ lang, title, styles = [], social }, content) =>
+export const htmlDocument = (
+	{ lang, title, styles = [], social, alternates = [] },
+	content,
+) =>
 	html`<!doctype html>
 <html lang="${lang}">
 <head>
@@ -46,6 +49,8 @@ export const htmlDocument = ({ lang, title, styles = [], social }, content) =>
 	<meta name="color-scheme" content="light dark">
 	<title>${title}</title>
 	${social ? socialTags(title, social) : ""}
+	${alternates.map(({ hreflang, href }) => html`<link rel="alternate"
+		hreflang="${hreflang}" href="${href}">`)}
 	<script>
 		// Applies the visitor's stored theme before the first paint. The theme
 		// toggle (assets/components/theme-toggle.js) stores it.
