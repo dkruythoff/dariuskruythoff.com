@@ -245,9 +245,9 @@
 		gap: var(--space-xs) var(--space-l);
 	}
 
-	/* Wide: one row. 42rem is the design's 720px page, less the page's side
-	   padding. */
-	@container header (min-width: 42rem) {
+	/* Wide: one row. 38rem was measured with three languages and --space-s
+	   between the tools. */
+	@container header (min-width: 38rem) {
 		.header__layout {
 			grid-template-columns: auto 1fr auto;
 			grid-template-areas: "logo nav tools";
@@ -294,7 +294,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: flex-end;
-		column-gap: var(--space-l);
+		column-gap: var(--space-s);
 		color: var(--color-faint);
 	}
 
@@ -679,6 +679,14 @@
 
 	.approach {
 		gap: var(--space-xl);
+	}
+
+	/* The email on its own row, the CVs below it, as far apart as two buttons
+	   in a row. */
+	.contact__actions {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-s);
 	}
 
 	/* A big, light sentence that sums up a section. */

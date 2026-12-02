@@ -1,16 +1,28 @@
 {
 	"title": "Darius Kruythoff · Frontend architect, design systems",
 	"description": "Frontend architect in Valencia, Spain. I build design systems and frontends that stay simple as they grow. Available for contract and permanent roles, remote EU.",
-	"eyebrow":["Frontend architect", "design systems"],
+	"eyebrow": [
+		"Frontend architect",
+		"design systems"
+	],
 	"intro": "I build design systems and frontends that stay simple as they grow. Over two decades on the web, close to the platform.",
 	"availability": {
 		"status": "Available",
 		"text": "for contract (B2B) and permanent roles · remote EU (CET/CEST)",
-		"link": { "label": "Get in touch", "section": "contact" }
+		"link": {
+			"label": "Get in touch",
+			"section": "contact"
+		}
 	},
 	"info": [
-		{ "icon": "map-pin", "label": "Ribera Alta, Valencia, Spain" },
-		{ "icon": "message-square", "label": "English, Spanish, Dutch" },
+		{
+			"icon": "map-pin",
+			"label": "Ribera Alta, Valencia, Spain"
+		},
+		{
+			"icon": "message-square",
+			"label": "English, Spanish, Dutch"
+		},
 		{
 			"icon": "linkedin",
 			"label": "LinkedIn",
@@ -23,15 +35,9 @@
 		},
 		{
 			"icon": "file-down",
-			"label": "CV (EN)",
+			"label": "CV",
 			"hiddenText": ", PDF",
 			"href": "/CV-Darius-Kruythoff-EN.pdf"
-		},
-		{
-			"icon": "file-down",
-			"label": "CV (ES)",
-			"hiddenText": ", PDF",
-			"href": "/CV-Darius-Kruythoff-ES.pdf"
 		}
 	],
 	"illustration": {
@@ -46,7 +52,12 @@
 			"meta": "Open source · ongoing",
 			"title": "Shipments dashboard",
 			"text": "A monorepo you can read end to end: Vue 3 and React component libraries with visual regression tests, a small Hono API, and the dashboard that uses them.",
-			"tags": ["Vue 3", "React", "Storybook", "Vitest"],
+			"tags": [
+				"Vue 3",
+				"React",
+				"Storybook",
+				"Vitest"
+			],
 			"link": {
 				"label": "View the code on GitHub",
 				"href": "https://github.com/dkruythoff/shipments-dashboard"
@@ -69,7 +80,14 @@
 				"years": "2024 – 2026",
 				"title": "Design system · Shipcloud",
 				"text": "Led the evolution of a Vue 3 design system used across multiple applications, and contributed to the interface of the shipment management system.",
-				"tags": ["Vue 3", "TypeScript", "Pinia", "Vitest", "Deno", "Hono"],
+				"tags": [
+					"Vue 3",
+					"TypeScript",
+					"Pinia",
+					"Vitest",
+					"Deno",
+					"Hono"
+				],
 				"image": {
 					"src": "/images/work/shipcloud.svg",
 					"alt": "",
@@ -82,7 +100,12 @@
 				"years": "2022 – 2024",
 				"title": "E-ticket store · HEMA",
 				"text": "E-ticket and e-voucher shop, front to back, built via HappyFlow.",
-				"tags": ["Vue", "Vite", "Node", "PostgreSQL"],
+				"tags": [
+					"Vue",
+					"Vite",
+					"Node",
+					"PostgreSQL"
+				],
 				"image": {
 					"src": "/images/work/hema.jpg",
 					"avif": "/images/work/hema.avif",
@@ -95,7 +118,11 @@
 				"years": "2018 – 2020",
 				"title": "Frontend platform · Aon",
 				"text": "Helped establish a Vue/Nuxt SSR platform on a headless CMS, built for development across teams, and mentored a junior developer.",
-				"tags": ["Vue", "Nuxt", "TypeScript"],
+				"tags": [
+					"Vue",
+					"Nuxt",
+					"TypeScript"
+				],
 				"image": {
 					"src": "/images/work/aon.png",
 					"avif": "/images/work/aon.avif",
@@ -108,7 +135,11 @@
 				"years": "2017 – 2018",
 				"title": "Espacenet · European Patent Office",
 				"text": "Frontend features for the public patent search platform: a performant React and TypeScript UI on MobX for data-heavy workflows.",
-				"tags": ["React", "TypeScript", "MobX"],
+				"tags": [
+					"React",
+					"TypeScript",
+					"MobX"
+				],
 				"image": {
 					"src": "/images/work/epo-espacenet.png",
 					"avif": "/images/work/epo-espacenet.avif",
@@ -121,7 +152,11 @@
 				"years": "2013 – 2016",
 				"title": "Shared component platform · Nationale-Nederlanden",
 				"text": "Led development and governance of a shared frontend component platform used across teams, with standards and a contribution model for adoption.",
-				"tags": ["JavaScript", "SCSS", "Gulp"],
+				"tags": [
+					"JavaScript",
+					"SCSS",
+					"Gulp"
+				],
 				"image": {
 					"src": "/images/work/nationale-nederlanden.jpg",
 					"avif": "/images/work/nationale-nederlanden.avif",
@@ -134,15 +169,51 @@
 		"clients": {
 			"label": "Clients include",
 			"logos": [
-				{ "icon": "hema", "label": "HEMA", "height": 36 },
-				{ "icon": "aon", "label": "Aon", "height": 26 },
-				{ "icon": "epo", "label": "European Patent Office", "height": 32 },
-				{ "icon": "nn", "label": "Nationale-Nederlanden", "height": 36 },
-				{ "icon": "klm", "label": "KLM", "height": 30 },
-				{ "icon": "lvnl", "label": "LVNL", "height": 34 },
-				{ "icon": "dpg", "label": "DPG Media", "height": 28 },
-				{ "icon": "tudelft", "label": "TU Delft", "height": 28 },
-				{ "icon": "planetx", "label": "Planet X", "height": 36 }
+				{
+					"icon": "hema",
+					"label": "HEMA",
+					"height": 36
+				},
+				{
+					"icon": "aon",
+					"label": "Aon",
+					"height": 26
+				},
+				{
+					"icon": "epo",
+					"label": "European Patent Office",
+					"height": 32
+				},
+				{
+					"icon": "nn",
+					"label": "Nationale-Nederlanden",
+					"height": 36
+				},
+				{
+					"icon": "klm",
+					"label": "KLM",
+					"height": 30
+				},
+				{
+					"icon": "lvnl",
+					"label": "LVNL",
+					"height": 34
+				},
+				{
+					"icon": "dpg",
+					"label": "DPG Media",
+					"height": 28
+				},
+				{
+					"icon": "tudelft",
+					"label": "TU Delft",
+					"height": 28
+				},
+				{
+					"icon": "planetx",
+					"label": "Planet X",
+					"height": 36
+				}
 			]
 		}
 	},
@@ -192,12 +263,12 @@
 	"contact": {
 		"heading": "Contact",
 		"statement": "Let's build something that lasts.",
-		"links": [
-			{
-				"label": "darius@dariuskruythoff.com",
-				"href": "mailto:darius@dariuskruythoff.com",
-				"primary": true
-			},
+		"email": {
+			"label": "darius@dariuskruythoff.com",
+			"href": "mailto:darius@dariuskruythoff.com",
+			"primary": true
+		},
+		"cvs": [
 			{
 				"label": "CV in English",
 				"hiddenText": ", PDF",
@@ -211,6 +282,13 @@
 				"href": "/CV-Darius-Kruythoff-ES.pdf",
 				"icon": "file-down",
 				"lang": "es"
+			},
+			{
+				"label": "CV in het Nederlands",
+				"hiddenText": ", PDF",
+				"href": "/CV-Darius-Kruythoff-NL.pdf",
+				"icon": "file-down",
+				"lang": "nl"
 			}
 		]
 	}

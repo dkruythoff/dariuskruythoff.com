@@ -1,0 +1,24 @@
+{
+	"title": "Pagina niet gevonden · Darius Kruythoff",
+	"eyebrow": "404 · Pagina niet gevonden",
+	"heading": "Deze pagina staat niet in de bibliotheek.",
+	"lines": [
+		"Misschien is ze verhuisd, of zit er een typfout in de link.",
+		"Alles wat wel bestaat, is één stap verwijderd:"
+	],
+	"links": [
+		{
+			"label": "Terug naar de homepage",
+			"href": "/nl/",
+			"primary": true
+		},
+		{
+			"label": "Werk",
+			"href": "/nl/#work"
+		},
+		{
+			"label": "Contact",
+			"href": "/nl/#contact"
+		}
+	]
+}

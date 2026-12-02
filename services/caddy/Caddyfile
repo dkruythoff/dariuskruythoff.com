@@ -12,11 +12,14 @@
 	header @notFonts Cache-Control "no-cache"
 
 	# Only the root picks a language, by the visitor's first preference:
-	# Spanish to /es/, anything else to /en/. No other address redirects.
+	# Spanish to /es/, Dutch to /nl/, anything else to /en/. No other address
+	# redirects.
 	@spanish header_regexp Accept-Language ^\s*es\b
+	@dutch header_regexp Accept-Language ^\s*nl\b
 	route / {
 		header Vary Accept-Language
 		redir @spanish /es/ 302
+		redir @dutch /nl/ 302
 		# The * is needed: a first argument starting with / is a path matcher.
 		redir * /en/ 302
 	}
@@ -29,6 +32,11 @@
 		@spanish_page path /es/*
 		handle @spanish_page {
 			rewrite * /es/404.html
+			file_server
+		}
+		@dutch_page path /nl/*
+		handle @dutch_page {
+			rewrite * /nl/404.html
 			file_server
 		}
 		handle {

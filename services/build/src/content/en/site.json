@@ -5,14 +5,32 @@
 		"homeLabel": "Darius Kruythoff, home",
 		"navLabel": "Main",
 		"nav": [
-			{ "id": "work", "label": "Work" },
-			{ "id": "services", "label": "Services" },
-			{ "id": "approach", "label": "Approach" },
-			{ "id": "contact", "label": "Contact" }
+			{
+				"id": "work",
+				"label": "Work"
+			},
+			{
+				"id": "services",
+				"label": "Services"
+			},
+			{
+				"id": "approach",
+				"label": "Approach"
+			},
+			{
+				"id": "contact",
+				"label": "Contact"
+			}
 		],
 		"theme": {
-			"light": { "label": "Light", "name": "Switch to light theme" },
-			"dark": { "label": "Dark", "name": "Switch to dark theme" }
+			"light": {
+				"label": "Light",
+				"name": "Switch to light theme"
+			},
+			"dark": {
+				"label": "Dark",
+				"name": "Switch to dark theme"
+			}
 		}
 	},
 	"footer": {

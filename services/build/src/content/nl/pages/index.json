@@ -1,0 +1,295 @@
+{
+	"title": "Darius Kruythoff · Frontendarchitect, design systems",
+	"description": "Frontendarchitect in Valencia, Spanje. Ik bouw design systems en frontends die eenvoudig blijven terwijl ze groeien. Beschikbaar als freelancer en voor vaste rollen, remote binnen de EU.",
+	"eyebrow": [
+		"Frontendarchitect",
+		"design systems"
+	],
+	"intro": "Ik bouw design systems en frontends die eenvoudig blijven terwijl ze groeien. Ruim twintig jaar op het web, dicht bij het platform.",
+	"availability": {
+		"status": "Beschikbaar",
+		"text": "als freelancer (B2B) en voor vaste rollen · remote EU (CET/CEST)",
+		"link": {
+			"label": "Neem contact op",
+			"section": "contact"
+		}
+	},
+	"info": [
+		{
+			"icon": "map-pin",
+			"label": "Ribera Alta, Valencia, Spanje"
+		},
+		{
+			"icon": "message-square",
+			"label": "Engels, Spaans, Nederlands"
+		},
+		{
+			"icon": "linkedin",
+			"label": "LinkedIn",
+			"href": "https://www.linkedin.com/in/dkruythoff"
+		},
+		{
+			"icon": "github",
+			"label": "GitHub",
+			"href": "https://github.com/dkruythoff"
+		},
+		{
+			"icon": "file-down",
+			"label": "CV",
+			"hiddenText": ", PDF",
+			"href": "/CV-Darius-Kruythoff-NL.pdf"
+		}
+	],
+	"illustration": {
+		"wide": "Twee opgeleverde ontwerpen worden in stukken gesneden, verzameld in een bibliotheek van herbruikbare onderdelen en samengevoegd tot drie nieuwe pagina's.",
+		"narrow": "Ontwerpen vallen uiteen, komen samen in een bibliotheek van herbruikbare onderdelen en vormen nieuwe pagina's",
+		"strip": "Ontwerpen, opgeknipt tot een bibliotheek van herbruikbare onderdelen, samengevoegd tot nieuwe pagina's.",
+		"pause": "animatie"
+	},
+	"work": {
+		"heading": "Geselecteerd werk",
+		"featured": {
+			"meta": "Open source · lopend",
+			"title": "Shipments dashboard",
+			"text": "Een monorepo die je van begin tot eind kunt lezen: Vue 3- en React-componentbibliotheken met visuele regressietests, een kleine Hono-API en het dashboard dat ze gebruikt.",
+			"tags": [
+				"Vue 3",
+				"React",
+				"Storybook",
+				"Vitest"
+			],
+			"link": {
+				"label": "Bekijk de code op GitHub",
+				"href": "https://github.com/dkruythoff/shipments-dashboard"
+			},
+			"storybook": {
+				"src": "/images/work/shipments-dashboard-storybook.png",
+				"alt": "De lijst met zendingen als story in Storybook",
+				"width": 1280,
+				"height": 560
+			},
+			"app": {
+				"src": "/images/work/shipments-dashboard-app.png",
+				"alt": "Het shipments dashboard met vier zendingen",
+				"width": 1280,
+				"height": 450
+			}
+		},
+		"rows": [
+			{
+				"years": "2024 – 2026",
+				"title": "Design system · Shipcloud",
+				"text": "Leidde de doorontwikkeling van een Vue 3-design system voor meerdere applicaties, en droeg bij aan de interface van het verzendbeheersysteem.",
+				"tags": [
+					"Vue 3",
+					"TypeScript",
+					"Pinia",
+					"Vitest",
+					"Deno",
+					"Hono"
+				],
+				"image": {
+					"src": "/images/work/shipcloud.svg",
+					"alt": "",
+					"width": 1723,
+					"height": 352,
+					"logo": true
+				}
+			},
+			{
+				"years": "2022 – 2024",
+				"title": "E-ticketwinkel · HEMA",
+				"text": "Webshop voor e-tickets en e-vouchers, van front- tot backend, gebouwd via HappyFlow.",
+				"tags": [
+					"Vue",
+					"Vite",
+					"Node",
+					"PostgreSQL"
+				],
+				"image": {
+					"src": "/images/work/hema.jpg",
+					"avif": "/images/work/hema.avif",
+					"alt": "Screenshot van de e-ticketwinkel van HEMA",
+					"width": 1200,
+					"height": 600
+				}
+			},
+			{
+				"years": "2018 – 2020",
+				"title": "Frontendplatform · Aon",
+				"text": "Hielp een Vue/Nuxt-SSR-platform op een headless CMS op te zetten, gebouwd voor ontwikkeling door meerdere teams, en begeleidde een junior developer.",
+				"tags": [
+					"Vue",
+					"Nuxt",
+					"TypeScript"
+				],
+				"image": {
+					"src": "/images/work/aon.png",
+					"avif": "/images/work/aon.avif",
+					"alt": "Screenshot van de autoverzekeringspagina van Aon",
+					"width": 800,
+					"height": 400
+				}
+			},
+			{
+				"years": "2017 – 2018",
+				"title": "Espacenet · European Patent Office",
+				"text": "Frontendfeatures voor het publieke octrooizoekplatform: een snelle React- en TypeScript-UI op MobX voor datarijke workflows.",
+				"tags": [
+					"React",
+					"TypeScript",
+					"MobX"
+				],
+				"image": {
+					"src": "/images/work/epo-espacenet.png",
+					"avif": "/images/work/epo-espacenet.avif",
+					"alt": "Screenshot van zoekresultaten in Espacenet",
+					"width": 800,
+					"height": 400
+				}
+			},
+			{
+				"years": "2013 – 2016",
+				"title": "Gedeeld componentplatform · Nationale-Nederlanden",
+				"text": "Leidde de ontwikkeling en het beheer van een gedeeld frontend-componentplatform voor meerdere teams, met standaarden en een bijdragemodel voor adoptie.",
+				"tags": [
+					"JavaScript",
+					"SCSS",
+					"Gulp"
+				],
+				"image": {
+					"src": "/images/work/nationale-nederlanden.jpg",
+					"avif": "/images/work/nationale-nederlanden.avif",
+					"alt": "Screenshot van de homepage van Nationale-Nederlanden",
+					"width": 800,
+					"height": 400
+				}
+			}
+		],
+		"clients": {
+			"label": "Onder andere gewerkt voor",
+			"logos": [
+				{
+					"icon": "hema",
+					"label": "HEMA",
+					"height": 36
+				},
+				{
+					"icon": "aon",
+					"label": "Aon",
+					"height": 26
+				},
+				{
+					"icon": "epo",
+					"label": "European Patent Office",
+					"height": 32
+				},
+				{
+					"icon": "nn",
+					"label": "Nationale-Nederlanden",
+					"height": 36
+				},
+				{
+					"icon": "klm",
+					"label": "KLM",
+					"height": 30
+				},
+				{
+					"icon": "lvnl",
+					"label": "LVNL",
+					"height": 34
+				},
+				{
+					"icon": "dpg",
+					"label": "DPG Media",
+					"height": 28
+				},
+				{
+					"icon": "tudelft",
+					"label": "TU Delft",
+					"height": 28
+				},
+				{
+					"icon": "planetx",
+					"label": "Planet X",
+					"height": 36
+				}
+			]
+		}
+	},
+	"services": {
+		"heading": "Diensten",
+		"rows": [
+			{
+				"title": "Design systems",
+				"text": "Componentbibliotheken, tokens en documentatie, getest zodat ze niet uit elkaar groeien."
+			},
+			{
+				"title": "Architectuur",
+				"text": "Componentgrenzen, CSS-architectuur en API-contracten die standhouden als een codebase en haar teams groeien, bij nieuwbouw en in bestaande projecten."
+			},
+			{
+				"title": "De juiste tools",
+				"text": "Niet elk probleem is een spijker. Ik help je de eenvoudigste stack te vinden die past: Vue, React, of gewoon HTML, CSS en een statische of server-side build."
+			},
+			{
+				"title": "Door de hele stack",
+				"text": "Node.js- of Deno-API's die de frontend goed bedienen: gedeelde types, validatie en Docker-setups. Frontend eerst, niet alleen frontend."
+			},
+			{
+				"title": "In je team",
+				"text": "Een ervaren senior in Vue of React, met de reviews en begeleiding die daarbij horen."
+			}
+		]
+	},
+	"approach": {
+		"heading": "Aanpak",
+		"statement": "Eerst het platform, en zo min mogelijk bewegende delen. Elke dependency moet zijn plek verdienen.",
+		"rows": [
+			{
+				"title": "Frameworks zijn gereedschap",
+				"text": "Vue is mijn specialisme en React werkt ook. De architectuur telt meer dan het label."
+			},
+			{
+				"title": "Gebouwd om over te dragen",
+				"text": "Gedocumenteerd, getest en leesbaar voor wie er na mij komt, mijn toekomstige zelf incluis."
+			},
+			{
+				"title": "Rustig boven bijdehand",
+				"text": "Eenvoudige oplossingen die een team kan onderhouden, winnen van indrukwekkende waar niemand aan durft te komen."
+			}
+		]
+	},
+	"contact": {
+		"heading": "Contact",
+		"statement": "Laten we iets bouwen dat blijft.",
+		"email": {
+			"label": "darius@dariuskruythoff.com",
+			"href": "mailto:darius@dariuskruythoff.com",
+			"primary": true
+		},
+		"cvs": [
+			{
+				"label": "CV in English",
+				"hiddenText": ", PDF",
+				"href": "/CV-Darius-Kruythoff-EN.pdf",
+				"icon": "file-down",
+				"lang": "en"
+			},
+			{
+				"label": "CV en español",
+				"hiddenText": ", PDF",
+				"href": "/CV-Darius-Kruythoff-ES.pdf",
+				"icon": "file-down",
+				"lang": "es"
+			},
+			{
+				"label": "CV in het Nederlands",
+				"hiddenText": ", PDF",
+				"href": "/CV-Darius-Kruythoff-NL.pdf",
+				"icon": "file-down",
+				"lang": "nl"
+			}
+		]
+	}
+}

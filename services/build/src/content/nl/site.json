@@ -1,0 +1,40 @@
+{
+	"name": "Darius Kruythoff",
+	"languageName": "Nederlands",
+	"header": {
+		"homeLabel": "Darius Kruythoff, home",
+		"navLabel": "Hoofdmenu",
+		"nav": [
+			{
+				"id": "work",
+				"label": "Werk"
+			},
+			{
+				"id": "services",
+				"label": "Diensten"
+			},
+			{
+				"id": "approach",
+				"label": "Aanpak"
+			},
+			{
+				"id": "contact",
+				"label": "Contact"
+			}
+		],
+		"theme": {
+			"light": {
+				"label": "Licht",
+				"name": "Schakel naar licht thema"
+			},
+			"dark": {
+				"label": "Donker",
+				"name": "Schakel naar donker thema"
+			}
+		}
+	},
+	"footer": {
+		"credit": "Ontworpen en gebouwd met Claude, en zelf gehost.",
+		"styleguide": "Styleguide"
+	}
+}

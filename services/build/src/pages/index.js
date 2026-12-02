@@ -48,7 +48,10 @@ export const render = (context) => {
 				${page.contact.heading}
 			</h2>
 			<p class="statement" data-variant="large">${page.contact.statement}</p>
-			${buttons(page.contact.links)}
+			<div class="contact__actions">
+				${buttons([page.contact.email])}
+				${buttons(page.contact.cvs)}
+			</div>
 		</section>
 	</main>`, {
 		title: page.title,
