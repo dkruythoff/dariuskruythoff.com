@@ -624,15 +624,16 @@ export const render = () => htmlDocument({
 		${header({ lang: "en", site: example, translations: [] })}
 		<h3>In a narrow space</h3>
 		<p>
-			The header measures its own width, not the window's. Below 42rem the
-			navigation gets its own row.
+			The header measures its own width, not the window's. Below 38rem the
+			navigation gets its own row and the tools sit closer; below 45rem
+			each language link shows its code instead of its name.
 		</p>
 		<div class="narrow">
 			${header({
 				lang: "en",
 				site: example,
 				current: "two",
-				translations: oneLanguage,
+				translations: exampleTranslations("Language one", "Language two"),
 			})}
 		</div>
 	</section>

@@ -47,6 +47,17 @@ test("renders one language link per translation", () => {
 	assert.match(markup, /href="\/nl\/"\s+hreflang="nl"\s+lang="nl"/);
 });
 
+test("gives each language link its code and its name", () => {
+	const markup = render({ translations });
+
+	for (const [code, name] of [["ES", "Español"], ["NL", "Nederlands"]]) {
+		assert.ok(markup.includes(
+			`<span class="header__language-code">${code}</span> `
+				+ `<span class="header__language-name">${name}</span>`,
+		));
+	}
+});
+
 test("renders no language link without translations", () => {
 	assert.doesNotMatch(render(), /hreflang=/);
 });

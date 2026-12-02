@@ -52,6 +52,7 @@
 }
 
 @layer global {
+
 	/* Each colour is light-dark(light, dark). Which one applies follows
 	   color-scheme: the system setting, unless the theme toggle has set
 	   data-theme on <html>. */
@@ -108,6 +109,7 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
+
 		::view-transition-old(root),
 		::view-transition-new(root) {
 			animation: none;
@@ -145,6 +147,7 @@
 }
 
 @layer composition {
+
 	/* A column at least one screen tall: header, content, footer. Nothing grows
 	   by default, so on long pages the frame has no visible effect. */
 	.page {
@@ -161,7 +164,7 @@
 
 	/* The section gap below every section of a page, so the last one keeps it
 	   from the footer too. Not the styleguide's: that page has its own. */
-	.page > main > section {
+	.page>main>section {
 		margin-block-end: var(--space-section);
 	}
 
@@ -186,6 +189,7 @@
 }
 
 @layer utilities {
+
 	/* The motif bar, the site's one decorative element: only in section
 	   headings, the current nav item and illustration labels. It puts the bar
 	   in front of the element's text; a block's own display wins by layer. */
@@ -216,6 +220,7 @@
 }
 
 @layer blocks {
+
 	/* 1rem unless the block around the icon sets --icon-size. Never squeezed
 	   by a flex row. */
 	.icon {
@@ -242,7 +247,7 @@
 			"logo tools"
 			"nav nav";
 		align-items: center;
-		gap: var(--space-xs) var(--space-l);
+		gap: var(--space-xs) var(--space-s);
 	}
 
 	/* Wide: one row. 38rem was measured with three languages and --space-s
@@ -251,6 +256,7 @@
 		.header__layout {
 			grid-template-columns: auto 1fr auto;
 			grid-template-areas: "logo nav tools";
+			column-gap: var(--space-l);
 		}
 	}
 
@@ -294,12 +300,42 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: flex-end;
-		column-gap: var(--space-s);
+		column-gap: var(--space-xs);
 		color: var(--color-faint);
+	}
+
+	/* Wide: more room between the tools. Narrow, they sit closer, so they fit
+	   next to the logo on a phone. */
+	@container header (min-width: 38rem) {
+		.header__tools {
+			column-gap: var(--space-s);
+		}
 	}
 
 	.header__tools a {
 		gap: var(--space-xs);
+	}
+
+	/* A language link shows its code (NL) when narrow and its name
+	   (Nederlands) when wide. Narrow, the name stays for screen readers, as
+	   .visually-hidden does it; wide, the code goes entirely. 45rem, not the
+	   layout's 38rem: just above one row, the Spanish nav wrapped beside full
+	   names. */
+	@container header (width < 45rem) {
+		.header__language-name {
+			position: absolute;
+			inline-size: 1px;
+			block-size: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+	}
+
+	@container header (width >=45rem) {
+		.header__language-code {
+			display: none;
+		}
 	}
 
 	theme-toggle button {
@@ -488,7 +524,7 @@
 	/* The heading, then one item after another, each under a line with the
 	   same space above and below it. The last item gets a line below too,
 	   whatever follows it. */
-	.work > .section-heading {
+	.work>.section-heading {
 		margin-block-end: var(--space-l);
 	}
 
@@ -580,7 +616,7 @@
 		max-inline-size: 100%;
 	}
 
-	@container work-row (width >= 34.5rem) {
+	@container work-row (width >=34.5rem) {
 		.work-row__layout {
 			grid-template-columns: minmax(15rem, 35%) minmax(0, 1fr);
 		}
@@ -609,7 +645,7 @@
 		gap: var(--space-xs);
 	}
 
-	.work-row__body > .tags {
+	.work-row__body>.tags {
 		margin-block-start: var(--space-xs);
 	}
 
@@ -719,7 +755,7 @@
 		border-block-start: 1px solid var(--color-line);
 	}
 
-	@container text-rows (width >= 34.5rem) {
+	@container text-rows (width >=34.5rem) {
 		.text-rows__layout {
 			grid-template-columns: auto auto;
 			column-gap: var(--space-l);
@@ -768,6 +804,7 @@
 }
 
 @layer exceptions {
+
 	/* A logo instead of a screenshot: centred at half the width on a 2:1 tile
 	   in the brand's colour, the same in both themes. Only Shipcloud has one,
 	   so the colour is theirs. */
