@@ -18,6 +18,10 @@
 				"label": "Approach"
 			},
 			{
+				"id": "recommendations",
+				"label": "Recommendations"
+			},
+			{
 				"id": "contact",
 				"label": "Contact"
 			}

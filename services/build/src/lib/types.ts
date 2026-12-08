@@ -167,6 +167,50 @@ export interface TextRow {
 	text: string;
 }
 
+/**
+ * A recommendation as its writer wrote it, with its translations: one entry
+ * in src/content/recommendations.json, the same for every language.
+ */
+export interface RecommendationSource {
+	/** Matches the role in each language's content: "nils". */
+	id: string;
+	name: string;
+	/** The language it was written in: "nl". */
+	lang: string;
+	/** As written, typos included; one string per paragraph. */
+	text: string[];
+	/** The text in other languages, by language: { es: [...] }. */
+	translated: Record<string, string[]>;
+}
+
+/** A recommendation as a page shows it. */
+export interface Recommendation {
+	/** Unique among the page's recommendations: "nils". */
+	id: string;
+	name: string;
+	/** Under the name: "Lead Software Developer, Shipcloud". */
+	role: string;
+	/** The language it was written in. */
+	lang: string;
+	/** As written; one string per paragraph. */
+	text: string[];
+	/** In the page's language, shown first; none when written in it. */
+	translation?: {
+		/** Names the choice between both: "Translated from Dutch". */
+		note: string;
+		text: string[];
+	};
+}
+
+/** The recommendations section's rows. */
+export interface Recommendations {
+	/** The choice that shows the translation: "translation". */
+	translation: string;
+	/** The choice that shows the original: "original". */
+	original: string;
+	items: Recommendation[];
+}
+
 /** The same page in one language, for search engines. */
 export interface Alternate {
 	/** A language, or "x-default" for the page any other language gets. */

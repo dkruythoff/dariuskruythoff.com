@@ -10,6 +10,7 @@ import { heroIllustration } from "../../components/hero-illustration.js";
 import { icon, iconNames } from "../../components/icon.js";
 import { infoRow } from "../../components/info-row.js";
 import { notFound } from "../../components/not-found.js";
+import { recommendations } from "../../components/recommendations.js";
 import { tags } from "../../components/tags.js";
 import { textRows } from "../../components/text-rows.js";
 import { themeToggle } from "../../components/theme-toggle.js";
@@ -238,6 +239,42 @@ const exampleTextRows = [
 	},
 	{ title: "Title", text: "A short text." },
 ];
+
+/**
+ * Example recommendations. Each copy on the page needs its own ids: radio
+ * buttons with the same name form one group across the page.
+ *
+ * @param {string} copy added to every id
+ * @returns {import("../../lib/types.ts").Recommendations}
+ */
+const exampleRecommendations = (copy) => ({
+	translation: "translation",
+	original: "original",
+	items: [
+		{
+			id: `same-${copy}`,
+			name: "Example writer",
+			role: "Example role, Example company",
+			lang: "en",
+			text: [
+				"An example recommendation in the page's language, shown as"
+					+ " written.",
+				"A second paragraph.",
+			],
+		},
+		{
+			id: `translated-${copy}`,
+			name: "Another writer",
+			role: "Another role, Another company",
+			lang: "nl",
+			text: ["Een voorbeeld in de taal waarin het geschreven is."],
+			translation: {
+				note: "Translated from Dutch",
+				text: ["An example in the language it was written in."],
+			},
+		},
+	],
+});
 
 /** @type {import("../../lib/types.ts").NotFound} */
 const exampleNotFound = {
@@ -551,6 +588,25 @@ export const render = () => htmlDocument({
 	</section>
 
 	<section>
+		<h2>Recommendations</h2>
+		<p>
+			Stacked text rows: the writer's name and role above the quote, at any
+			width. A quote written in another language shows its translation
+			first. Two radio buttons, under a note that says it's a translation,
+			show the original instead, without JavaScript.
+		</p>
+		${recommendations(exampleRecommendations("wide"), "en")}
+		<h3>In a narrow space</h3>
+		<p>
+			Below 42rem, the radio buttons sit below the name instead of beside
+			it.
+		</p>
+		<div class="narrow">
+			${recommendations(exampleRecommendations("narrow"), "en")}
+		</div>
+	</section>
+
+	<section>
 		<h2>Statement</h2>
 		<p>
 			A big, light sentence that sums up a section, at most
@@ -600,10 +656,10 @@ export const render = () => htmlDocument({
 	<section>
 		<h2>Header</h2>
 		<p>
-			The logo, the navigation, and on the right one link per other
-			language, each to the same page in that language, then the theme
-			toggle. Every toggle here is live and switches this page; they
-			follow each other.
+			The logo, and on the right one link per other language, each to the
+			same page in that language, then the theme toggle. The navigation
+			has its own row below them. Every toggle here is live and switches
+			this page; they follow each other.
 		</p>
 		<h3>With a current item</h3>
 		${header({
@@ -624,9 +680,9 @@ export const render = () => htmlDocument({
 		${header({ lang: "en", site: example, translations: [] })}
 		<h3>In a narrow space</h3>
 		<p>
-			The header measures its own width, not the window's. Below 38rem the
-			navigation gets its own row and the tools sit closer; below 45rem
-			each language link shows its code instead of its name.
+			The header measures its own width, not the window's. Below 22rem the
+			tools sit closer and each language link shows its code instead of
+			its name.
 		</p>
 		<div class="narrow">
 			${header({

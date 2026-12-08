@@ -26,6 +26,10 @@ pieces that exist; a new pattern gets a line here once it's settled.
   shares, `pages/` mirrors `src/pages`. A language is a folder: adding one
   needs no code. Every language has the same files and keys as English; a
   test fails when they differ.
+- Text that isn't written per language sits in `content/` itself, like the
+  recommendations in `recommendations.json`: each as its writer wrote it,
+  with its translations next to it. A language without a translation shows
+  the original.
 - `icons/`: one SVG file per icon, built into `/sprites.svg`.
 - `assets/`: copied to the site as is. Styles, fonts, and client code.
 - `vendor/`: code delivered from outside, kept as it came, so these

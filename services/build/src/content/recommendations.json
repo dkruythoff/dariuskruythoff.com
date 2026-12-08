@@ -1,0 +1,59 @@
+[
+	{
+		"id": "nils",
+		"name": "Nils Malachewitz",
+		"lang": "en",
+		"text": [
+			"We were looking for an experienced Senior Developer with a strong background in frontend architecture and implementation, as well as a solid understanding of API design, to help us make our API portfolio accessible to customers through a well-structured Single-Page Application.",
+			"After a lengthy search, we found exactly the right person in Darius. He brought not only extensive frontend expertise but also a wealth of full-stack development experience that helped us improve our frontend practices and benefited the design and implementation of our backend APIs. We learned a great deal from working with him, and his technical contributions had a lasting impact on our team.",
+			"We would have very much liked to keep Darius on the team. Unfortunately, legal and regulatory constraints arising from the differences between the jurisdiction in which our company operates and the country in which he resides made it impossible to continue our collaboration.",
+			"We continue to value and build upon his contributions to our codebase to this day. Darius has our highest recommendation, and we would welcome the opportunity to work with him again."
+		],
+		"translated": {
+			"es": [
+				"Buscábamos un desarrollador sénior con experiencia en arquitectura e implementación frontend, y con un buen conocimiento del diseño de APIs, que nos ayudara a acercar nuestro catálogo de APIs a los clientes mediante una single-page application bien estructurada.",
+				"Tras una larga búsqueda, encontramos en Darius a la persona exacta. No solo aportó una amplia experiencia en frontend, sino también mucha experiencia full-stack, que nos ayudó a mejorar nuestras prácticas de frontend y benefició el diseño y la implementación de nuestras APIs de backend. Aprendimos mucho trabajando con él, y sus aportaciones técnicas dejaron una huella duradera en nuestro equipo.",
+				"Nos habría gustado mucho mantener a Darius en el equipo. Por desgracia, las limitaciones legales y regulatorias derivadas de las diferencias entre la jurisdicción en la que opera nuestra empresa y el país en el que él reside hicieron imposible continuar nuestra colaboración.",
+				"A día de hoy seguimos valorando sus aportaciones a nuestro código y construyendo sobre ellas. Darius tiene nuestra más alta recomendación, y nos encantaría volver a trabajar con él."
+			],
+			"nl": [
+				"We zochten een ervaren senior developer met een sterke achtergrond in frontendarchitectuur en -implementatie en een gedegen begrip van API-ontwerp, om ons API-portfolio voor klanten toegankelijk te maken via een goed gestructureerde single-page application.",
+				"Na een lange zoektocht vonden we in Darius precies de juiste persoon. Hij bracht niet alleen uitgebreide frontendexpertise mee, maar ook een schat aan full-stackervaring. Daarmee verbeterde hij onze frontendpraktijken, en het kwam het ontwerp en de implementatie van onze backend-API's ten goede. We hebben veel van hem geleerd, en zijn technische bijdragen hebben een blijvende impact op ons team gehad.",
+				"We hadden Darius heel graag in het team gehouden. Helaas maakten juridische en regelgevende beperkingen, voortkomend uit de verschillen tussen de jurisdictie waarin ons bedrijf actief is en het land waar hij woont, het onmogelijk om onze samenwerking voort te zetten.",
+				"We waarderen zijn bijdragen aan onze codebase nog altijd en bouwen er tot op de dag van vandaag op voort. Darius heeft onze hoogste aanbeveling, en we zouden graag opnieuw met hem samenwerken."
+			]
+		}
+	},
+	{
+		"id": "steven",
+		"name": "Steven Spelt",
+		"lang": "nl",
+		"text": [
+			"Darius heeft ruim een jaar bij Aon gewerkt als Senior Front-End Webdeveloper. Daarin heeft hij ons prima geholpen op verschillende vlakken, met name bij het creëren van de juiste Front-End fundamenten om verder op door te bouwen. Darius heeft veel kennis van Vue.js en Nuxt.js en heeft ons geholpen daar verdere stappen in te zetten. Daarnaast heeft Darius veel humor, een duidelijke mening en schuwt hij de discussie niet, waarbij hij open staat voor argumenten en meningen van anderen. Ik denk dat Darius in de meeste ontwikkelteams een prima aanwinst is en kan aanbevelen hem in te huren."
+		],
+		"translated": {
+			"en": [
+				"Darius worked at Aon for over a year as a Senior Front-End Web Developer. In that time he helped us a great deal in several areas, especially in creating the right front-end foundations to build on. Darius knows a lot about Vue.js and Nuxt.js and helped us take further steps with them. Darius also has a great sense of humour and a clear opinion, and doesn't shy away from a discussion, while staying open to the arguments and opinions of others. I think Darius is a fine addition to most development teams, and I can recommend hiring him."
+			],
+			"es": [
+				"Darius trabajó más de un año en Aon como desarrollador web front-end sénior. En ese tiempo nos fue de gran ayuda en varios frentes, sobre todo a la hora de crear las bases de front-end adecuadas sobre las que seguir construyendo. Darius sabe mucho de Vue.js y Nuxt.js y nos ayudó a dar nuevos pasos con ellos. Además, Darius tiene mucho sentido del humor y una opinión clara, y no rehúye el debate, aunque está abierto a los argumentos y opiniones de los demás. Creo que Darius es una muy buena incorporación para la mayoría de los equipos de desarrollo, y recomiendo contratarlo."
+			]
+		}
+	},
+	{
+		"id": "robbert",
+		"name": "Robbert Helling",
+		"lang": "en",
+		"text": [
+			"I worked with Darius on one of the first multi team (LeSS) scrum projects of AON building a 'STP solution' using a modern technology stack. I've gotten to know Darius as a humble hard working developer who takes one for the team, then takes one for the project, and then keeps on going to finish his own goals. We had some nice discussions about architectural proposals he implemented and tons of good laughs (to the level of laughing your head off). Would definitely like to work with Darius on another project. P.S. You can trust Darius, he's an engineer."
+		],
+		"translated": {
+			"es": [
+				"Trabajé con Darius en uno de los primeros proyectos scrum multiequipo (LeSS) de AON, construyendo una ‘solución STP’ con un stack tecnológico moderno. He conocido a Darius como un desarrollador humilde y trabajador que se sacrifica por el equipo, luego por el proyecto, y aun así sigue adelante hasta cumplir sus propios objetivos. Tuvimos buenas discusiones sobre las propuestas de arquitectura que implementó y nos reímos muchísimo (hasta partirnos de risa). Sin duda me gustaría volver a trabajar con Darius en otro proyecto. P. D.: Puedes fiarte de Darius, es ingeniero."
+			],
+			"nl": [
+				"Ik heb met Darius gewerkt aan een van de eerste multiteam-scrumprojecten (LeSS) van AON, waarin we een 'STP-oplossing' bouwden met een moderne technologiestack. Ik heb Darius leren kennen als een bescheiden, hardwerkende developer die zich opoffert voor het team, daarna voor het project, en dan gewoon doorgaat om zijn eigen doelen te halen. We hadden mooie discussies over architectuurvoorstellen die hij doorvoerde, en enorm veel lol (tot we niet meer bijkwamen van het lachen). Ik zou zeker graag nog eens met Darius aan een project werken. P.S. Je kunt Darius vertrouwen, hij is engineer."
+			]
+		}
+	}
+]

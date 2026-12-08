@@ -18,6 +18,10 @@
 				"label": "Aanpak"
 			},
 			{
+				"id": "recommendations",
+				"label": "Aanbevelingen"
+			},
+			{
 				"id": "contact",
 				"label": "Contact"
 			}

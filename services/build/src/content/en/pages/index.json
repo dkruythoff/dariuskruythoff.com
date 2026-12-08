@@ -260,6 +260,20 @@
 			}
 		]
 	},
+	"recommendations": {
+		"heading": "Recommendations",
+		"translation": "translation",
+		"original": "original",
+		"translatedFrom": {
+			"en": "Translated from English",
+			"nl": "Translated from Dutch"
+		},
+		"roles": {
+			"nils": "Lead Software Developer, Shipcloud",
+			"steven": "IT Manager Webdevelopment, Aon",
+			"robbert": "Fellow engineer (independent), Aon"
+		}
+	},
 	"contact": {
 		"heading": "Contact",
 		"statement": "Let's build something that lasts.",

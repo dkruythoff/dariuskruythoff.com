@@ -239,7 +239,7 @@
 		text-underline-offset: 3px;
 	}
 
-	/* Narrow: the logo and the tools on one row, the navigation below. */
+	/* The logo and the tools on one row, the navigation below. */
 	.header__layout {
 		display: grid;
 		grid-template-columns: auto 1fr;
@@ -248,16 +248,6 @@
 			"nav nav";
 		align-items: center;
 		gap: var(--space-xs) var(--space-s);
-	}
-
-	/* Wide: one row. 38rem was measured with three languages and --space-s
-	   between the tools. */
-	@container header (min-width: 38rem) {
-		.header__layout {
-			grid-template-columns: auto 1fr auto;
-			grid-template-areas: "logo nav tools";
-			column-gap: var(--space-l);
-		}
 	}
 
 	.header a {
@@ -305,8 +295,9 @@
 	}
 
 	/* Wide: more room between the tools. Narrow, they sit closer, so they fit
-	   next to the logo on a phone. */
-	@container header (min-width: 38rem) {
+	   next to the logo on a phone. 22rem leaves about 25px to spare beside full
+	   language names, measured with the Spanish header. */
+	@container header (min-width: 22rem) {
 		.header__tools {
 			column-gap: var(--space-s);
 		}
@@ -318,10 +309,8 @@
 
 	/* A language link shows its code (NL) when narrow and its name
 	   (Nederlands) when wide. Narrow, the name stays for screen readers, as
-	   .visually-hidden does it; wide, the code goes entirely. 45rem, not the
-	   layout's 38rem: just above one row, the Spanish nav wrapped beside full
-	   names. */
-	@container header (width < 45rem) {
+	   .visually-hidden does it; wide, the code goes entirely. */
+	@container header (width < 22rem) {
 		.header__language-name {
 			position: absolute;
 			inline-size: 1px;
@@ -332,7 +321,7 @@
 		}
 	}
 
-	@container header (width >=45rem) {
+	@container header (width >=22rem) {
 		.header__language-code {
 			display: none;
 		}
@@ -703,12 +692,14 @@
 
 	.services,
 	.approach,
+	.recommendations,
 	.contact {
 		display: flex;
 		flex-direction: column;
 	}
 
 	.services,
+	.recommendations,
 	.contact {
 		gap: var(--space-l);
 	}
@@ -748,9 +739,11 @@
 		display: grid;
 	}
 
+	/* A row can be any element, a <figure> too: no margin of its own. */
 	.text-rows__row {
 		display: grid;
 		row-gap: var(--space-xs);
+		margin: 0;
 		padding-block: var(--space-l);
 		border-block-start: 1px solid var(--color-line);
 	}
@@ -782,6 +775,104 @@
 		color: var(--color-muted);
 	}
 
+	/* A recommendation in a text row: the writer's role under their name, the
+	   quote below them. The quote's wrapper steps aside, so the choice
+	   between translation and original is an item of the row: below the
+	   name when narrow, beside it from 42rem. Comes after the text rows'
+	   rules, so these columns win over their subgrid. */
+	.recommendation__role {
+		display: block;
+		color: var(--color-muted);
+		font-size: 0.875rem;
+		font-weight: 400;
+	}
+
+	.recommendation__quote {
+		display: contents;
+	}
+
+	@container text-rows (width >=42rem) {
+		.recommendation {
+			grid-template-columns: 1fr auto;
+			column-gap: var(--space-l);
+			row-gap: var(--space-m);
+		}
+
+		.recommendation__versions {
+			align-self: center;
+		}
+
+		.recommendation__text,
+		.recommendation__translation,
+		.recommendation__original {
+			grid-column: 1 / -1;
+		}
+	}
+
+	/* Each version of the quote, its paragraphs apart, its lines kept to a
+	   readable length. */
+	.recommendation__text,
+	.recommendation__translation,
+	.recommendation__original {
+		display: grid;
+		gap: var(--space-s);
+		max-inline-size: 65ch;
+		margin: 0;
+	}
+
+	.recommendation__quote p {
+		margin: 0;
+	}
+
+	/* A translated quote: the note naming the choice, then translation or
+	   original. */
+	.recommendation__versions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--space-s);
+		margin: 0;
+		padding: 0;
+		border: 0;
+		color: var(--color-faint);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+	}
+
+	/* A legend sits in the fieldset's border, outside its layout. Floated,
+	   it's laid out as the first item in the row instead; the flex layout
+	   ignores the float itself. */
+	.recommendation__note {
+		float: inline-start;
+		padding: 0;
+	}
+
+	.recommendation__version {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2xs);
+		min-height: var(--target-min);
+		cursor: pointer;
+	}
+
+	.recommendation__version input {
+		margin: 0;
+		accent-color: var(--color-ink);
+	}
+
+	/* The translation shows until the original is chosen. */
+	.recommendation__original {
+		display: none;
+	}
+
+	.recommendation__quote:has(input[value="original"]:checked) .recommendation__translation {
+		display: none;
+	}
+
+	.recommendation__quote:has(input[value="original"]:checked) .recommendation__original {
+		display: grid;
+	}
+
 	/* Credit on the left, copyright on the right; the copyright wraps below
 	   when they don't fit. No space above: the last section's gap is it. */
 	.footer {
@@ -804,6 +895,13 @@
 }
 
 @layer exceptions {
+
+	/* Text rows that stay narrow at any width, the title above its text: for
+	   text too long to sit beside a title, like a quote. One column in the
+	   layout leaves each row's subgrid one column too. */
+	.text-rows[data-variant="stacked"] .text-rows__layout {
+		grid-template-columns: none;
+	}
 
 	/* A logo instead of a screenshot: centred at half the width on a 2:1 tile
 	   in the brand's colour, the same in both themes. Only Shipcloud has one,

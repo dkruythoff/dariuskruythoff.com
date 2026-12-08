@@ -18,6 +18,10 @@
 				"label": "Enfoque"
 			},
 			{
+				"id": "recommendations",
+				"label": "Recomendaciones"
+			},
+			{
 				"id": "contact",
 				"label": "Contacto"
 			}
