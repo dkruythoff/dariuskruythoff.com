@@ -291,26 +291,27 @@ const exampleNotFound = {
 	],
 };
 
-/** @returns {import("../../lib/html.js").Html} */
-export const render = () => htmlDocument({
-	lang: "en",
-	title: "Styleguide",
-	styles: [
-		"/hero-flow.css",
-		"/hero-illustration.css",
-		"/not-found.css",
-		"/styleguide.css",
-	],
-}, html`<main class="styleguide wrapper">
-	<div class="styleguide-theme">${themeToggle({ site: example })}</div>
-	<h1>Styleguide</h1>
-	<p>
-		The site's building blocks, with example content. Tokens are read from
-		the stylesheet, so this page can't drift from it.
-	</p>
+/**
+ * A section of this page, with an id from its heading for the contents to
+ * link to.
+ *
+ * @param {string} heading
+ * @param {import("../../lib/html.js").Html} body
+ */
+const section = (heading, body) => {
+	const id = heading.toLowerCase().replaceAll(" ", "-");
+	return {
+		id,
+		heading,
+		markup: html`<section id="${id}">
+			<h2>${heading}</h2>
+			${body}
+		</section>`,
+	};
+};
 
-	<section>
-		<h2>Colour</h2>
+const sections = [
+	section("Colour", html`
 		<table class="colours">
 			<thead>
 				<tr>
@@ -332,10 +333,9 @@ export const render = () => htmlDocument({
 				</tr>`)}
 			</tbody>
 		</table>
-	</section>
+	`),
 
-	<section>
-		<h2>Type</h2>
+	section("Type", html`
 		${fonts.map(({ name, value, weights }) => html`<div class="font">
 			<p><code>${name}: ${value}</code></p>
 			${weights.map((weight) => html`<p
@@ -345,10 +345,9 @@ export const render = () => htmlDocument({
 			</p>`)}
 		</div>`)}
 		<p>Sizes per role follow with the blocks that use them.</p>
-	</section>
+	`),
 
-	<section>
-		<h2>Spacing</h2>
+	section("Spacing", html`
 		<ul class="tokens">
 			${tokens("space").map(({ name, value }) => html`<li
 				class="tokens__item"
@@ -358,10 +357,9 @@ export const render = () => htmlDocument({
 				<span class="tokens__bar"></span>
 			</li>`)}
 		</ul>
-	</section>
+	`),
 
-	<section>
-		<h2>Layout</h2>
+	section("Layout", html`
 		<p>The page's width and the smallest height of a target.</p>
 		<ul class="tokens">
 			${[...tokens("page"), ...tokens("target")].map(({ name, value }) =>
@@ -370,29 +368,26 @@ export const render = () => htmlDocument({
 					<code>${value}</code>
 				</li>`)}
 		</ul>
-	</section>
+	`),
 
-	<section>
-		<h2>Motif bar</h2>
+	section("Motif bar", html`
 		<p>
 			The site's one decorative element. Used in section headings, the
 			current navigation item and illustration labels; nowhere else. The
 			<code>.motif</code> class draws it in front of the element's text.
 		</p>
 		<p class="motif">Example text</p>
-	</section>
+	`),
 
-	<section>
-		<h2>Section heading</h2>
+	section("Section heading", html`
 		<p>
 			An <code>h2</code> on the site, with the motif bar in front. Shown
 			here as a paragraph, so this page's own headings stay in order.
 		</p>
 		<p class="section-heading motif">Example heading</p>
-	</section>
+	`),
 
-	<section>
-		<h2>Icons</h2>
+	section("Icons", html`
 		<p>
 			Every file in <code>src/icons</code>, drawn from
 			<code>/sprites.svg</code>. An icon takes the text colour and is 1rem,
@@ -403,20 +398,18 @@ export const render = () => htmlDocument({
 				${icon(name)}<code>${name}</code>
 			</li>`)}
 		</ul>
-	</section>
+	`),
 
-	<section>
-		<h2>Links</h2>
+	section("Links", html`
 		<p>
 			Running text with <a href="/styleguide/">an example link</a> in it.
 			A link takes the colour around it; hover thickens its underline. Press
 			Tab to see the focus ring, which every focusable element gets. Header
 			links differ only in being underlined on hover alone.
 		</p>
-	</section>
+	`),
 
-	<section>
-		<h2>Buttons</h2>
+	section("Buttons", html`
 		<p>
 			Links that look like buttons, at least 48px tall, in a list that
 			wraps. Secondary unless <code>data-variant="primary"</code> says
@@ -446,10 +439,9 @@ export const render = () => htmlDocument({
 				},
 			])}
 		</div>
-	</section>
+	`),
 
-	<section>
-		<h2>Tags</h2>
+	section("Tags", html`
 		<p>
 			A list of any number of tags, which wraps when space runs out. Not
 			interactive, so no states.
@@ -457,19 +449,17 @@ export const render = () => htmlDocument({
 		${tags(exampleTags)}
 		<h3>In a narrow space</h3>
 		<div class="narrow">${tags(exampleTags)}</div>
-	</section>
+	`),
 
-	<section>
-		<h2>Availability box</h2>
+	section("Availability box", html`
 		<p>
 			A status in bold, a sentence, and a link to a section of the home page
 			on its own line. In the hero it's exactly as wide as the name.
 		</p>
 		${availability(exampleAvailability, "en")}
-	</section>
+	`),
 
-	<section>
-		<h2>Info row</h2>
+	section("Info row", html`
 		<p>
 			Any number of facts, each with an icon. A fact with a link is in the
 			text colour, the others are muted. Hidden text after a label, like
@@ -478,10 +468,9 @@ export const render = () => htmlDocument({
 		${infoRow(exampleInfo)}
 		<h3>In a narrow space</h3>
 		<div class="narrow">${infoRow(exampleInfo)}</div>
-	</section>
+	`),
 
-	<section>
-		<h2>Hero</h2>
+	section("Hero", html`
 		<p>
 			The top of the home page: an eyebrow with a dot between its parts,
 			the name as the page's <code>h1</code>, then the intro and the
@@ -495,10 +484,9 @@ export const render = () => htmlDocument({
 			not the space around it.
 		</p>
 		<div class="narrow">${hero(exampleHero, "en")}</div>
-	</section>
+	`),
 
-	<section>
-		<h2>Hero illustration</h2>
+	section("Hero illustration", html`
 		<p>
 			The design's own animation, a 16-second loop. It scales with its
 			column: every position is a share of its width. Screen readers get
@@ -526,10 +514,9 @@ export const render = () => htmlDocument({
 		</p>
 		<div class="stills">${heroIllustration(exampleIllustration)}</div>
 		<div class="narrow stills">${heroIllustration(exampleIllustration)}</div>
-	</section>
+	`),
 
-	<section>
-		<h2>Featured work</h2>
+	section("Featured work", html`
 		<p>
 			The one project shown large in the work section, under a line like
 			every item there. Always two screenshots in a 9:4 box: the first at the
@@ -540,10 +527,9 @@ export const render = () => htmlDocument({
 		<h3>In a narrow space</h3>
 		<p>The box keeps its shape and the overlap scales with it.</p>
 		<div class="narrow">${featuredWork(exampleFeatured)}</div>
-	</section>
+	`),
 
-	<section>
-		<h2>Work rows</h2>
+	section("Work rows", html`
 		<p>
 			Any number of projects under the featured one, each under a line; the
 			last gets a line below it too. The thumbnail is a 2:1 crop from the
@@ -557,10 +543,9 @@ export const render = () => htmlDocument({
 			sits centred above the text, at least 15rem wide.
 		</p>
 		<div class="narrow">${exampleRows.map(workRow)}</div>
-	</section>
+	`),
 
-	<section>
-		<h2>Client logos</h2>
+	section("Client logos", html`
 		<p>
 			A label, then any number of logos from the icon sprite, centred and
 			wrapping, in the dimmed <code>--color-logo</code>. Each logo keeps its
@@ -571,10 +556,9 @@ export const render = () => htmlDocument({
 		${clientLogos(exampleClients)}
 		<h3>In a narrow space</h3>
 		<div class="narrow">${clientLogos(exampleClients)}</div>
-	</section>
+	`),
 
-	<section>
-		<h2>Text rows</h2>
+	section("Text rows", html`
 		<p>
 			Any number of rows, each a title beside its text, under a line; the
 			last gets a line below it too. The titles share one column as wide as
@@ -585,10 +569,9 @@ export const render = () => htmlDocument({
 		<h3>In a narrow space</h3>
 		<p>Below 34.5rem, each title sits above its text.</p>
 		<div class="narrow">${textRows(exampleTextRows)}</div>
-	</section>
+	`),
 
-	<section>
-		<h2>Recommendations</h2>
+	section("Recommendations", html`
 		<p>
 			Stacked text rows: the writer's name and role above the quote, at any
 			width. A quote written in another language shows its translation
@@ -604,10 +587,9 @@ export const render = () => htmlDocument({
 		<div class="narrow">
 			${recommendations(exampleRecommendations("narrow"), "en")}
 		</div>
-	</section>
+	`),
 
-	<section>
-		<h2>Statement</h2>
+	section("Statement", html`
 		<p>
 			A big, light sentence that sums up a section, at most
 			<code>30ch</code> wide.
@@ -623,10 +605,9 @@ export const render = () => htmlDocument({
 		<p class="statement" data-variant="large">
 			An example statement, long enough to show how it wraps.
 		</p>
-	</section>
+	`),
 
-	<section>
-		<h2>Footer</h2>
+	section("Footer", html`
 		<p>
 			The credit with a link to this page, and the copyright line with the
 			year of the build. A line above; no space of its own above that line.
@@ -635,10 +616,9 @@ export const render = () => htmlDocument({
 		<h3>In a narrow space</h3>
 		<p>The copyright line wraps below the credit.</p>
 		<div class="narrow">${footer({ site: example, year: 2026 })}</div>
-	</section>
+	`),
 
-	<section>
-		<h2>Not found</h2>
+	section("Not found", html`
 		<p>
 			What the 404 shows between header and footer, centred there. The
 			drawing's labels stay English in every language. Shown with its
@@ -651,10 +631,9 @@ export const render = () => htmlDocument({
 			size follows the window, not the space around it.
 		</p>
 		<div class="narrow">${notFound(exampleNotFound)}</div>
-	</section>
+	`),
 
-	<section>
-		<h2>Header</h2>
+	section("Header", html`
 		<p>
 			The logo, and on the right one link per other language, each to the
 			same page in that language, then the theme toggle. The navigation
@@ -692,5 +671,35 @@ export const render = () => htmlDocument({
 				translations: exampleTranslations("Language one", "Language two"),
 			})}
 		</div>
-	</section>
+	`),
+];
+
+/** @returns {import("../../lib/html.js").Html} */
+export const render = () => htmlDocument({
+	lang: "en",
+	title: "Styleguide",
+	styles: [
+		"/hero-flow.css",
+		"/hero-illustration.css",
+		"/not-found.css",
+		"/styleguide.css",
+	],
+}, html`<main class="styleguide wrapper">
+	<div class="styleguide-theme">${themeToggle({ site: example })}</div>
+	<h1>Styleguide</h1>
+	<p>
+		The site's building blocks, with example content. Tokens are read from
+		the stylesheet, so this page can't drift from it.
+	</p>
+	<nav class="styleguide-contents" id="contents"
+		aria-labelledby="contents-heading">
+		<h2 id="contents-heading">Contents</h2>
+		<ol>
+			${sections.map(({ id, heading }) => html`<li>
+				<a href="#${id}">${heading}</a>
+			</li>`)}
+		</ol>
+	</nav>
+	${sections.map(({ markup }) => markup)}
+	<a class="styleguide-to-contents" href="#contents">Contents</a>
 </main>`);

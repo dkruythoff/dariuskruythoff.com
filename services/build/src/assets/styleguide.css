@@ -13,6 +13,7 @@
 		inline-size: fit-content;
 		margin-inline-start: auto;
 		padding-inline: var(--space-xs);
+		border: 1px solid var(--color-line);
 		background: var(--color-bg);
 		color: var(--color-faint);
 		font-family: var(--font-mono);
@@ -22,6 +23,84 @@
 
 	.styleguide > section {
 		margin-block-start: var(--space-section);
+	}
+
+	/* A link to every section, in as many columns as fit. */
+	.styleguide-contents {
+		margin-block-start: var(--space-xl);
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+	}
+
+	.styleguide-contents h2 {
+		margin-block: 0 var(--space-xs);
+		color: var(--color-faint);
+		font-size: inherit;
+		font-weight: inherit;
+	}
+
+	.styleguide-contents ol {
+		columns: 11rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.styleguide-contents a {
+		display: block;
+		min-block-size: 1.5rem;
+		text-decoration-line: none;
+	}
+
+	.styleguide-contents a:hover {
+		text-decoration-line: underline;
+	}
+
+	/* Back to the contents, pinned to the bottom while the page scrolls, at
+	   the right edge of the page's content, as the theme toggle is. */
+	.styleguide-to-contents {
+		position: fixed;
+		inset-block-end: var(--space-l);
+		inset-inline-end: calc(
+			max(0px, (100% - var(--page-width)) / 2) + var(--space-l)
+		);
+		z-index: 1;
+		display: inline-flex;
+		align-items: center;
+		min-block-size: var(--target-min);
+		padding-inline: var(--space-s);
+		border: 1px solid var(--color-line);
+		background: var(--color-bg);
+		color: var(--color-faint);
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		text-decoration-line: none;
+	}
+
+	/* Wide: the contents become a sidebar left of the page, always in view,
+	   and the pinned link goes. A media query: the sidebar sits in the
+	   window, and a container on the body would make it scroll with the
+	   page. It ends where the page begins, whose padding is the gap. 78rem
+	   fits the 11rem sidebar and --space-l to its left beside the centred
+	   page. */
+	@media (width >= 78rem) {
+		.styleguide-contents {
+			position: fixed;
+			inset-block-start: var(--space-2xl);
+			inset-inline-end: calc(50% + var(--page-width) / 2);
+			inline-size: 11rem;
+			max-block-size: calc(100% - 2 * var(--space-2xl));
+			margin: 0;
+			overflow-y: auto;
+		}
+
+		.styleguide-contents ol {
+			columns: auto;
+		}
+
+		.styleguide-to-contents {
+			display: none;
+		}
 	}
 
 	.styleguide code {
