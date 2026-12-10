@@ -1,0 +1,189 @@
+Backend Engineer - Decision Intelligence
+
+ABOUT PLEO
+
+At Pleo, we believe that finance is the strategic force at the heart of how every business runs. When a finance team leads with its craft, they make better decisions and steer the business with more confidence. In order to do that, the busywork that comes with expense management needs to move out the way.
+
+That’s why we built a spend management platform that streamlines the whole process, from employee spending to approvals and reconciliation. Finance teams get clarity and control of all the numbers and data in one place and employees get an experience that they actually enjoy.
+
+The word “Pleo” in Greek means “more than you’d expect,” and that mindset has driven our growth since 2015 and our 40,000+ customers. Today we’re 750+ people from over 65 nationalities who take pride in understanding customer needs, turning complex problems into simple solutions, challenging the way things are done, and aiming for the highest outcome. We haven’t got everything figured out, but we’re committed to developing and delivering an experience as elevated as the craft of finance.
+
+
+ABOUT THE ROLE
+
+As a Software Engineer on Pleo’s Decision Intelligence team, you’ll build products that detect financial crime and protect our customers. You’ll design and operate real-time systems combining machine learning, AI and human insight.
+
+Financial Crime Engineering is growing as Pleo expands into new markets and supports more customers. You’ll solve complex problems across distributed systems, data products and regulated financial services. You’ll also help us use AI responsibly by building the guardrails and tooling needed to maintain engineering quality.
+
+
+
+WHO YOU'LL BE WORKING WITH AND REPORTING TO
+
+You’ll report to a Senior Engineering Manager and collaborate with colleagues across Engineering and Financial Crime Prevention, including leaders, analysts and operations teams.
+
+
+
+WHAT YOU'LL BE DOING
+
+As a Software Engineer, you will:
+
+ - Design and operate distributed systems, event-driven architectures, data pipelines and cloud-native services.
+
+ - Apply Domain-Driven Design to model complex domains and define clear service boundaries.
+
+ - Build real-time predictive products and AI agents.
+
+ - Design APIs, service integrations and reliable asynchronous workflows.
+
+ - Improve scalability, security, observability and resilience across production services.
+
+ - Develop responsible AI guardrails, agent harnesses and engineering tooling.
+   
+
+
+WHAT YOU BRING
+
+Must have
+
+ - Strong software engineering fundamentals and production experience.
+
+ - A practical approach to scalability, security, observability and resilience.
+
+ - Clear communication skills and fluency in English.
+
+Nice to have
+
+ - Experience with distributed systems, event-driven architectures or data pipelines.
+
+ - Experience designing APIs, service integrations or asynchronous workflows.
+
+ - Experience with Kotlin or Python.
+
+ - Experience applying Domain-Driven Design.
+
+ - Experience building machine learning or AI-enabled products.
+
+ - Experience in financial crime, fintech or another regulated environment.
+   
+
+
+WHY THIS ROLE IS A GOOD FIT FOR YOU
+
+This role is a good fit for you if:
+
+ - You enjoy breaking down complex problems into clear technical decisions.
+
+ - You want to build products that help protect customers.
+
+ - You work proactively, communicate openly and care about quality.
+
+This role is not a good fit for you if:
+
+ - You prefer narrowly defined work with little ambiguity.
+
+ - You want to focus only on application code rather than operational quality.
+
+ - You’re not interested in financial crime, regulated environments or responsible AI.
+   
+
+
+HOW YOU'LL DEVELOP IN THIS ROLE
+
+ - Build expertise in distributed systems, event-driven architecture and real-time data products.
+
+ - Learn about financial crime prevention and regulated financial services.
+
+ - Develop your skills in responsible AI, including guardrails and agent tooling.
+
+ - Grow your influence through clear communication, documentation and technical decisions.
+   
+
+
+STARTING SALARY RANGES
+
+The Netherlands:
+
+€67,000 – €91,000 gross annually
+
+The UK:
+
+£56,500 – £76,500 gross annually
+
+Denmark:
+
+DKK 510,000 - DKK 690,000 gross annually
+
+Spain:
+€44,000 - €60,000 gross annually
+
+Portugal:
+€42,500 - €57,500 gross annually
+
+Our starting salaries are determined based on relevant skills, experience and qualifications. The final offer may be higher to reflect the candidate’s relevant experience and skills, in line with our internal compensation framework.
+
+We’re happy to share more about our approach to pay and this range during your first call with us.
+
+
+
+SHOW ME THE BENEFITS!
+
+ - Your own Pleo card (no more out-of-pocket spending!)
+
+ - Lunch is on us for your work days - enjoy catered meals or receive a lunch allowance based on your local office
+
+ - Comprehensive private healthcare - depending on your location, coverage options include Vitality, Alan or Médis
+
+ - We offer 25 days of holiday + your public holidays
+
+ - For our Team, we offer both hybrid and fully remote working options
+
+ - Option to purchase 5 additional days of holiday through a salary sacrifice
+
+ - We use MyndUp to give our employees access to free mental health and well-being support with great success so far
+
+ - Paid parental leave - we want to make sure that we're supportive of families and help you feel that you don't have to compromise your family due to work
+   
+
+
+THE INTERVIEW PROCESS
+
+We want to ensure you are set-up for success and understand what will be expected of you. If your application is successful, our interview process is as follows:
+
+ - Intro Call (30 mins): A conversation with a Talent Acquisition Partner to provide a high-level overview of Pleo and the role, confirm essential skills, and gauge initial alignment.
+
+ - Take-home assignment test: A standard software engineering take-home assignment completed via an online coding platform to assess your practical programming and problem-solving skills.
+
+ - Pleo Challenge (60 mins): An interactive session in a technical environment with a couple of engineers from the team focused on designing scalable systems and discussing architectural trade-offs.
+
+ - Hiring Manager Interview (45 mins): A deeper conversation with the Hiring Manager to explore your technical background, collaboration style, and how your experience fits the team's goals.
+
+ - Final Interview (30 mins): A conversation with a member of leadership to evaluate alignment with our values, long-term growth potential, and overall impact on raising the bar for the team.
+   
+
+
+TRANSPARENCY IS IMPORTANT TO US
+
+Transparency is important to us so we also wanted to share some insights about what we're looking for in applications to ensure you can set yourself up for success!
+
+ - CV writing and content: AI can be useful, but generic AI-written CVs often hide your real impact. Please share specific evidence using the “Achieved X, as measured by Y, by doing Z” formula.
+
+ - Application care: Every application is reviewed by a human. Please take care when answering the application questions.
+
+ - Profile to role fit: We’re looking for strong software engineering fundamentals and experience building reliable production systems. You should enjoy ambiguity, collaborate across disciplines and care about operational quality.
+
+
+ABOUT YOUR APPLICATION
+
+ - English first. Since it's our company language, please submit your application in English. You’ll be using it a lot if you join us.
+
+ - A fair look for everyone. Our talent team reads every single application to ensure the process is fair. To keep things running smoothly, we only accept applications through our system—our support team can’t pass on calls or emails.
+
+ - Diversity drives us. We can only reach our goals if our team reflects the world around us. That starts with you hitting apply, even if you don't tick every single box. We encourage people from all backgrounds and experiences to join us.
+
+ - Interview at your best. We want you to feel comfortable throughout the process. If you have any accessibility requirements or need a specific format, email belonging@pleo.io. We’ll design a process that works for you.
+
+ - Your data is safe. When you apply, we process your personal data as a data processor. For more information on how Pleo processes personal data, read our Privacy Policy here https://www.pleo.io/en/legal.
+
+ - Applying for multiple roles? Nothing is stopping you, and we assess every role independently. However, we do look for alignment, so make sure you can explain why your interest and experience are right for each specific role.
+
+ - Reapplying. If you’re applying for the same role again, please wait six months from your last decision before hitting submit.

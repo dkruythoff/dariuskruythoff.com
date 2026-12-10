@@ -1,0 +1,9 @@
+{
+  "name": "dariuskruythoff.com-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "eval": "node eval/run.js",
+    "test": "node --test"
+  }
+}

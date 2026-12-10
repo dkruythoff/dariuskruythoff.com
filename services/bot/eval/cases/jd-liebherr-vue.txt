@@ -1,0 +1,77 @@
+For our Cloud Applications team, we are looking for you to join our team at our location in Radinovo (near Plovdiv) as Senior / Mid-Level Frontend Developer (TypeScript & Vue.js). Remote-first, with office visits as needed.
+
+We’re a close-knit, international team of frontend developers at Liebherr building the web applications that bring heavy machinery to life in the cloud. Our frontends visualize real-time telemetry streamed straight from massive machines in the field - and even allow operators to control them remotely.
+ 
+We take our code quality, reliability, and architecture seriously, but we don’t take ourselves too seriously. We operate with a friendship-like team culture where everyone sees the shared goals and genuinely pulls together to hit them. If you love clean TypeScript, modern tooling, and working with people who actually enjoy building cool tech together, you’ll feel right at home.
+
+What You'll Be Doing
+
+-   Build High-Impact Cloud Interfaces: Design and develop complex, highly scalable frontend features that visualize live machine data and enable remote machinery control.
+-   Shape Our Architecture: Take active ownership of reducing technical debt and help establish best practices for coding, automated testing, and CI/CD deployment.
+-   Optimize & Scale: Continuously improve application performance, responsiveness, and long-term maintainability - especially when handling live, data-heavy cloud streams.
+-   Collaborate Across Borders: Work closely with fellow frontend and backend engineers in small, agile, cross-functional teams.
+-   Connect in Person: Travel to Germany a couple of times a year to visit our LDC Base Camp for team workshops, architecture sessions, and great company.
+
+Your Tech Stack & Toolkit
+
+-   Core Frontend: Strong hands-on experience with TypeScript and modern component frameworks - ideally Vue.js (or solid React experience with a willingness to dive into Vue) and Vite.
+-   Quality & Testing: Practical experience with modern testing frameworks like Vitest and Playwright.
+-   Modern AI-Assisted Workflow: Comfortable with GitHub, VS Code, and actively using AI coding assistants (like GitHub Copilot, Claude, or similar) as a natural part of your daily workflow to move fast without sacrificing quality.
+-   Bonus Points: Familiarity with backend technologies such as .NET, Go, Rust, or Spring Boot.
+
+Who You Are
+
+-   Ecosystem-Savvy: You have a solid architectural understanding of the modern web development ecosystem - beyond just stitching components together.
+-   Self-Driven: You are self-organized, take initiative, and can drive topics independently while knowing when to pull the team in.
+-   Great Communicator: Fluent English is a must, as it’s our daily working language across international hubs. You value open feedback, clear communication, and genuine team spirit.
+-   Background: Bachelor’s degree in Computer Science, Software Engineering, or equivalent real-world development experience.
+
+Why You'll Enjoy Working With Us
+
+-   Work From Home First: Work from home whenever you can, and come to the office only when there’s a real reason to be there.
+-   Friendship-Like Team Culture: A supportive, low-ego, humor-friendly team where everyone understands the mission and collaborates to reach our goals together.
+-   Tangible, Real-World Tech: Your code doesn’t just push pixels - it visualizes and controls real-world Liebherr heavy machinery across the globe.
+-   Modern Tooling, Zero Legacy Mindset: We embrace modern frontend standards, automated testing, and AI-assisted development workflows.
+-   Solid Perks & Benefits: Competitive compensation, all the standard Bulgarian benefits and bonuses, flexible hours, and regular team meetups at our LDC Base Camp in Germany.
+
+Our Offer
+
+-   Internal company relations based on rules and principles;
+-   Company culture based on respect and fair treatment;
+-   Safe, secure and stable working environment;
+-   Attractive remuneration package;
+-   Variety of individual and team development programmes;
+-   Additional health insurance with a premium coverage ;
+-   Broad health management program - ergonomics, sports cards, dietetic consultations, psychologist, yumeiho, yoga, football, folk dances and etc.
+-   Food allowance and food vouchers;
+-   Various social activities;
+-   Company transportation or additional transport allowance;
+-   Work from Home availability.
+
+Ready to build with us?
+
+Send us your CV or GitHub profile—we’d love to chat about what you’ve built and how you think about frontend engineering.
+
+Have we awoken your interest? Then we look forward to receiving your online application. If you have any questions, please contact Marieta Kirilova Chakarova.
+
+One Passion. Many Opportunities.
+
+The company
+
+In the Refrigeration and Freezing product segment, Liebherr has been developing, manufacturing and selling a wide range of efficient refrigerators and freezers for domestic and professional use since 1954. In order to continually inspire customers with innovative solutions, Liebherr focuses on their needs and constantly redefines the limits of what is possible.  Liebherr refrigerators and freezers are regarded as a symbol of the highest quality in the industry and by customers – in Europe today, around the world tomorrow.
+
+Location
+
+Liebherr-Hausgeräte Marica EOOD
+
+Radinovo
+
+4202 Radinovo
+
+Bulgaria (BG)
+
+Contact
+
+Marieta Kirilova Chakarova
+
+marieta.chakarova@liebherr.com

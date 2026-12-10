@@ -1,2 +1,4 @@
 .git
 services/build/dist
+**/.env
+services/bot/eval/results

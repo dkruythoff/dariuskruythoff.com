@@ -14,3 +14,17 @@ services:
     volumes:
       - ./services/build/dist:/srv:ro
       - ./services/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+  # The CV bot's eval: docker compose run --rm bot. Calls the providers'
+  # APIs, which costs money, so it's in a profile and never starts with up.
+  # The API keys come from services/bot/.env.
+  bot:
+    image: node:26-alpine
+    working_dir: /app
+    volumes:
+      - ./services/bot:/app
+    env_file:
+      - path: ./services/bot/.env
+        required: false
+    command: npm run eval
+    profiles:
+      - eval

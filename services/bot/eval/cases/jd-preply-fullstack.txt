@@ -1,0 +1,102 @@
+Senior Full-stack Engineer (App-heavy)
+
+WE POWER PEOPLE’S PROGRESS.
+
+At Preply, we create life-changing learning experiences. We help people discover the magic of the perfect tutor, build a personalized learning journey, and stay motivated to keep growing.
+
+
+We’ve reached unicorn status with a $150M Series D, accelerating our vision to transform education. Today 150,000+ tutors teach 90+ languages to learners in 180 countries - and we’re only getting started.
+
+
+Our philosophy internally mirrors how we think about our product: human-led and AI-enabled. Our people bring the creativity and judgement to decide which challenges to tackle and what to build, while our AI-native practices help us move faster.
+
+
+Joining Preply means building a platform that connects millions of learners and tutors around the world, so more people can turn learning into progress.
+
+
+MEET THE TEAM!
+
+Our team builds scalable, resilient products using Python/Django on the backend, React on the frontend and React Native on mobile, all with one goal in mind: creating a smooth, meaningful experience for our learners and tutors.
+
+We're proudly tech-agnostic, great engineers come from all kinds of backgrounds. Whether you’ve worked with Java/Spring, Node.js, Ruby on Rails, Scala/Play, PHP, or Go, you’ll feel right at home here. Python experience isn’t required.
+
+We make decisions based on data and real user feedback: running A/B tests, shipping iteratively, and constantly improving. We also put a strong focus on observability, monitoring, and metrics, so we can keep our systems healthy and continue optimizing at scale.
+
+At Preply, we ship 50–60 times per day, thanks to a solid CI/CD setup and a culture that values action over ceremony. As a fast-growing company, you’ll find a wide range of technical challenges (we even write about many of them on our Engineering Blog! https://medium.com/preply-engineering), the kind of work that keeps you learning, stretching, and growing.
+
+We’ve reached 90%+ adoption of AI coding tools across engineering, and we’re now moving towards more autonomous, AI-Augmented development at scale. At Preply, engineers have direct access to the best tools available, with the freedom to use them fully and experiment as they build.
+
+What you’ll be doing
+
+ - Develop high-quality, scalable and reliable features for Preply’s mobile applications using React Native, and launch them as A/B experiments in our experimentation framework.
+
+ - Collaborate with cross-functional teams, including UX designers, product managers and other engineers, to deliver solutions that empower our learners and educators.
+
+ - Work full stack: build features across mobile and web environments. If you are equally strong in backend technologies, that’s a bonus.
+
+ - Share your knowledge and expertise with the team, and keep learning from others to foster a culture of continuous growth.
+
+ - Write clean, maintainable and efficient code that sets the standard for excellence and contributes to overall performance and code quality.
+
+ - Take part in code reviews to maintain our high standards.
+
+ - Communicate clearly and collaborate with cross-functional partners to deliver results.
+
+What you need to succeed
+
+ - 5+ years of experience building and shipping production mobile apps with React Native and TypeScript, including releases to the App Store and Google Play.
+
+ - Hands-on experience with our core stack: Apollo Client/GraphQL, React Navigation, Reanimated, and Expo modules or over-the-air (OTA) updates.
+
+ - A product-minded approach to growth engineering: you ship features as A/B experiments behind feature flags, and you understand exposure, variants and clean rollbacks.
+
+ - Strong analytics instrumentation skills: you define and implement event tracking, and you verify the data is correct before reading results.
+
+ - You own features end to end, from prototype to production monitoring (Sentry/Datadog), with solid unit and E2E testing (Jest, Detox) and CI/CD.
+
+ - You use AI tools and agentic coding workflows as part of your day-to-day routine.
+
+ - You are a clear communicator who works closely with product management, design, data and backend teams.
+
+
+WHY YOU’LL LOVE IT AT PREPLY
+
+ - An open, collaborative, dynamic and diverse culture;
+
+ - A generous monthly allowance for lessons on  http://preply.com/Preply.com http://Preply.com, Learning & Development budget and time off for your self-development;
+
+ - A competitive financial package with equity, leave allowance and health insurance;
+
+ - Access to free mental health support platforms;
+
+ - Access to Gympass-partnered wellness and gym centers throughout Spain to promote and support well-being and physical health;
+
+ - The opportunity to shape the lives of learners and tutors through language learning and teaching in 175 countries (and counting!).
+
+
+OUR PRINCIPLES
+
+ - Care to change the world - We are passionate about our work and care deeply about its impact to be life changing.
+
+ - We do it for learners - For both Preply and tutors, learners are why we do what we do. Every day we focus on empowering tutors to deliver an exceptional learning experience.
+
+ - Keep perfecting - To create an outstanding customer experience, we focus on simplicity, smoothness, and enjoyment, continually perfecting it as every detail matters.
+
+ - Now is the time - In a fast-paced world, it matters how quickly we act. Now is the time to make great things happen.
+
+ - Disciplined execution - What makes us disciplined is the excellence in our execution. We set clear goals, focus on what matters, and utilize our resources efficiently.
+
+ - Dive deep - We leverage business acumen and curiosity to investigate disparities between numbers and stories, unlocking meaningful insights to guide our decisions.
+
+ - Growth mindset - We proactively seek growth opportunities and believe today's best performance becomes tomorrow's starting point. We humbly embrace feedback and learn from setbacks.
+
+ - Raise the bar - We raise our performance standards continuously, alongside each new hire and promotion. We build diverse and high-performing teams that can make a real difference.
+
+ - Challenge, disagree and commit - We value open and candid communication, even when we don’t fully agree. We speak our minds, challenge when necessary, and fully commit to decisions once made.
+
+ - One Preply - We prioritize collaboration, inclusion, and the success of our team over personal ambitions. Together, we support and celebrate each other's progress.
+
+
+DIVERSITY, EQUITY, AND INCLUSION
+
+Preply.com http://Preply.com is committed to creating an inclusive environment where people of diverse backgrounds can thrive. We believe that the presence of different opinions and viewpoints is a key ingredient for our success as a multicultural Ed-Tech company. That means that Preply will consider all applications for employment without regard to race, color, religion, gender identity or expression, sexual orientation, national origin, disability, age or veteran status.

@@ -1,0 +1,54 @@
+
+Senior Frontend Engineer (React / TypeScript) (#6141)
+European Union
+Work type:
+Office/Remote
+Technical Level:
+Senior
+Job Category:
+Software Development
+
+N-iX is looking for a Senior Frontend Engineer to build a new chat application for a European AI company that develops large language models and generative AI products for enterprise and public-sector customers.
+
+You’ll help shape the frontend architecture from day one. Working from the client’s designs, you’ll build the React application from scratch, connect it to existing backend services, and deliver a responsive chat experience that renders AI-generated responses as they stream in. You’ll work closely with designers, backend engineers, DevOps, and QA on a product built around data security and European compliance requirements.
+
+Responsibilities:
+
+    Build a responsive web application using React and TypeScript, translating the client’s designs into reusable UI components.
+    Implement the chat experience, including streaming responses, message history, loading states, and error handling.
+    Integrate the frontend with REST APIs and the middleware layer in collaboration with backend engineers.
+    Shape the frontend architecture and project setup, and contribute to code reviews and engineering standards.
+    Write unit and integration tests, and partner with QA on end-to-end test automation.
+    Improve frontend performance, responsiveness, and accessibility.
+
+Requirements:
+
+    5+ years of professional frontend development experience, primarily on production applications used by real users.
+    Strong JavaScript and TypeScript skills and hands-on experience with modern React, including hooks and state management.
+    Experience building chat, messaging, or other real-time interfaces.
+    Hands-on experience handling streaming responses with Server-Sent Events (SSE), WebSockets, or the Fetch API.
+    Solid experience integrating REST APIs and translating designs, such as Figma mockups, into responsive interfaces.
+    Experience with frontend testing across unit, integration, and end-to-end levels.
+    Ability to take ownership of features and contribute to frontend architecture decisions.
+    Strong English communication skills.
+
+Nice to have:
+
+    Experience building AI-powered or LLM-based user interfaces.
+    Experience with Vue.js, particularly Vue 3.
+    Experience with design systems, component libraries, or applying WCAG accessibility standards.
+    Familiarity with CI/CD pipelines or containerized frontend deployments.
+
+We offer*:
+
+    Flexible working format - remote, office-based or flexible
+    A competitive salary and good compensation package
+    Personalized career growth
+    Professional development tools (mentorship program, tech talks and trainings, centers of excellence, and more)
+    Active tech communities with regular knowledge sharing
+    Education reimbursement
+    Memorable anniversary presents
+    Corporate events and team buildings
+    Other location-specific benefits
+
+*not applicable for freelancers

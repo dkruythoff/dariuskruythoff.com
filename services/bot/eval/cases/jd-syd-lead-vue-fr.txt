@@ -1,0 +1,82 @@
+🌟 Quel sera ton poste ? 🌟
+
+📍Lieu : Nantes (44) 
+🏠 Télétravail : 2 jours / semaine
+📝Contrat : Portage, Freelance ou CDI
+
+👉 Contexte client :
+
+SYD GROUPE recherche un Lead Développeur Front-End pour l'un de ses clients. Vous rejoindrez son équipe Architecture Logicielle Front. Elle fournit les fondations technologiques (UI/UX, Web et Mobile) à toutes les équipes de développement produit.
+
+Son rôle est de garantir la cohérence, la sécurité et la performance des applications. Elle cherche aussi à rendre les développeurs plus autonomes et plus productifs grâce à une Developer Experience (DevEx) de premier plan.
+
+Tu auras pour missions de :
+
+1. Faire évoluer le socle Web et le maintenir en bon état de fonctionnement
+
+-   Maintenir et enrichir les Starter Kits (Vue 3, Nuxt, Vite, Pinia, Cypress, Storybook).
+-   Intégrer et faire évoluer les briques transverses : authentification OIDC, Design System et sondes d'observabilité.
+-   Maintenir les pipelines CI/CD : Shared Libraries Jenkins et workflows GitHub Actions.
+
+2. Innovation architecturale et outillage DevEx/IA
+
+-   Proposer et réaliser des POC sur des architectures avancées : Micro front-ends (Module Federation) et SSR.
+-   Développer des outils internes : CLIs sur mesure, workflows agentiques, skills IA et intégrations MCP.
+
+3. Audit, qualité et conformité
+
+-   Mener des revues d'architecture pour les équipes produit (sécurité, performance, maintenabilité).
+-   Réaliser des audits de code (tests, linting, patterns) et proposer des pistes pour réduire la dette technique.
+
+4. Accompagnement et mentoring
+
+-   Coacher les développeurs : support expert et pair programming.
+-   Rédiger et tenir à jour la documentation technique.
+-   Animer la Communauté de Pratiques Front-Web : retours d'expérience et ateliers.
+
+Stack technique
+
+-   Front : Vue 3 (Composition API), Nuxt, Vite, Pinia
+-   Architecture : SPA, SSR, Micro front-ends
+-   UI et tests : Storybook (Design System), Cypress (E2E et composants), linting et formatage stricts
+-   CI/CD : Git, GitHub, Jenkins (Shared Library maison), GitHub Actions
+-   IA et DevEx : GitHub Copilot Business, CLIs, workflows agentiques, MCP
+-   Transverse : OIDC, Elastic RUM
+
+🌟Ce qui fera de toi notre prochaine pépite Sydienne🌟
+
+-   Plus de 10 ans d'expérience en développement, dont une solide expertise de l'écosystème Vue.js (Vue 3, Nuxt, Vite, Pinia).
+-   Expérience concrète des Micro front-ends (Module Federation). Le SSR est un plus.
+-   Capacité à concevoir de l'outillage développeur et IA (CLIs, agents, skills).
+-   Bonne maîtrise de la CI/CD sous Jenkins (Shared Libraries) et GitHub Actions.
+-   Connaissance de l'OIDC, des Design Systems et de l'observabilité front.
+-   Expérience des audits d'architecture et de code, avec des exigences élevées sur la qualité.
+-   Culture Software Craftsmanship, habitude de l'Agile/Kanban, goût pour la transmission et l'animation de communauté.
+
+Alors, si tu es prêt(e) à relever le défi et à rejoindre une équipe motivée, curieuse et passionnée, n’hésite plus et postule, tu deviendras peut-être la prochaine pépite de la team Apps ! 🙂
+
+🌟 Le process de recrutement avec la team RH 🌟
+
+-   Étape 1 : Premier échange téléphonique avec un/une chargé(e) de recrutement du Groupe
+-   Étape 2 : Rencontre physique ou visio avec notre ingénieur d'affaires
+-   Étape 3 : Si ton profil matche, nous enverrons ton dossier de compétences au client.
+-   Étape 4 : Rencontre physique ou visio avec le client.
+
+Qu’il y ait match ou pas match, nous ne manquerons pas de te tenir au courant. 🙂
+
+🌟La vie chez SYD🌟
+
+-   Trois grandes valeurs que nous faisons tous vivre au quotidien : Solidarité, Respect, Intégrité.
+-   Les évènements : Séminaire d'intégration à ton arrivée, séminaire annuel dans un lieu secret, séminaire d'équipe, arbre de Noël, soirées d'été, évènements sportifs... Toutes les occasions sont bonnes pour se retrouver et passer du temps ensemble.
+-   La fondation SYD : Dans le cadre de notre engagement sociétal, nous avons créé en 2011 une fondation sur laquelle nous versons, chaque année, 10 % du résultat du Groupe pour financer des projets proposés et portés par les collaborateurs.
+-   Un suivi régulier avec la team RH et les commerciaux tout au long de la mission.
+-   La transparence : Pas de secret, tu seras informé dès le début du process du nom du client.
+
+🌟Les petits plus 🌟
+
+-   Les tickets restaurants
+-   Les chèques-cadeaux
+-   La prime de participation
+-   La prime vacances
+-   Un équilibre pro/perso grâce au télétravail
+-   7 jours offerts en plus des 25 jours de congés
