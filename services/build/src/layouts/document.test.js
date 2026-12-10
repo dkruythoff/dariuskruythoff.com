@@ -69,6 +69,23 @@ test("has no alternates when given none", () => {
 	assert.doesNotMatch(markup, /hreflang/);
 });
 
+test("loads the Umami tracker for the live domain only", () => {
+	const markup = String(htmlDocument({ lang: "en", title: "A" }, html``));
+
+	assert.match(markup, /<script defer src="https:\/\/stats\.sirv\.es\//);
+	assert.match(markup, /data-website-id="[0-9a-f-]{36}"/);
+	assert.match(markup, /data-domains="dariuskruythoff\.com"/);
+});
+
+test("counts visits without JavaScript with Umami's pixel", () => {
+	const markup = String(htmlDocument({ lang: "en", title: "A" }, html``));
+
+	assert.match(
+		markup,
+		/<noscript><img src="https:\/\/stats\.sirv\.es\/p\/[^"]+" alt=""/,
+	);
+});
+
 test("escapes the description", () => {
 	const markup = String(htmlDocument({
 		lang: "en",

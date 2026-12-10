@@ -39,6 +39,7 @@
 	},
 	"footer": {
 		"credit": "Ontworpen en gebouwd met Claude, en zelf gehost.",
-		"styleguide": "Styleguide"
+		"styleguide": "Styleguide",
+		"analytics": "Bezoeken geteld met Umami, zonder cookies."
 	}
 }

@@ -873,13 +873,12 @@
 		display: grid;
 	}
 
-	/* Credit on the left, copyright on the right; the copyright wraps below
-	   when they don't fit. No space above: the last section's gap is it. */
+	/* Centred lines, one below the other. No space above: the last section's
+	   gap is it. */
 	.footer {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: var(--space-2xs) var(--space-l);
+		display: grid;
+		gap: var(--space-2xs);
+		text-align: center;
 		padding-block: var(--space-xl) var(--space-2xl);
 		border-block-start: 1px solid var(--color-line);
 		color: var(--color-faint);
@@ -889,6 +888,7 @@
 	}
 
 	.footer__credit,
+	.footer__analytics,
 	.footer__copyright {
 		margin: 0;
 	}

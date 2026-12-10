@@ -39,6 +39,7 @@
 	},
 	"footer": {
 		"credit": "Designed and built with Claude, and self-hosted.",
-		"styleguide": "Styleguide"
+		"styleguide": "Styleguide",
+		"analytics": "Visits counted with Umami, without cookies."
 	}
 }

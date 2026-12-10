@@ -39,6 +39,7 @@
 	},
 	"footer": {
 		"credit": "Diseñado y desarrollado con Claude, y autoalojado.",
-		"styleguide": "Guía de estilo"
+		"styleguide": "Guía de estilo",
+		"analytics": "Visitas contadas con Umami, sin cookies."
 	}
 }

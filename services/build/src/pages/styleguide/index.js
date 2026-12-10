@@ -100,6 +100,7 @@ const example = {
 	footer: {
 		credit: "An example credit, saying who made the site and how.",
 		styleguide: "Styleguide",
+		analytics: "An example note on how visits are counted.",
 	},
 };
 
@@ -609,12 +610,13 @@ const sections = [
 
 	section("Footer", html`
 		<p>
-			The credit with a link to this page, and the copyright line with the
-			year of the build. A line above; no space of its own above that line.
+			The credit, the analytics note, and the copyright line with the year
+			of the build and a link to this page, centred, each on its own line. A
+			line above; no space of its own above that line.
 		</p>
 		${footer({ site: example, year: 2026 })}
 		<h3>In a narrow space</h3>
-		<p>The copyright line wraps below the credit.</p>
+		<p>Each line wraps within itself, still centred.</p>
 		<div class="narrow">${footer({ site: example, year: 2026 })}</div>
 	`),
 

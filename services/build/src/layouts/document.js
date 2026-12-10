@@ -9,6 +9,16 @@ const fonts = [
 	"public-sans-latin-500-normal.woff2",
 ];
 
+// Visits are counted by the self-hosted Umami. The tracker only runs on the
+// live domain, so local builds aren't counted. Without JavaScript, Umami's
+// pixel counts the visit instead, wherever the page runs.
+const analytics = {
+	src: "https://stats.sirv.es/script.js",
+	websiteId: "398da2af-60f5-49ff-8bd5-cd53447f374d",
+	domains: "dariuskruythoff.com",
+	pixel: "https://stats.sirv.es/p/r3CM65dhT",
+};
+
 /**
  * The description, and what link previews (Slack, LinkedIn, WhatsApp and the
  * like) show: the title, the description and the language's social image,
@@ -68,8 +78,12 @@ export const htmlDocument = (
 	<link rel="stylesheet" href="/styles.css">
 	${styles.map((href) => html`<link rel="stylesheet" href="${href}">`)}
 	<script type="module" src="/main.js"></script>
+	<script defer src="${analytics.src}"
+		data-website-id="${analytics.websiteId}"
+		data-domains="${analytics.domains}"></script>
 </head>
 <body>
 	${content}
+	<noscript><img src="${analytics.pixel}" alt="" hidden></noscript>
 </body>
 </html>`;
